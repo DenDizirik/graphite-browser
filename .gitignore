@@ -1,0 +1,37 @@
+# Upstream and tool checkouts (recreated by scripts/fetch-upstream.sh)
+/upstream-vanadium/
+/build/
+/depot_tools/
+
+# Local build home and caches
+/.build-home/
+/.ccache/
+/out/
+
+# Signing material must never enter the repository.
+/keys/
+*.keystore
+*.jks
+*.p12
+*.pfx
+*.pem
+*.pk8
+*.der
+
+# Local configuration / secrets
+.env
+.env.*
+!.env.example
+
+# Logs and temporary files
+*.log
+*.tmp
+*.swp
+.DS_Store
+
+# Python bytecode
+__pycache__/
+*.pyc
+
+# Release staging
+/dist/

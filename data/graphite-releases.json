@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "releases": [
+    {
+      "graphite_version": "158.0.8127.107.7",
+      "chrome_version": "158.0.8127.107",
+      "vanadium_tag": "158.0.8127.107.0",
+      "released_utc": "2026-12-07T12:16:37Z",
+      "build_status": "success",
+      "test_status": "partial",
+      "notes": "Single bundled-config APK; content blocking, MTE and full site isolation runtime-unverified.",
+      "browser_version_code": 812711404,
+      "config_version_code": null,
+      "browser_sha256": "db8e83bfb43d2eeb14b22509753d99be1c98c62cc3e894786d49dd52838bb0a0",
+      "config_sha256": null
+    }
+  ]
+}

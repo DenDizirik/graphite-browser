@@ -1,0 +1,43 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: DenDizirik <dendizirik@users.noreply.github.com>
+Date: Sun, 6 Dec 2026 14:06:12 +0000
+Subject: [PATCH 3/5] branding: label the config APK as Erbium Config
+
+Change the config APK's default application label and the About-page config
+version label. The config package name and signing-certificate digest are
+supplied by the Erbium GN arguments, not by this string change.
+
+No filtering or security behaviour changes.
+---
+ vanadium/android_config/AndroidManifest_config.xml            | 2 +-
+ .../ui/android/strings/android_chrome_ext_strings.grdp        | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/vanadium/android_config/AndroidManifest_config.xml b/vanadium/android_config/AndroidManifest_config.xml
+index 196cb22ce7..22d42ff913 100644
+--- a/vanadium/android_config/AndroidManifest_config.xml
++++ b/vanadium/android_config/AndroidManifest_config.xml
+@@ -22,7 +22,7 @@
+     <!-- TODO(torne): we should specify an icon, roundIcon, and label from resources. -->
+     <application
+         android:hasCode="false"
+-        android:label="{{ application_label|default('Vanadium Config') }}"
++        android:label="{{ application_label|default('Erbium Config') }}"
+         {% if (config_force_queryable|default('true')) == 'true' %}
+         android:forceQueryable="true"
+         {% endif %}
+diff --git a/vanadium/chromium_src/chrome/browser/ui/android/strings/android_chrome_ext_strings.grdp b/vanadium/chromium_src/chrome/browser/ui/android/strings/android_chrome_ext_strings.grdp
+index 3dc9d0438e..052169731b 100644
+--- a/vanadium/chromium_src/chrome/browser/ui/android/strings/android_chrome_ext_strings.grdp
++++ b/vanadium/chromium_src/chrome/browser/ui/android/strings/android_chrome_ext_strings.grdp
+@@ -28,8 +28,8 @@
+   <message name="IDS_OPEN_LINKS_IN_INCOGNITO_SUMMARY" desc="Summary of opening external links in incognito tabs menu item">
+     Open links navigated by external apps in incognito tabs
+   </message>
+-  <message name="IDS_VANADIUM_CONFIG_VERSION_TITLE" desc="Title of VanadiumConfig version menu item">
+-    Vanadium Config version
++  <message name="IDS_VANADIUM_CONFIG_VERSION_TITLE" desc="Title of the Erbium config version menu item">
++    Erbium Config version
+   </message>
+   <!-- WebRTC toggle -->
+   <message name="IDS_WEBRTC_POLICY_TITLE" desc="WebRTC policy setting label">
