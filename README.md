@@ -33,19 +33,37 @@ config APK, but native content blocking requires it.
 | — | `159.0.8154.58` | pending upstream | — | — | — |
 
 Chrome `158.0.8127.107` was released on 2026-12-01; Vanadium
-`158.0.8127.107.0` was tagged on 2026-12-01 23:36 UTC. The full generated
-history is in [SECURITY-UPDATE-HISTORY.md](SECURITY-UPDATE-HISTORY.md).
+`158.0.8127.107.0` was tagged on 2026-12-01 23:36 UTC.
 
-## Documentation
+<details>
+<summary><strong>What Graphite preserves from GrapheneOS Vanadium</strong></summary>
 
-| Document | Contents |
-|---|---|
-| [SECURITY-MITIGATIONS.md](SECURITY-MITIGATIONS.md) | protection inventory and verification status |
-| [BUILDING.md](BUILDING.md) | reproducible build instructions |
-| [ARCHITECTURE.md](ARCHITECTURE.md) | source layers, config APK and signing |
-| [RELEASE-CHECKLIST.md](RELEASE-CHECKLIST.md) | release status and open gates |
-| [DEVELOPMENT-LOG.md](DEVELOPMENT-LOG.md) | engineering log |
-| [THIRD_PARTY-NOTICES.md](THIRD_PARTY-NOTICES.md) | Chromium, Vanadium and filter-list attribution |
+- CFI, stack protector, stack-clash protection, zero-initialized locals and
+  the V8 heap sandbox.
+- Android renderer sandbox and seccomp, isolated renderer UIDs, site isolation
+  and state partitioning.
+- HTTPS-only defaults, third-party cookie blocking and reduced client hints.
+- Native content blocking through the signed Graphite Config APK.
+- No extensions, active telemetry, crypto or AI features.
+
+</details>
+
+<details>
+<summary><strong>What Graphite cannot preserve on standard Android</strong></summary>
+
+- GrapheneOS `hardened_malloc` and kernel/SELinux dynamic-code restrictions.
+- Guaranteed MTE operation on hardware that does not expose it.
+- GrapheneOS connectivity-check and coarse-location APIs; fallback behaviour
+  applies where those APIs are absent.
+- GrapheneOS-level operating-system hardening or security equivalence.
+
+</details>
+
+## Building
+
+The source is pinned by `config/upstream.json` and driven by
+`scripts/fetch-upstream.sh` and `scripts/build.sh`. A local keystore is required
+for signing; the script headers document the required environment.
 
 ## Licensing
 
@@ -53,8 +71,8 @@ Graphite-specific changes are **GPL-2.0-only**; the full text is in
 [LICENSE](LICENSE). Vanadium-derived portions keep the upstream GPL-2.0-only
 terms with the compatibility exceptions in [LICENSES/](LICENSES/README.md).
 Chromium and third-party components retain their own licenses; see
-[THIRD_PARTY-NOTICES.md](THIRD_PARTY-NOTICES.md). The copyright and attribution
-notice is in [NOTICE](NOTICE).
+[LICENSES/THIRD_PARTY-NOTICES.md](LICENSES/THIRD_PARTY-NOTICES.md). The
+copyright and attribution notice is in [NOTICE](NOTICE).
 
 Graphite is **not affiliated with, endorsed by, or sponsored by GrapheneOS**.
 "Vanadium" and "GrapheneOS" describe the technical origin only.

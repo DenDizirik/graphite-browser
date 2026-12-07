@@ -9,7 +9,7 @@ split so that upstream notices are preserved:
   exceptions below. The exception texts come from Vanadium and are preserved
   verbatim.
 - **Chromium and third-party components**: their own licenses. They are not
-  relicensed by Graphite. See [`../THIRD_PARTY-NOTICES.md`](../THIRD_PARTY-NOTICES.md).
+  relicensed by Graphite. See [`THIRD_PARTY-NOTICES.md`](THIRD_PARTY-NOTICES.md).
 
 ## Vanadium exceptions
 

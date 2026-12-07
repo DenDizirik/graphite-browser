@@ -12,6 +12,6 @@ WebView boundary).
 
 The Chromium source code and third-party components retain their respective
 licenses. Nothing in this repository replaces or weakens upstream copyright
-notices. See THIRD_PARTY-NOTICES.md for attribution.
+notices. See LICENSES/THIRD_PARTY-NOTICES.md for attribution.
 
 Graphite is not affiliated with, endorsed by, or sponsored by GrapheneOS.
