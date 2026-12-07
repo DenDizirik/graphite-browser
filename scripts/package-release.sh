@@ -4,16 +4,16 @@
 
 source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 
-[[ -f "$BUILD_DIR/state/last-build.json" ]] || die "no completed build"
+[[ -f "$RESULTS_DIR/last-build.json" ]] || die "no completed build"
 "$ROOT/scripts/verify-release.sh"
 
-VERSION=$(python3 - "$BUILD_DIR/state/last-build.json" <<'PY'
+VERSION=$(python3 - "$RESULTS_DIR/last-build.json" <<'PY'
 import json, sys
 with open(sys.argv[1], encoding="utf-8") as handle:
     print(json.load(handle)["version_name"])
 PY
 )
-DIST="$ROOT/dist"
+DIST="$DIST_DIR"
 RELEASE_DIR="$DIST/graphite-$VERSION"
 mkdir -p "$RELEASE_DIR"
 
@@ -38,6 +38,9 @@ cp -a "$ROOT"/scripts "$SOURCE_STAGE/scripts"
 cp -a "$ROOT"/tests "$SOURCE_STAGE/tests"
 cp -a "$ROOT"/config "$SOURCE_STAGE/config"
 cp -a "$ROOT"/branding "$SOURCE_STAGE/branding"
+if [[ -d "$ROOT/docs" ]]; then
+    cp -a "$ROOT"/docs "$SOURCE_STAGE/docs"
+fi
 cp "$ROOT"/README.md "$ROOT"/LICENSE "$ROOT"/NOTICE "$SOURCE_STAGE/"
 cp -a "$ROOT"/LICENSES "$SOURCE_STAGE/"
 mkdir -p "$SOURCE_STAGE/upstream-vanadium"
@@ -59,9 +62,13 @@ in config/upstream.json.
 
 Chromium: $(json_get chromium.commit)
 Vanadium: $(json_get vanadium.commit) (signed tag $(json_get vanadium.tag))
+Vanadium Config: $(json_get vanadium_config.version_code), SHA-256 $(json_get vanadium_config.sha256)
+  $(json_get vanadium_config.url)
+  APK signer certificate SHA-256: $(json_get vanadium_config.cert_sha256)
 
 To rebuild, run scripts/fetch-upstream.sh and scripts/build.sh with network
-access to chromium.googlesource.com and github.com/GrapheneOS/Vanadium.
+access to chromium.googlesource.com, github.com/GrapheneOS/Vanadium and
+apps.grapheneos.org.
 EOF
 tar -C "$SOURCE_STAGE" -cJf "$RELEASE_DIR/graphite-$VERSION-source.tar.xz" .
 rm -rf "$SOURCE_STAGE"

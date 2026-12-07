@@ -11,6 +11,17 @@
     "args_gn_sha256": "7bb2a4c7fd74f4a6397be9fbf3706bdfb5fb5ee3fc7bf085c847a756fb2cce7e",
     "gclient_sha256": "4e53378bd2164bd501fb2f296b24637fe82e47b126ad01741ea1df20b0200bc5"
   },
+  "vanadium_config": {
+    "package": "app.vanadium.config",
+    "version_code": 228,
+    "version_name": "228",
+    "url": "https://apps.grapheneos.org/packages/app.vanadium.config/228/base.apk",
+    "sha256": "c2e3cf0c3c79bf12143111b4da83862da8f66f5eefb2231bed68da1dc85fc3b0",
+    "size": 11622551,
+    "cert_sha256": "c6adb8b83c6d4c17d292afde56fd488a51d316ff8f2c11c5410223bff8a7dbb3",
+    "source": "GrapheneOS app repository",
+    "note": "Official data-only Config APK. Its versionCode identifies the upstream configuration artifact; it is not Graphite's Android package versionCode and must not be used for package or Spec version gating."
+  },
   "chromium": {
     "tag": "158.0.8127.107",
     "commit": "03768130ff041b65ae5b9ec12e4f1902756ffb44",
@@ -30,7 +41,6 @@
   "project": {
     "name": "Graphite",
     "browser_package": "io.github.dendizirik.graphite",
-    "config_package": "io.github.dendizirik.graphite.config",
     "webview_package": "io.github.dendizirik.graphite.webview",
     "target_cpu": "arm64",
     "minimum_android_sdk": 34,

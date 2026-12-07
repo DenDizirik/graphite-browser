@@ -257,9 +257,16 @@ def record(args: argparse.Namespace) -> int:
         if entry.get("graphite_version") == args.version:
             match = entry
             break
-        if args.chrome_version and entry["chrome_version"] == args.chrome_version:
-            match = entry
-            break
+    if match is None and args.chrome_version:
+        # Reuse only a pending row. A Chrome version may have more than one
+        # Graphite mini-release; each completed release keeps its own row.
+        for entry in data["entries"]:
+            if (
+                entry.get("chrome_version") == args.chrome_version
+                and not entry.get("graphite_version")
+            ):
+                match = entry
+                break
     if match is None:
         match = {
             "chrome_version": args.chrome_version or args.version,
@@ -297,9 +304,10 @@ def record(args: argparse.Namespace) -> int:
     }
     if manifest:
         record["browser_version_code"] = manifest.get("browser", {}).get("version_code")
-        record["config_version_code"] = manifest.get("config", {}).get("version_code")
         record["browser_sha256"] = manifest.get("browser", {}).get("sha256")
-        record["config_sha256"] = manifest.get("config", {}).get("sha256")
+        config = manifest.get("vanadium_config") or {}
+        record["vanadium_config_version"] = config.get("version_code")
+        record["vanadium_config_sha256"] = config.get("sha256")
     existing.append(record)
     releases["releases"] = sorted(existing, key=lambda item: version_key(item["graphite_version"]))
     save_json(RELEASES_JSON, releases)

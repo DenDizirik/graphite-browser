@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
-# Render the signed Vanadium args.gn and build the Graphite browser and config APKs.
+# Render the signed Vanadium args.gn, build the Graphite browser APK, then
+# replace its content-blocking assets with the verified official Vanadium
+# Config bytes. The config APK is not built or shipped.
 #
 # Required environment for signing:
 #   GRAPHITE_KEYSTORE       path to a PKCS#12 keystore
@@ -9,6 +11,7 @@
 #   GRAPHITE_EXT_VERSION    sub-release counter 0..99 (default 0)
 #   GRAPHITE_JOBS           ninja parallelism (default: 12)
 #   GRAPHITE_ALLOW_DEV_KEY  must be 1 to build with the development key
+#   GRAPHITE_VANADIUM_CONFIG_APK  optional local copy of the pinned Config APK
 
 source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 
@@ -17,6 +20,7 @@ need python3
 need gclient
 need gn
 need autoninja
+need file
 
 SOURCE_KEY=$(source_state key)
 source_state verify
@@ -46,8 +50,38 @@ case "$USE_SISO" in
 esac
 
 VERSION_NAME="$MAJOR.$MINOR.$BUILD.$PATCH.$EXT_VERSION"
-CONFIG_VERSION_CODE=$(( (BUILD * 1000 + PATCH) * 100 + EXT_VERSION ))
-CONFIG_VERSION_NAME="$VERSION_NAME"
+
+# The Android package versionCode is intentionally not the Vanadium Config
+# versionCode. It remains the monotonic package identity and the content
+# version of the bundled ruleset; Vanadium Config version/SHA-256 are recorded
+# separately in build metadata.
+EXPECTED_VERSION_CODE=$(python3 "$CHROMIUM_DIR/build/util/android_chrome_version.py" \
+    --version-name "$VERSION_NAME" --arch arm64 \
+    | awk -F= '$1 == "CHROME_HIGH_VERSION_CODE" {print $2}')
+[[ $EXPECTED_VERSION_CODE =~ ^[0-9]+$ ]] \
+    || die "cannot compute browser versionCode for $VERSION_NAME"
+
+# A production build must advance the Android versionCode. Development builds
+# are allowed to reuse a version for local verification only.
+if [[ ${GRAPHITE_ALLOW_DEV_KEY:-0} != 1 && -f "$ROOT/data/graphite-releases.json" ]]; then
+    LATEST_VERSION_CODE=$(python3 - "$ROOT/data/graphite-releases.json" <<'PY'
+import json
+import sys
+
+with open(sys.argv[1], encoding="utf-8") as handle:
+    releases = json.load(handle).get("releases", [])
+codes = [
+    int(release["browser_version_code"])
+    for release in releases
+    if release.get("browser_version_code") is not None
+]
+print(max(codes) if codes else 0)
+PY
+)
+    if (( EXPECTED_VERSION_CODE <= LATEST_VERSION_CODE )); then
+        die "browser versionCode $EXPECTED_VERSION_CODE does not increase from $LATEST_VERSION_CODE; bump GRAPHITE_EXT_VERSION (0..99)"
+    fi
+fi
 
 KEYSTORE=${GRAPHITE_KEYSTORE:-}
 KEY_ALIAS=${GRAPHITE_KEY_ALIAS:-}
@@ -82,7 +116,6 @@ CERT_DIGEST=$(
 [[ ${#CERT_DIGEST} -eq 64 ]] || die "failed to compute signing certificate digest"
 
 BROWSER_PACKAGE=$(json_get project.browser_package)
-CONFIG_PACKAGE=$(json_get project.config_package)
 WEBVIEW_PACKAGE=$(json_get project.webview_package)
 
 [[ -z ${GRAPHITE_EXTRA_GN_ARGS:-} ]] \
@@ -90,6 +123,35 @@ WEBVIEW_PACKAGE=$(json_get project.webview_package)
 
 mkdir -p "$OUT_DIR" "$RESULTS_DIR"
 ARGS_FILE="$OUT_DIR/args.gn"
+
+info "preparing verified Vanadium Config assets"
+CONFIG_ASSETS_DIR=$("$ROOT/scripts/fetch-vanadium-config.sh")
+CONFIG_MANIFEST="$CONFIG_ASSETS_DIR/manifest.json"
+[[ -f $CONFIG_MANIFEST ]] || die "Vanadium Config asset manifest missing"
+
+# A production version must identify exactly one set of Config bytes. A
+# deliberate Config change requires a new Android versionCode.
+if [[ ${GRAPHITE_ALLOW_DEV_KEY:-0} != 1 && -f "$RESULTS_DIR/last-build.json" ]]; then
+    python3 - "$RESULTS_DIR/last-build.json" "$CONFIG_MANIFEST" "$VERSION_NAME" \
+        "$SOURCE_KEY" <<'PY'
+import json
+import sys
+
+previous = json.load(open(sys.argv[1], encoding="utf-8"))
+config = json.load(open(sys.argv[2], encoding="utf-8"))
+if previous.get("version_name") == sys.argv[3]:
+    if (previous.get("vanadium_config") or {}).get("sha256") != config["sha256"]:
+        raise SystemExit(
+            "same Graphite version has different Vanadium Config bytes; "
+            "bump GRAPHITE_EXT_VERSION"
+        )
+    if previous.get("source_key") and previous["source_key"] != sys.argv[4]:
+        raise SystemExit(
+            "same Graphite version has different source state; "
+            "bump GRAPHITE_EXT_VERSION"
+        )
+PY
+fi
 
 # A different bundled compiler can keep the same executable path. Preserve
 # the previous output separately if its compiler or JDK identity changed.
@@ -103,7 +165,6 @@ fi
 printf '%s\n' "$TOOLCHAIN" > "$OUT_DIR/.graphite-toolchain"
 
 python3 - "$VANADIUM_DIR/args.gn" "$ARGS_FILE" "$BROWSER_PACKAGE" "$WEBVIEW_PACKAGE" \
-    "$CONFIG_PACKAGE" "$CERT_DIGEST" "$CONFIG_VERSION_NAME" "$CONFIG_VERSION_CODE" \
     "$EXT_VERSION" "$USE_SISO" <<'PYTHON'
 import json
 from pathlib import Path
@@ -111,23 +172,21 @@ import re
 import sys
 
 source, output = map(Path, sys.argv[1:3])
+# config_apk_* stay at the official Vanadium values. No config APK is built;
+# the only consumer is the unused ConfigInfo stub in this single-APK layout.
 keys = (
     "chrome_public_manifest_package",
     "system_webview_package_name",
-    "config_apk_package",
-    "config_apk_certdigest",
-    "config_apk_version_name",
-    "config_apk_version_code",
     "ext_version_increment",
 )
 args = source.read_text()
-for key, value in zip(keys, sys.argv[3:10], strict=True):
+for key, value in zip(keys, sys.argv[3:6], strict=True):
     args, count = re.subn(
         rf"(?m)^{key}[ \t]*=.*$", lambda _: f"{key} = {json.dumps(value)}", args
     )
     if count != 1:
         sys.exit(f"expected exactly one upstream assignment of {key}")
-args, count = re.subn(r"(?m)^use_siso[ \t]*=.*$", f"use_siso = {sys.argv[10]}", args)
+args, count = re.subn(r"(?m)^use_siso[ \t]*=.*$", f"use_siso = {sys.argv[6]}", args)
 if count != 1:
     sys.exit("expected exactly one upstream assignment of use_siso")
 if not output.exists() or output.read_text() != args:
@@ -136,8 +195,9 @@ if not output.exists() or output.read_text() != args:
     temporary.replace(output)
 PYTHON
 
-info "version $VERSION_NAME, config version code $CONFIG_VERSION_CODE"
+info "version $VERSION_NAME, browser versionCode $EXPECTED_VERSION_CODE"
 info "browser package $BROWSER_PACKAGE"
+info "Vanadium Config $(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["version_code"])' "$CONFIG_MANIFEST")"
 
 cd "$CHROMIUM_DIR"
 JOBS=${GRAPHITE_JOBS:-12}
@@ -153,7 +213,7 @@ STATUS=0
 info "building vanadium_browser_apk with $JOBS jobs ($MODE)"
 # Keep the command status across tee, including GN failures.
 if gn gen "$OUT_DIR"; then
-    autoninja -C "$OUT_DIR" -j "$JOBS" vanadium_browser_apk \
+    autoninja -C "$OUT_DIR" -j "$JOBS" vanadium_browser_apk ruleset_converter protoc \
         2>&1 | tee "$OUT_DIR/graphite-build.log" || STATUS=$?
 else
     STATUS=$?
@@ -166,26 +226,101 @@ info "$MODE build finished in ${ELAPSED}s (exit $STATUS)"
 [[ $(source_state key) == "$SOURCE_KEY" ]] || die "pin or patch series changed during compilation"
 source_state verify
 
-python3 - "$RESULTS_DIR/last-build.json" <<PY
+# The official rulesets must be structurally readable by the RulesetIndexer
+# revision in this build. The converter uses the same unindexed-ruleset reader.
+RULESET_CONVERTER=""
+for candidate in "$OUT_DIR/clang_x64/ruleset_converter" "$OUT_DIR/ruleset_converter"; do
+    if [[ -x $candidate ]] && file "$candidate" | grep -q 'x86-64'; then
+        RULESET_CONVERTER=$candidate
+        break
+    fi
+done
+[[ -n $RULESET_CONVERTER ]] || die "host ruleset_converter not found"
+VALIDATION_DIR=$(mktemp -d "$OUT_DIR/ruleset-validation.XXXXXXXX")
+mapfile -t RULESETS < <(python3 - "$CONFIG_MANIFEST" <<'PY'
+import json
+import sys
+
+with open(sys.argv[1], encoding="utf-8") as handle:
+    assets = json.load(handle)["assets"]
+for name in sorted(assets):
+    if name.startswith("unindexed_ruleset"):
+        print(name)
+PY
+)
+[[ ${#RULESETS[@]} -gt 0 ]] || die "no official rulesets to validate"
+info "validating ${#RULESETS[@]} official rulesets with the current reader"
+for name in "${RULESETS[@]}"; do
+    if ! "$RULESET_CONVERTER" \
+        --input_format=unindexed-ruleset \
+        --input_files="$CONFIG_ASSETS_DIR/$name" \
+        --output_format=proto \
+        --output_file="$VALIDATION_DIR/$name.pb" \
+        >"$VALIDATION_DIR/$name.log" 2>&1; then
+        cat "$VALIDATION_DIR/$name.log" >&2
+        rm -rf "$VALIDATION_DIR"
+        die "official ruleset is incompatible with this Chromium revision: $name"
+    fi
+done
+rm -rf "$VALIDATION_DIR"
+
+PROTOC=""
+for candidate in "$OUT_DIR/clang_x64/protoc" "$OUT_DIR/protoc"; do
+    if [[ -x $candidate ]] && file "$candidate" | grep -q 'x86-64'; then
+        PROTOC=$candidate
+        break
+    fi
+done
+[[ -n $PROTOC ]] || die "host protoc not found"
+"$PROTOC" \
+    --decode=app.vanadium.config.proto.Configs \
+    --proto_path="$CHROMIUM_DIR/vanadium/android_config/proto" \
+    "$CHROMIUM_DIR/vanadium/android_config/proto/config.proto" \
+    < "$CONFIG_ASSETS_DIR/proto_config.pb2" >/dev/null \
+    || die "official proto_config.pb2 is incompatible with the current schema"
+info "validated official proto_config.pb2 against the current schema"
+
+info "injecting verified official Vanadium Config assets"
+"$ROOT/scripts/inject-vanadium-config.sh" \
+    "$OUT_DIR/apks/VanadiumBrowser.apk" "$CONFIG_ASSETS_DIR"
+
+find_build_tool() {
+    local name=$1
+    find "$CHROMIUM_DIR/third_party/android_sdk/public/build-tools" \
+        -maxdepth 2 -type f -name "$name" 2>/dev/null | sort -V | tail -1
+}
+AAPT2=$(find_build_tool aapt2)
+[[ -n $AAPT2 && -x $AAPT2 ]] || die "aapt2 not found in Chromium SDK"
+BROWSER_VERSION_CODE=$(
+    "$AAPT2" dump badging "$OUT_DIR/apks/VanadiumBrowser.apk" 2>/dev/null \
+        | sed -n "s/^package:.*versionCode='\([^']*\)'.*/\1/p" | head -1
+)
+[[ $BROWSER_VERSION_CODE == "$EXPECTED_VERSION_CODE" ]] \
+    || die "built APK versionCode is $BROWSER_VERSION_CODE, expected $EXPECTED_VERSION_CODE"
+
+python3 - "$RESULTS_DIR/last-build.json" "$CONFIG_MANIFEST" \
+    "$BROWSER_VERSION_CODE" "$EXPECTED_VERSION_CODE" <<PY
 import json
 import pathlib
 import sys
 import time
 
 output = pathlib.Path(sys.argv[1])
+config = json.load(open(sys.argv[2], encoding="utf-8"))
 temporary = output.with_suffix(".tmp")
 temporary.write_text(json.dumps({
     "version_name": "$VERSION_NAME",
-    "config_version_code": $CONFIG_VERSION_CODE,
+    "browser_version_code": int(sys.argv[3]),
+    "expected_browser_version_code": int(sys.argv[4]),
     "cert_digest": "$CERT_DIGEST",
     "dev_key": bool(int("${GRAPHITE_ALLOW_DEV_KEY:-0}")),
     "browser_package": "$BROWSER_PACKAGE",
-    "config_package": "$CONFIG_PACKAGE",
     "out_dir": "$OUT_DIR",
     "source_key": "$SOURCE_KEY",
     "build_mode": "$MODE",
     "elapsed_seconds": $ELAPSED,
     "built_at_unix": int(time.time()),
+    "vanadium_config": config,
 }, indent=2) + "\n", encoding="utf-8")
 temporary.replace(output)
 PY

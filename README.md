@@ -34,7 +34,7 @@ Each delay measures the time from the matching upstream release to the public Gr
 - CFI, stack protector, stack-clash protection, zero-initialized locals and the V8 heap sandbox.
 - Android renderer sandbox and seccomp, isolated renderer UIDs, site isolation and state partitioning.
 - HTTPS-only defaults, third-party cookie blocking and reduced client hints.
-- Native content blocking through the bundled filter lists.
+- Native content blocking through the bundled official Vanadium filter lists.
 - No extensions, active telemetry, crypto or AI features.
 
 </details>
