@@ -13,9 +13,10 @@ root, privileged permissions, or operating-system modifications.
 > build on an Android 14 arm64 test device. Renderer isolation, seccomp,
 > isolated UIDs, the Graphite label and the Steel launcher icon were verified.
 > Native content blocking, MTE and full site-isolation behaviour remain
-> unverified. The candidate is **not published**; the production key backup is
-> a maintainer task. See [SECURITY-MITIGATIONS.md](SECURITY-MITIGATIONS.md)
-> and [RELEASE-CHECKLIST.md](RELEASE-CHECKLIST.md).
+> unverified. Published as GitHub release `v158.0.8127.107.6`; the production
+> key backup is a maintainer task. See
+> [SECURITY-MITIGATIONS.md](SECURITY-MITIGATIONS.md) and
+> [RELEASE-CHECKLIST.md](RELEASE-CHECKLIST.md).
 
 ## Design
 
@@ -85,11 +86,14 @@ Some Vanadium protections depend on GrapheneOS or on hardware:
 GrapheneOS.** See [SECURITY-MITIGATIONS.md](SECURITY-MITIGATIONS.md) for the
 per-protection inventory and [SCOPE.md](SCOPE.md) for explicit non-goals.
 
-## Installation (future releases)
+## Installation
 
 Graphite targets arm64 devices running **Android 14 (API 34) or later**; this is
-the minimum declared by the built APK. It will be distributed as GitHub
-Releases, with Obtainium-compatible assets. Two APKs are required:
+the minimum declared by the built APK. The production-signed
+`158.0.8127.107.6` release is available at
+<https://github.com/DenDizirik/Graphite/releases/tag/v158.0.8127.107.6>.
+Obtainium-compatible assets are attached, but Obtainium itself has not been
+tested yet. Two APKs are required:
 
 | APK | Package | Purpose |
 |---|---|---|

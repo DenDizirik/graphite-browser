@@ -7,7 +7,7 @@ project was named Erbium and are retained as history.
 
 ## [158.0.8127.107.6] - 2026-12-07
 
-### Production-signed release candidate (not published)
+### Production-signed release (published)
 
 - Created the production signing key in gitignored `keys/` under explicit
   maintainer approval. Certificate SHA-256:
@@ -22,8 +22,10 @@ project was named Erbium and are retained as history.
 - Installed the production-signed RC on an Android 14 arm64 test device; label, Steel icon,
   isolated renderer UIDs/seccomp and `cr_RulesetUpdater` discovery were
   rechecked.
-- Not published: no repository, tag, push or GitHub release was created. The
-  key's offline backup is a maintainer task and was not performed by the agent.
+- Published as GitHub release `v158.0.8127.107.6`; only the production-signed
+  `.6` APKs, checksums, manifest and source bundle were uploaded. No
+  development-signed APK was uploaded. The key's offline backup is a
+  maintainer task and was not performed by the agent.
 
 ## [158.0.8127.107.5] - 2026-12-07
 

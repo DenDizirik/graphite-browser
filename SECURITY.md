@@ -82,9 +82,9 @@ transparent limitations.
 - Every release includes a source bundle with all patches and build scripts.
 - Production key certificate SHA-256:
   `78:30:0C:8B:33:8D:F2:9A:4F:98:4D:38:AF:13:FC:E1:CA:02:BC:8E:3C:57:DA:63:39:61:B3:A4:C7:25:3E:1A`.
-  This fingerprint identifies the key; it does not imply publication or
-  maintainer backup. Until a release is published and approved, no APK should
-  be treated as a Graphite release.
+  This fingerprint identifies the key. The production-signed
+  `158.0.8127.107.6` release is published on GitHub; the maintainer backup is
+  still pending. No key material is published.
 
 ## Supply-chain rules
 

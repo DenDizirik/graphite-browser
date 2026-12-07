@@ -152,9 +152,10 @@ unverified.
 - Content blocking, MTE and full site-isolation behaviour remain unverified.
   The test network has router-level ad blocking, so public ad-block test pages
   are not diagnostic.
-- A production signing key exists in gitignored `keys/`; the RC is signed with
-  it. Publication is not approved, and the offline key backup is a maintainer
-  task. The agent did not back up or verify a backup.
+- A production signing key exists in gitignored `keys/`; the production RC is
+  signed with it and published as GitHub release `v158.0.8127.107.6`. The
+  offline key backup is a maintainer task; the agent did not back up or verify
+  a backup.
 - The APK declares `minSdkVersion 34` (Android 14); installation on API 34 is
   confirmed, but there is no support for Android 10/12 in this Chromium/Vanadium
   baseline.

@@ -484,5 +484,9 @@ history. Dates are UTC unless noted.
   seccomp mode 2 with four filters, and `cr_RulesetUpdater` discovery of the
   production config APK.
 - A production-signed Graphite-to-Graphite upgrade still needs a second
-  production build. Publication, tags, pushes, repository creation and
-  Obtainium testing were not performed.
+  production build.
+- Published the sanitized source snapshot as `DenDizirik/Graphite` and the
+  production-signed `.6` assets as GitHub release `v158.0.8127.107.6`; no
+  development-signed APK was uploaded. The public history is a single clean
+  root commit; the older local history remains private. Obtainium testing was
+  not performed.

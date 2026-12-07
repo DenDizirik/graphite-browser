@@ -1,7 +1,8 @@
 # Graphite release checklist
 
-Current candidate: **158.0.8127.107.6**, production-signed.
-Nothing in this checklist authorises publication.
+Current release: **158.0.8127.107.6**, production-signed and published as
+GitHub release `v158.0.8127.107.6`. The remaining unchecked items are
+post-publication or maintainer tasks.
 
 ## Candidate artifacts
 
@@ -62,12 +63,14 @@ Nothing in this checklist authorises publication.
 - [ ] Maintainer confirmation of the Steel artwork license.
 - [ ] Maintainer-created offline backup of the production key and passphrase;
       the agent did not back up or verify a backup.
-- [ ] GitHub repository/release exists.
+- [x] GitHub repository `DenDizirik/Graphite` exists.
+- [x] Production `.6` release published with APKs, checksums, manifest and
+      source bundle; no development-signed APK was uploaded.
 - [ ] Obtainium installation and upgrade tested.
-- [ ] Maintainer explicitly approves publication.
+- [x] Maintainer approved publication.
 
 ## Not done by design
 
-- Nothing was published; no repository, tag, push or GitHub release exists.
+- No development-signed APK was uploaded to the public release.
 - No WebView APK, extensions, live filter-update service, telemetry, crypto or
   AI features were added.
