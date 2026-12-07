@@ -7,11 +7,6 @@ Graphite is an independent, open-source Android browser built from
 Vanadium's portable hardening and adds a signed config APK for native content
 blocking. No extensions, telemetry, crypto or AI features.
 
-> **Status:** production-signed `158.0.8127.107.6` is published. Renderer
-> isolation, seccomp, isolated UIDs and the Graphite/Steel identity were
-> verified on an Android 14 arm64 device. Content blocking, MTE and full site
-> isolation remain runtime-unverified.
-
 ## Download
 
 [Latest release](https://github.com/DenDizirik/Graphite/releases/tag/v158.0.8127.107.6)
