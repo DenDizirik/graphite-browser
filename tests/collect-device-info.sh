@@ -8,7 +8,6 @@ set -o nounset
 set -o pipefail
 
 BROWSER_PACKAGE=io.github.dendizirik.graphite
-CONFIG_PACKAGE=io.github.dendizirik.graphite.config
 OUTDIR=${1:-"./device-report-$(date -u +%Y%m%dT%H%M%SZ)"}
 
 command -v adb >/dev/null || { echo "adb not found" >&2; exit 1; }
@@ -27,7 +26,6 @@ mkdir -p "$OUTDIR"
 
 adb shell pm list packages | tr -d '\r' | sort > "$OUTDIR/packages.txt"
 adb shell dumpsys package "$BROWSER_PACKAGE" > "$OUTDIR/browser-package.txt" 2>&1 || true
-adb shell dumpsys package "$CONFIG_PACKAGE" > "$OUTDIR/config-package.txt" 2>&1 || true
 adb shell ps -A > "$OUTDIR/processes.txt" 2>&1 || true
 
 {
@@ -38,7 +36,6 @@ adb shell ps -A > "$OUTDIR/processes.txt" 2>&1 || true
     echo "SDK: $(grep '^ro.build.version.sdk=' "$OUTDIR/device.txt" | cut -d= -f2-)"
     echo
     echo "Browser installed: $(grep -c "^package:$BROWSER_PACKAGE$" "$OUTDIR/packages.txt" || true)"
-    echo "Config installed: $(grep -c "^package:$CONFIG_PACKAGE$" "$OUTDIR/packages.txt" || true)"
     echo
     echo "## Package evidence"
     grep -E 'versionCode|versionName|signatures|requested permissions|android.permission' \
@@ -50,7 +47,7 @@ adb shell ps -A > "$OUTDIR/processes.txt" 2>&1 || true
     echo "- [ ] strict site isolation is active"
     echo "- [ ] HTTPS-only mode is active"
     echo "- [ ] per-site JIT can be disabled and pages still work"
-    echo "- [ ] content blocking works with the config APK installed"
+    echo "- [ ] content blocking works with the bundled filter lists"
     echo "- [ ] upgrade over the previous release preserves data"
     echo "- [ ] MTE status (if hardware capable) is recorded"
 } > "$OUTDIR/REPORT.md"
