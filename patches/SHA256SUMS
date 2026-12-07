@@ -1,0 +1,11 @@
+37d55d8a2af5d40f2093d9f4fe2d72f8e8edf29549c52e64cb2ffd02a3f6d83b  0001-branding-add-application-identity-and-launcher.patch
+a2d88c667d9ca14a30aa9527a22c1532b5a4453d9fe40dc28ed52f883fe8655b  0002-branding-use-the-product-name-in-user-visible.patch
+3f7b3daed1c9fb9b5fa691553d017a956f06bb73b74f4b4cb453b59ab394b264  0003-branding-label-the-config-APK.patch
+0508393ee024049e095f2d263fc49df49c8e5afc92af46b885c8af1a5f96356a  0004-compat-drop-Chrome-s-original-package-identity-and-c.patch
+cab445fcdc85cb25dd71ea30577eec6b683261f232c2ebc7a94b20fcca62cc79  0005-security-remove-Vanadium-specific-component-update-e.patch
+59055c49a0bce40017585bff0c571afbd20853ad03755c0d4ea223ff4a9151f8  0006-compat-fix-invalid-manifest-comment.patch
+12e78c2021797d693fbd9ef17387e843d8b97fadd7fce5071f1a00142b0afcda  0007-branding-set-config-apk-label.patch
+6973f192a407703d4016ad31aa0045ee8165dfabb5f38e9a0682ed910657065b  0008-branding-fix-app-menu-description.patch
+9b9c74bd166a7a8b2f491188654c3982465c0a7998c5888ec3f96540fe043a0d  0009-branding-final-icon-kit.patch
+41987a2a04ba40e898a06ef3d8a028a9566d8f29ef2379c7c314ca693c74b4b9  0010-branding-replace-remaining-user-visible-Vanadium.patch
+a39a42a840ca43ad77fa3d89b5285d57b5f90522e0f799f1d902706f9a599a83  0011-branding-rename-product-to-Graphite-and-Steel-icon.patch

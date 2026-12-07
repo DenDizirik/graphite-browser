@@ -1,0 +1,30 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: DenDizirik <dendizirik@users.noreply.github.com>
+Date: Sun, 6 Dec 2026 21:07:02 +0000
+Subject: [PATCH] compat: fix invalid XML comment in the application start tag
+
+The previous compatibility patch placed an explanatory XML comment between
+attributes of the <application> start tag. XML does not permit comments inside
+a start tag, so manifest merging failed with an Expat "not well-formed"
+error before the browser APK could be assembled.
+
+Remove the comment. The android:allowBackup="false" attribute and all runtime
+behaviour are unchanged; the rationale remains in the preceding patch message
+and in ARCHITECTURE.md.
+---
+ chrome/android/java/AndroidManifest.xml | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/chrome/android/java/AndroidManifest.xml b/chrome/android/java/AndroidManifest.xml
+index 784244dcf7..23a26ee41b 100644
+--- a/chrome/android/java/AndroidManifest.xml
++++ b/chrome/android/java/AndroidManifest.xml
+@@ -241,8 +241,6 @@ by a child template that "extends" this file.
+         android:manageSpaceActivity="@string/manage_space_activity"
+         android:supportsRtl="true"
+         android:zygotePreloadName="org.chromium.content_public.app.ZygotePreload"
+-        <!-- Erbium does not send browser data through Android cloud backup.
+-             Bookmark/password export remains available in the UI. -->
+         android:allowBackup="false"
+         android:networkSecurityConfig="@xml/network_security_config"
+         android:appComponentFactory="org.chromium.chrome.browser.base.SplitCompatAppComponentFactory"
