@@ -40,12 +40,8 @@ cp -a "$ROOT"/scripts "$SOURCE_STAGE/scripts"
 cp -a "$ROOT"/tests "$SOURCE_STAGE/tests"
 cp -a "$ROOT"/config "$SOURCE_STAGE/config"
 cp -a "$ROOT"/branding "$SOURCE_STAGE/branding"
-cp "$ROOT"/README.md "$ROOT"/LICENSE "$ROOT"/LICENSE.GPL-2.0 \
-   "$ROOT"/LICENSE.Apache-2.0-note "$ROOT"/LICENSE.FTL-note \
-   "$ROOT"/LICENSE.WebView-note "$ROOT"/BUILDING.md \
-   "$ROOT"/RELEASE-CHECKLIST.md "$ROOT"/SECURITY-MITIGATIONS.md \
-   "$ROOT"/THIRD_PARTY-NOTICES.md \
-   "$SOURCE_STAGE/" 2>/dev/null || true
+cp "$ROOT"/README.md "$ROOT"/LICENSE "$ROOT"/NOTICE "$SOURCE_STAGE/"
+cp -a "$ROOT"/LICENSES "$SOURCE_STAGE/"
 mkdir -p "$SOURCE_STAGE/upstream-vanadium"
 cp -a "$VANADIUM_DIR"/patches "$SOURCE_STAGE/upstream-vanadium/patches"
 if [[ -d "$CHROMIUM_DIR/vanadium/android_config/filter_lists" ]]; then
@@ -66,30 +62,20 @@ in config/upstream.json.
 Chromium: $(json_get chromium.commit)
 Vanadium: $(json_get vanadium.commit) (signed tag $(json_get vanadium.tag))
 
-To rebuild, follow BUILDING.md and run scripts/fetch-upstream.sh with network
+To rebuild, run scripts/fetch-upstream.sh and scripts/build.sh with network
 access to chromium.googlesource.com and github.com/GrapheneOS/Vanadium.
 EOF
 tar -C "$SOURCE_STAGE" -cJf "$RELEASE_DIR/graphite-$VERSION-source.tar.xz" .
 rm -rf "$SOURCE_STAGE"
 
-# Release notes are the matching CHANGELOG section if present, otherwise a
-# short generated summary. Maintainers may edit the file before publishing.
+# Release notes are intentionally short; edit before publishing if needed.
 NOTES="$RELEASE_DIR/RELEASE-NOTES.md"
-python3 - "$ROOT/CHANGELOG.md" "$NOTES" "$VERSION" <<'PY'
-import pathlib
-import re
-import sys
+cat > "$NOTES" <<EOF
+Graphite $VERSION
 
-changelog = pathlib.Path(sys.argv[1]).read_text(encoding="utf-8")
-version = sys.argv[3]
-pattern = re.compile(rf"^## \[?{re.escape(version)}\]?.*?$(.*?)(?=^## |\Z)", re.M | re.S)
-match = pattern.search(changelog)
-if match:
-    body = match.group(1).strip()
-else:
-    body = "See SECURITY-UPDATE-HISTORY.md for upstream and delay details."
-pathlib.Path(sys.argv[2]).write_text(body + "\n", encoding="utf-8")
-PY
+Production-signed release. See README.md for download and update-delay details.
+Verify the artifacts with SHA256SUMS.
+EOF
 
 (cd "$RELEASE_DIR" && sha256sum *.apk *.tar.xz > SHA256SUMS && sha256sum -c SHA256SUMS)
 

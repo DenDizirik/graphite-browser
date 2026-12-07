@@ -16,9 +16,9 @@ directories. Graphite does not relicense Chromium.
 
 Vanadium is Copyright © 2016-2026 GrapheneOS and its contributors. Vanadium's
 patches are GPL-2.0-only, with the exceptions recorded in
-`LICENSE.Apache-2.0-note`, `LICENSE.FTL-note` and `LICENSE.WebView-note`.
-Those files are preserved in this repository. Graphite's downstream patches are
-also GPL-2.0-only.
+`LICENSES/Apache-2.0-exception.md`, `LICENSES/FTL-exception.md` and
+`LICENSES/WebView-exception.md`. Those files are preserved in this repository.
+Graphite's downstream patches are also GPL-2.0-only.
 
 ## Content-blocking filter lists
 
