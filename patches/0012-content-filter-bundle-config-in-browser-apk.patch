@@ -1,0 +1,377 @@
+From dec01210c6c0eb84df35a69b8f5a99b22b036741 Mon Sep 17 00:00:00 2001
+From: DenDizirik <dendizirik@users.noreply.github.com>
+Date: Mon, 7 Dec 2026 14:54:35 +0300
+Subject: [PATCH] content-filter: bundle config and ruleset in the browser APK
+
+---
+ chrome/android/chrome_public_apk_tmpl.gni     |   2 -
+ chrome/android/java/AndroidManifest.xml       |   6 -
+ vanadium/android_config/parser/BUILD.gn       |   1 -
+ .../vanadium/config/VanadiumConfParser.java   | 139 +++++++-----------
+ vanadium/chromium_src/chrome/android/BUILD.gn |   6 +
+ 5 files changed, 56 insertions(+), 98 deletions(-)
+
+diff --git a/chrome/android/chrome_public_apk_tmpl.gni b/chrome/android/chrome_public_apk_tmpl.gni
+index e84a63b82f..e48df305f6 100644
+--- a/chrome/android/chrome_public_apk_tmpl.gni
++++ b/chrome/android/chrome_public_apk_tmpl.gni
+@@ -237,8 +237,6 @@ template("chrome_common_apk_or_module_tmpl") {
+       includes += [ input ]
+       input = invoker.jinja_input
+     }
+-    import("//vanadium/android_config/config_apk_vars.gni")
+-    variables += [ "config_apk_package=$config_apk_package" ]
+     if (defined(invoker.jinja_extra_variables)) {
+       variables += invoker.jinja_extra_variables
+     }
+diff --git a/chrome/android/java/AndroidManifest.xml b/chrome/android/java/AndroidManifest.xml
+index 194b9cf7ee..b34447f937 100644
+--- a/chrome/android/java/AndroidManifest.xml
++++ b/chrome/android/java/AndroidManifest.xml
+@@ -224,12 +224,6 @@ by a child template that "extends" this file.
+       </queries>
+     {% endif %}
+ 
+-    {% if config_apk_package is defined %}
+-    <queries>
+-      <package android:name="{{ config_apk_package }}" />
+-    </queries>
+-    {% endif %}
+-
+     <!-- Set android:largeHeap to "true" to allow more than the default
+          Java heap limit (32Mb on Nexus S, 48Mb on Xoom). -->
+       <application android:name="{% block application_name %}org.chromium.chrome.browser.base.SplitChromeApplication{% endblock %}"
+diff --git a/vanadium/android_config/parser/BUILD.gn b/vanadium/android_config/parser/BUILD.gn
+index ac2a463833..086d2e0f9f 100644
+--- a/vanadium/android_config/parser/BUILD.gn
++++ b/vanadium/android_config/parser/BUILD.gn
+@@ -13,7 +13,6 @@ android_library("config_app_parser_java") {
+   deps = [
+     "//third_party/android_deps:org_jspecify_jspecify_java",
+     "//third_party/android_deps:protobuf_lite_runtime_java",
+-    "//vanadium/android_config:configinfo_java",
+     "//vanadium/android_config/common:common_config_constants_java",
+     "//vanadium/android_config/proto:config_proto_java",
+     "//vanadium/ext/utils:feature_info_map_cache_java",
+diff --git a/vanadium/android_config/parser/java/src/app/vanadium/config/VanadiumConfParser.java b/vanadium/android_config/parser/java/src/app/vanadium/config/VanadiumConfParser.java
+index 052532c45c..72f69f5103 100644
+--- a/vanadium/android_config/parser/java/src/app/vanadium/config/VanadiumConfParser.java
++++ b/vanadium/android_config/parser/java/src/app/vanadium/config/VanadiumConfParser.java
+@@ -50,6 +50,7 @@ import java.util.zip.ZipFile;
+ public final class VanadiumConfParser {
+ 
+     private static final String TAG = "cr_VanadiumConfParser";
++    private static final boolean DEBUG = false;
+ 
+     private static final ExecutorService executor = Executors.newSingleThreadExecutor();
+ 
+@@ -58,14 +59,14 @@ public final class VanadiumConfParser {
+         private final SparseArray<ParsedFlagSet> flags;
+         private final SparseArray<ParsedComponent> components;
+         private final long configVersionCode;
+-        private final String configApkFilePath;
++        private final String configFilePath;
+ 
+         ParsedConfigs(SparseArray<ParsedFlagSet> flags, SparseArray<ParsedComponent> components,
+-                      long configVersionCode, String configApkFilePath) {
++                      long configVersionCode, String configFilePath) {
+             this.flags = flags;
+             this.components = components;
+             this.configVersionCode = configVersionCode;
+-            this.configApkFilePath = configApkFilePath;
++            this.configFilePath = configFilePath;
+         }
+ 
+         private ParsedFlagSet getFlagSetOrDefault(FlagType flagType) {
+@@ -99,24 +100,24 @@ public final class VanadiumConfParser {
+                 new ParsedComponent(Component.getDefaultInstance());
+ 
+         private void initializeComponentByteArrayFetching(
+-                String configApkFilePath) {
++                String configFilePath) {
+             this.componentByteArray = executor.submit(
+-                    () -> getByteArrayForMainComponentInternal(configApkFilePath));
++                    () -> getByteArrayForMainComponentInternal(configFilePath));
+         }
+ 
+         private byte @Nullable[] getByteArrayForComponentInternal(
+-                @Nullable String configApkFilePath) {
++                @Nullable String configFilePath) {
+             if (componentFileName == null) {
+                 Log.e(TAG, "component file name not provided");
+                 return null;
+             }
+ 
+-            if (configApkFilePath == null) {
++            if (configFilePath == null) {
+                 Log.d(TAG, "No file path provided");
+                 return null;
+             }
+ 
+-            byte[] res = getByteArrayForMainComponent(configApkFilePath);
++            byte[] res = getByteArrayForMainComponent(configFilePath);
+             for (AdditionalComponent additionalComponent: additionalComponents) {
+                 if (additionalComponent.getConditionsCount() != 0) {
+                     boolean isConditionSatisfied = false;
+@@ -133,7 +134,7 @@ public final class VanadiumConfParser {
+                 }
+ 
+                 byte[] additionalRes = getByteArrayForComponentInternalInFile(
+-                        configApkFilePath, additionalComponent.getComponentFileName());
++                        configFilePath, additionalComponent.getComponentFileName());
+                 if (res == null) {
+                     res = additionalRes;
+                 } else if (additionalRes != null) {
+@@ -149,19 +150,19 @@ public final class VanadiumConfParser {
+         }
+ 
+         private byte @Nullable[] getByteArrayForMainComponentInternal(
+-                String configApkFilePath) {
++                String configFilePath) {
+             if (componentFileName == null) {
+                 return null;
+             }
+ 
+             return getByteArrayForComponentInternalInFile(
+-                configApkFilePath, componentFileName);
++                configFilePath, componentFileName);
+         }
+ 
+         private byte @Nullable[] getByteArrayForComponentInternalInFile(
+-                String configApkFilePath, String fileName) {
+-            try (ZipFile f = new ZipFile(configApkFilePath)) {
+-                ZipEntry e = f.getEntry(fileName);
++                String configFilePath, String fileName) {
++            try (ZipFile f = new ZipFile(configFilePath)) {
++                ZipEntry e = findEntry(f, fileName);
+                 if (e == null) {
+                     Log.e(TAG, "Component file not found inside the component apk");
+                     return null;
+@@ -177,15 +178,15 @@ public final class VanadiumConfParser {
+         }
+ 
+         private byte @Nullable[] getComponentByteArray(
+-                String configApkFilePath) {
+-            return getByteArrayForComponentInternal(configApkFilePath);
++                String configFilePath) {
++            return getByteArrayForComponentInternal(configFilePath);
+         }
+ 
+         private byte @Nullable[] getByteArrayForMainComponent(
+-                String configApkFilePath) {
++                String configFilePath) {
+             byte[] curComponentByteArray = cachedComponentByteArray;
+             if (curComponentByteArray != null) {
+-                if (ConfigInfo.IS_DEBUG) {
++                if (DEBUG) {
+                     Log.i(TAG, "value has been cached for " + componentType);
+                 }
+                 return curComponentByteArray;
+@@ -193,7 +194,7 @@ public final class VanadiumConfParser {
+ 
+             Future<byte @Nullable[]> componentByteArray = this.componentByteArray;
+             if (componentByteArray == null) {
+-                if (ConfigInfo.IS_DEBUG) {
++                if (DEBUG) {
+                     Log.i(TAG, "no current component byte array for initialization yet");
+                 }
+                 return null;
+@@ -202,7 +203,7 @@ public final class VanadiumConfParser {
+             try {
+                 if (componentByteArray.isCancelled()) {
+                     componentByteArray = executor.submit(
+-                            () -> getByteArrayForMainComponentInternal(configApkFilePath));
++                            () -> getByteArrayForMainComponentInternal(configFilePath));
+                     this.componentByteArray = componentByteArray;
+                 }
+                 curComponentByteArray = componentByteArray.get();
+@@ -264,7 +265,7 @@ public final class VanadiumConfParser {
+             return null;
+         }
+ 
+-        return parsedComponent.getComponentByteArray(configs.configApkFilePath);
++        return parsedComponent.getComponentByteArray(configs.configFilePath);
+     }
+ 
+     public static long getConfigVersionCode() {
+@@ -290,33 +291,18 @@ public final class VanadiumConfParser {
+     }
+ 
+     private static void init(Context ctx, SpecType specType) {
+-        if (!verifyConfigPackage(ctx)) {
+-            Log.w(TAG, "not initializing parsing with unverified config package");
+-            return;
+-        }
+-
+         if (isInitialized()) {
+-            Log.w(TAG, "Not reinitializing on already parsed config package");
++            Log.w(TAG, "Not reinitializing already parsed bundled config");
+             return;
+         }
+ 
+         parseInBackground(ctx, specType);
+     }
+ 
+-    private static boolean verifyConfigPackage(Context ctx) {
+-        return verifyPackage(ctx, ConfigInfo.CONFIG_APK_PACKAGE,
+-                ConfigInfo.CONFIG_APK_SHA256_CERTDIGEST);
+-    }
+-
+-    private static boolean verifyPackage(Context ctx, String pkgName, byte[] sha256CertDigestBytes) {
+-        return ctx.getPackageManager().hasSigningCertificate(
+-                pkgName, sha256CertDigestBytes, PackageManager.CERT_INPUT_SHA256);
+-    }
+-
+     private static @Nullable ParsedConfigs getParsedConfigs() {
+         Future<@Nullable ParsedConfigs> curFutureParsedConfigs = futureParsedConfigs;
+         if (curFutureParsedConfigs == null) {
+-            if (ConfigInfo.IS_DEBUG) {
++            if (DEBUG) {
+                 Log.i(TAG, "config has " + ((parsedConfigs == null) ? "not yet " : "") + "been parsed");
+             }
+ 
+@@ -347,18 +333,6 @@ public final class VanadiumConfParser {
+ 
+     private static @Nullable ParsedConfigs parse(
+             Context ctx, SpecType specType) {
+-        PackageInfo unverifiedConfigPkgInfo = getPackageInfoOrNull(
+-                ctx, ConfigInfo.CONFIG_APK_PACKAGE, PackageManager.MATCH_DISABLED_COMPONENTS);
+-        if (unverifiedConfigPkgInfo == null) {
+-            Log.e(TAG, "unverified config package not found", new IllegalStateException());
+-            return null;
+-        }
+-
+-        if (!verifyConfigPackage(ctx)) {
+-            Log.w(TAG, "not parsing config with unverified config package");
+-            return ParsedConfigs.EMPTY;
+-        }
+-
+         PackageInfo browserOrWebViewPkgInfo = switch (specType) {
+             case BROWSER -> getPackageInfoOrNull(ctx, ctx.getPackageName(), 0);
+             case WEBVIEW -> {
+@@ -380,43 +354,40 @@ public final class VanadiumConfParser {
+             return ParsedConfigs.EMPTY;
+         }
+ 
+-        PackageInfo configPkgInfo = getPackageInfoOrNull(
+-                ctx, ConfigInfo.CONFIG_APK_PACKAGE, PackageManager.MATCH_DISABLED_COMPONENTS);
+-        if (configPkgInfo == null) {
+-            Log.e(TAG, "config package not found", new IllegalStateException());
+-            return ParsedConfigs.EMPTY;
+-        }
+-
+-        final long configVersionCode = configPkgInfo.getLongVersionCode();
++        final long configVersionCode = browserOrWebViewPkgInfo.getLongVersionCode();
+ 
+         final ParsedConfigs parsedConfigs = VanadiumConfParser.parsedConfigs;
+-        if (parsedConfigs != null) {
+-            if (configVersionCode <= parsedConfigs.configVersionCode) {
+-                Log.w(TAG, "Only update to newer versions are allowed to update parsed config," +
+-                        " returning the previously parsed config");
+-                return parsedConfigs;
+-            }
++        if (parsedConfigs != null && configVersionCode <= parsedConfigs.configVersionCode) {
++            Log.w(TAG, "Only newer versions are allowed to replace the parsed config;"
++                    + " returning the previously parsed config");
++            return parsedConfigs;
+         }
+ 
+-        ApplicationInfo configAppInfo = configPkgInfo.applicationInfo;
+-        if (configAppInfo == null) {
+-            Log.e(TAG, "config app info not found", new IllegalStateException());
++        ApplicationInfo appInfo = browserOrWebViewPkgInfo.applicationInfo;
++        if (appInfo == null) {
++            Log.e(TAG, "own application info not found", new IllegalStateException());
+             return ParsedConfigs.EMPTY;
+         }
+ 
+-        String configApkFilePath = configAppInfo.publicSourceDir;
++        // The ruleset and proto config are bundled in the browser/WebView APK.
++        // Their integrity is covered by the APK signature, so no separate config
++        // package or certificate check is required.
++        final String configFilePath = (appInfo.publicSourceDir != null
++                && !appInfo.publicSourceDir.isEmpty())
++                ? appInfo.publicSourceDir
++                : ctx.getPackageCodePath();
+         Configs configs;
+-        try (ZipFile f = new ZipFile(configApkFilePath)) {
+-            ZipEntry e = f.getEntry("proto_config.pb2");
++        try (ZipFile f = new ZipFile(configFilePath)) {
++            ZipEntry e = findEntry(f, "proto_config.pb2");
+             if (e == null) {
+-                Log.e(TAG, "missing config for runtime flag changes");
++                Log.e(TAG, "missing bundled proto_config.pb2");
+                 return ParsedConfigs.EMPTY;
+             }
+             try (InputStream inputStream = f.getInputStream(e)) {
+                 configs = Configs.parseFrom(inputStream);
+             }
+         } catch (IOException ignored) {
+-            Log.e(TAG, "unable to read zip file");
++            Log.e(TAG, "unable to read bundled config");
+             return ParsedConfigs.EMPTY;
+         }
+ 
+@@ -568,7 +539,7 @@ config_loop:
+                     }
+ 
+                     ParsedComponent parsedComponent = new ParsedComponent(component);
+-                    parsedComponent.initializeComponentByteArrayFetching(configApkFilePath);
++                    parsedComponent.initializeComponentByteArrayFetching(configFilePath);
+                     pendingComponents.put(componentTypeVal, parsedComponent);
+                     appendFlagsToTypes.accept(component.getDependentFlagsList());
+                 }
+@@ -579,27 +550,17 @@ config_loop:
+             pendingFlags.set(FlagType.ENABLED_SWITCH.getNumber(), new ParsedFlagSet(FlagType.ENABLED_SWITCH, enabledSwitchFlags));
+             pendingFlags.set(FlagType.DISABLED_SWITCH.getNumber(), new ParsedFlagSet(FlagType.DISABLED_SWITCH, disabledSwitchFlags));
+ 
+-            // Restart is required for config changes to take effect.
+-            attachPackageAsCurrentProcessDependency(ctx, ConfigInfo.CONFIG_APK_PACKAGE);
+             return new ParsedConfigs(pendingFlags, pendingComponents, configVersionCode,
+-                    configApkFilePath);
++                    configFilePath);
+         }
+     }
+ 
+-    // Attach the package as dependency of the current process to restart the browser
+-    // and webview when the provided package is updated.
+-    private static void attachPackageAsCurrentProcessDependency(
+-            Context ctx, String pkgName) {
+-        try {
+-            Context configApkContext = ctx.createPackageContext(pkgName,
+-                    Context.CONTEXT_INCLUDE_CODE | Context.CONTEXT_IGNORE_SECURITY);
+-            // The method that facilitates attaching a package as dependency of current process.
+-            configApkContext.getClassLoader();
+-        } catch (PackageManager.NameNotFoundException e) {
+-            Log.w(TAG, "App " + pkgName + " failed to be attached as dependency" +
+-                    " of browser or webview process", e);
++    private static @Nullable ZipEntry findEntry(ZipFile file, String name) {
++        ZipEntry entry = file.getEntry(name);
++        if (entry == null) {
++            entry = file.getEntry("assets/" + name);
+         }
+-
++        return entry;
+     }
+ 
+     private static @Nullable PackageInfo getPackageInfoOrNull(
+diff --git a/vanadium/chromium_src/chrome/android/BUILD.gn b/vanadium/chromium_src/chrome/android/BUILD.gn
+index af8397dc9f..cb8bb92a1b 100644
+--- a/vanadium/chromium_src/chrome/android/BUILD.gn
++++ b/vanadium/chromium_src/chrome/android/BUILD.gn
+@@ -25,6 +25,12 @@ if (_is_default_toolchain) {
+     # target_sdk_version = 37
+ 
+     enable_lint = false
++
++    # Bundle the content-blocking ruleset and proto config in the browser APK.
++    deps = [
++      "//vanadium/android_config/filter_lists:ruleset_assets",
++      "//vanadium/android_config/proto/assets:proto_config_assets",
++    ]
+   }
+ }
+ 
+-- 
+2.56.1
+

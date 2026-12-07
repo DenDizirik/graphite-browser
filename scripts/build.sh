@@ -150,10 +150,10 @@ rm -f "$RESULTS_DIR/last-build.json"
 START=$(date -u +%FT%TZ)
 BUILD_START=$SECONDS
 STATUS=0
-info "building vanadium_browser_apk vanadium_config_apk with $JOBS jobs ($MODE)"
+info "building vanadium_browser_apk with $JOBS jobs ($MODE)"
 # Keep the command status across tee, including GN failures.
 if gn gen "$OUT_DIR"; then
-    autoninja -C "$OUT_DIR" -j "$JOBS" vanadium_browser_apk vanadium_config_apk \
+    autoninja -C "$OUT_DIR" -j "$JOBS" vanadium_browser_apk \
         2>&1 | tee "$OUT_DIR/graphite-build.log" || STATUS=$?
 else
     STATUS=$?

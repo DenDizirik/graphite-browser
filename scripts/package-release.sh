@@ -18,12 +18,10 @@ RELEASE_DIR="$DIST/graphite-$VERSION"
 mkdir -p "$RELEASE_DIR"
 
 BROWSER="$DIST/Graphite-$VERSION-arm64-v8a.apk"
-CONFIG="$DIST/GraphiteConfig-$VERSION.apk"
-[[ -f $BROWSER && -f $CONFIG ]] \
-    || die "signed APKs for $VERSION are missing; run scripts/sign-apks.sh"
+[[ -f $BROWSER ]] \
+    || die "signed browser APK for $VERSION is missing; run scripts/sign-apks.sh"
 
 cp "$BROWSER" "$RELEASE_DIR/"
-cp "$CONFIG" "$RELEASE_DIR/"
 cp "$DIST/release-manifest.json" "$RELEASE_DIR/"
 cp "$DIST/SHA256SUMS" "$RELEASE_DIR/"
 (cd "$RELEASE_DIR" && sha256sum -c SHA256SUMS)

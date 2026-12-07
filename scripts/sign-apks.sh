@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Sign the browser and config APKs with a release identity and verify the
-# signatures. This script never prints or copies the passphrase.
+# Sign the browser APK with a release identity and verify the signature.
+# This script never prints or copies the passphrase.
 
 source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 lock_build
@@ -40,11 +40,9 @@ VERSION=$(state_value "$BUILD_RESULT" version_name)
 EXPECTED_DIGEST=$(state_value "$BUILD_RESULT" cert_digest)
 
 BROWSER_IN="$OUT_DIR/apks/VanadiumBrowser.apk"
-CONFIG_IN="$OUT_DIR/apks/VanadiumConfig.apk"
-[[ -f $BROWSER_IN && -f $CONFIG_IN ]] || die "expected browser and config APKs under $OUT_DIR/apks"
+[[ -f $BROWSER_IN ]] || die "expected browser APK under $OUT_DIR/apks"
 
 BROWSER_OUT="$DIST/Graphite-${VERSION}-arm64-v8a.apk"
-CONFIG_OUT="$DIST/GraphiteConfig-${VERSION}.apk"
 
 sign_one() {
     local input=$1 output=$2 aligned=$3
@@ -67,8 +65,7 @@ sign_one() {
 
 TMP="$DIST/.align-$$"
 sign_one "$BROWSER_IN" "$BROWSER_OUT" "$TMP-browser.apk"
-sign_one "$CONFIG_IN" "$CONFIG_OUT" "$TMP-config.apk"
 
-(cd "$DIST" && sha256sum "$(basename "$BROWSER_OUT")" "$(basename "$CONFIG_OUT")" > SHA256SUMS)
-info "signed artifacts:"
-sha256sum "$BROWSER_OUT" "$CONFIG_OUT" | sed 's/^/    /'
+(cd "$DIST" && sha256sum "$(basename "$BROWSER_OUT")" > SHA256SUMS)
+info "signed artifact:"
+sha256sum "$BROWSER_OUT" | sed 's/^/    /'
