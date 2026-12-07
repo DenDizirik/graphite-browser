@@ -1,73 +1,23 @@
 # Graphite
 
-**A hardened Chromium browser for Android.**
-
-Graphite is an independent, open-source Android browser built from
-[GrapheneOS Vanadium](https://github.com/GrapheneOS/Vanadium). It keeps
-Vanadium's portable hardening and adds a signed config APK for native content
-blocking. No extensions, telemetry, crypto or AI features.
+Graphite is an open-source Android browser based on [Vanadium](https://github.com/GrapheneOS/Vanadium). It brings Vanadium's browser-level security features to standard Android, including HTTPS-only browsing by default and blocking third-party cookies.
 
 ## Download
 
-[Latest release](https://github.com/DenDizirik/Graphite/releases/tag/v158.0.8127.107.6)
-· Android 14 (API 34) or later · arm64 only.
+[Get Graphite from Releases](https://github.com/DenDizirik/Graphite/releases/latest). It requires **Android 14 or later** on a **64-bit ARM device**.
 
-| APK | Package | Purpose |
-|---|---|---|
-| `Graphite-<version>-arm64-v8a.apk` | `io.github.dendizirik.graphite` | browser |
-| `GraphiteConfig-<version>.apk` | `io.github.dendizirik.graphite.config` | content-blocking lists and configuration |
+Install **Graphite** to browse. Add **Graphite Config** from the same release to enable built-in ad and tracker blocking.
 
-Both APKs are signed by the same production key. The browser works without the
-config APK, but native content blocking requires it.
+## Security update delays
 
-## Update delays
+| Graphite release | Matching Chrome for Android | Delay after Chrome | Matching Vanadium | Delay after Vanadium |
+| --- | --- | --- | --- | --- |
+| [158.0.8127.107.6](https://github.com/DenDizirik/Graphite/releases/tag/v158.0.8127.107.6) · Dec 7, 2026 | [158.0.8127.107](https://chromereleases.googleblog.com/2026/12/chrome-for-android-update.html?hl=en) · Dec 1 | **5d 10h 45m** | [158.0.8127.107.0](https://github.com/GrapheneOS/Vanadium/releases/tag/158.0.8127.107.0) · Dec 1 | **5d 6h 57m** |
 
-| Graphite | Chrome Android | Vanadium | Graphite released | vs Chrome | vs Vanadium |
-|---|---|---|---|---|---|
-| `158.0.8127.107.6` | `158.0.8127.107` | `158.0.8127.107.0` | 2026-12-07 | **5d 10h** | **5d 6h** |
-| — | `159.0.8154.58` | pending upstream | — | — | — |
+Each delay measures the time from the matching upstream release to the public Graphite release. Chrome dates come from [Chromium Dash](https://chromiumdash.appspot.com/fetch_releases?channel=Stable&platform=Android&num=100). Vanadium and Graphite dates come from GitHub Releases. Times are UTC and delays are rounded to the nearest minute.
 
-Chrome `158.0.8127.107` was released on 2026-12-01; Vanadium
-`158.0.8127.107.0` was tagged on 2026-12-01 23:36 UTC.
+## License
 
-<details>
-<summary><strong>What Graphite preserves from GrapheneOS Vanadium</strong></summary>
+Graphite-specific changes use [GPL-2.0-only](LICENSE). See the [upstream license exceptions](LICENSES/README.md), [third-party licenses](LICENSES/THIRD_PARTY-NOTICES.md), and [attribution](NOTICE).
 
-- CFI, stack protector, stack-clash protection, zero-initialized locals and
-  the V8 heap sandbox.
-- Android renderer sandbox and seccomp, isolated renderer UIDs, site isolation
-  and state partitioning.
-- HTTPS-only defaults, third-party cookie blocking and reduced client hints.
-- Native content blocking through the signed Graphite Config APK.
-- No extensions, active telemetry, crypto or AI features.
-
-</details>
-
-<details>
-<summary><strong>What Graphite cannot preserve on standard Android</strong></summary>
-
-- GrapheneOS `hardened_malloc` and kernel/SELinux dynamic-code restrictions.
-- Guaranteed MTE operation on hardware that does not expose it.
-- GrapheneOS connectivity-check and coarse-location APIs; fallback behaviour
-  applies where those APIs are absent.
-- GrapheneOS-level operating-system hardening or security equivalence.
-
-</details>
-
-## Building
-
-The source is pinned by `config/upstream.json` and driven by
-`scripts/fetch-upstream.sh` and `scripts/build.sh`. A local keystore is required
-for signing; the script headers document the required environment.
-
-## Licensing
-
-Graphite-specific changes are **GPL-2.0-only**; the full text is in
-[LICENSE](LICENSE). Vanadium-derived portions keep the upstream GPL-2.0-only
-terms with the compatibility exceptions in [LICENSES/](LICENSES/README.md).
-Chromium and third-party components retain their own licenses; see
-[LICENSES/THIRD_PARTY-NOTICES.md](LICENSES/THIRD_PARTY-NOTICES.md). The
-copyright and attribution notice is in [NOTICE](NOTICE).
-
-Graphite is **not affiliated with, endorsed by, or sponsored by GrapheneOS**.
-"Vanadium" and "GrapheneOS" describe the technical origin only.
+Graphite is an independent project. Some Vanadium protections depend on GrapheneOS itself. The [project notice](NOTICE) explains the relationship.
