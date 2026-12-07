@@ -40,12 +40,11 @@ cp -a "$ROOT"/scripts "$SOURCE_STAGE/scripts"
 cp -a "$ROOT"/tests "$SOURCE_STAGE/tests"
 cp -a "$ROOT"/config "$SOURCE_STAGE/config"
 cp -a "$ROOT"/branding "$SOURCE_STAGE/branding"
-cp "$ROOT"/README.md "$ROOT"/LICENSE "$ROOT"/LICENSE.GPL-2.0 \
-   "$ROOT"/LICENSE.Apache-2.0-note "$ROOT"/LICENSE.FTL-note \
-   "$ROOT"/LICENSE.WebView-note "$ROOT"/BUILDING.md \
+cp "$ROOT"/README.md "$ROOT"/LICENSE "$ROOT"/NOTICE "$ROOT"/BUILDING.md \
    "$ROOT"/RELEASE-CHECKLIST.md "$ROOT"/SECURITY-MITIGATIONS.md \
    "$ROOT"/THIRD_PARTY-NOTICES.md \
    "$SOURCE_STAGE/" 2>/dev/null || true
+cp -a "$ROOT"/LICENSES "$SOURCE_STAGE/"
 mkdir -p "$SOURCE_STAGE/upstream-vanadium"
 cp -a "$VANADIUM_DIR"/patches "$SOURCE_STAGE/upstream-vanadium/patches"
 if [[ -d "$CHROMIUM_DIR/vanadium/android_config/filter_lists" ]]; then
