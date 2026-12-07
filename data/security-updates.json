@@ -50,11 +50,11 @@
       "chrome_released_utc": "2026-12-01T19:49:00Z",
       "vanadium_tag": "158.0.8127.107.0",
       "vanadium_released_utc": "2026-12-01T23:36:40Z",
-      "graphite_version": null,
-      "graphite_released_utc": null,
-      "build_status": "not-built",
-      "test_status": "untested",
-      "notes": ""
+      "graphite_version": "158.0.8127.107.6",
+      "graphite_released_utc": "2026-12-07T06:34:25Z",
+      "build_status": "success",
+      "test_status": "partial",
+      "notes": "Production-signed; content blocking, MTE and full site isolation runtime-unverified."
     },
     {
       "chrome_version": "158.0.8127.94",

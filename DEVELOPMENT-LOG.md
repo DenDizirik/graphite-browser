@@ -490,3 +490,18 @@ history. Dates are UTC unless noted.
   development-signed APK was uploaded. The public history is a single clean
   root commit; the older local history remains private. Obtainium testing was
   not performed.
+
+## 2026-12-07 — Public presentation and licensing cleanup
+
+- Reduced the public README to the product summary, download links, a compact
+  update-delay table and documentation links. Full technical details remain in
+  the dedicated documents.
+- Recorded the published `.6` release in `data/graphite-releases.json` and the
+  generated update history. The README table reports 5d 10h versus Chrome
+  Android 158 and 5d 6h versus Vanadium 158; Chrome 159 remains pending
+  upstream.
+- Consolidated licensing without changing upstream texts: root `LICENSE` is
+  the GPL-2.0 text, `NOTICE` carries copyright and attribution, and the three
+  Vanadium compatibility exceptions are under `LICENSES/`. This removes the
+  misleading pile of similarly named license files at the repository root and
+  lets GitHub detect the GPL-2.0 license.

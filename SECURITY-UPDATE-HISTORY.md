@@ -18,7 +18,7 @@ abandoning the Vanadium patch stack; the delay is reported below.
 | 159.0.8154.33 | 2026-11-24 17:34 UTC | pending upstream | — | — | — | not-built | untested |  |
 | 159.0.8154.18 | 2026-11-18 18:58 UTC | pending upstream | — | — | — | not-built | untested |  |
 | 158.0.8127.108 | 2026-12-02 19:16 UTC | pending upstream | — | — | — | not-built | untested |  |
-| 158.0.8127.107 | 2026-12-01 19:49 UTC | 158.0.8127.107.0 | — | — | — | not-built | untested |  |
+| 158.0.8127.107 | 2026-12-01 19:49 UTC | 158.0.8127.107.0 | 2026-12-07 06:34 UTC | 5d 10h | 5d 6h | success | partial | Production-signed; content blocking, MTE and full site isolation runtime-unverified. |
 | 158.0.8127.94 | 2026-12-01 19:49 UTC | pending upstream | — | — | — | not-built | untested |  |
 | 158.0.8127.93 | 2026-11-24 17:34 UTC | pending upstream | — | — | — | not-built | untested |  |
 | 158.0.8127.92 | 2026-11-23 21:30 UTC | 158.0.8127.92.0 | — | — | — | not-built | untested |  |
@@ -59,11 +59,11 @@ Entries shown: 40 of 337. Full data: `data/security-updates.json`.
 
 ## Delay summary
 
-- Completed Graphite releases: 0
-- Median delay vs Chrome: n/a
-- Maximum delay vs Chrome: n/a
-- Median delay vs Vanadium: n/a
-- Maximum delay vs Vanadium: n/a
+- Completed Graphite releases: 1
+- Median delay vs Chrome: 5d 10h
+- Maximum delay vs Chrome: 5d 10h
+- Median delay vs Vanadium: 5d 6h
+- Maximum delay vs Vanadium: 5d 6h
 
 Failed or delayed releases remain in the table. Entries are never removed to
 improve the published statistics.
