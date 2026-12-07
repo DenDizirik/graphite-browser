@@ -1,0 +1,39 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: DenDizirik <dendizirik@users.noreply.github.com>
+Date: Sun, 6 Dec 2026 22:06:39 +0000
+Subject: [PATCH] branding: set the config APK application label
+
+The config APK label is supplied by the GN template variable in
+vanadium/android_config/BUILD.gn, not only by the manifest default. The
+previous branding patch changed the default but the APK still displayed
+"Vanadium Config".
+
+Set both release and testing labels to Erbium Config / Erbium Config Test.
+This changes only the user-visible label; package identity, versions and the
+signing-certificate binding are unaffected.
+---
+ vanadium/android_config/BUILD.gn | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/vanadium/android_config/BUILD.gn b/vanadium/android_config/BUILD.gn
+index b75fff6d51..ea9f514776 100644
+--- a/vanadium/android_config/BUILD.gn
++++ b/vanadium/android_config/BUILD.gn
+@@ -11,7 +11,7 @@ assert(is_android)
+ 
+ config_apk_tmpl("vanadium_config_apk") {
+   apk_name = "VanadiumConfig"
+-  application_label = "Vanadium Config"
++  application_label = "Erbium Config"
+   deps = [
+     "filter_lists:ruleset_assets",
+     "proto/assets:proto_config_assets",
+@@ -21,7 +21,7 @@ config_apk_tmpl("vanadium_config_apk") {
+ config_apk_tmpl("vanadium_config_for_testing_apk") {
+   testonly = true
+   apk_name = "VanadiumConfigTest"
+-  application_label = "Vanadium Config Test"
++  application_label = "Erbium Config Test"
+ }
+ 
+ # An empty group included in //BUILD.gn to make this and other config apk type build

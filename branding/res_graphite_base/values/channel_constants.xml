@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+Copyright 2026 Graphite contributors
+Use of this source code is governed by a GPL-2.0-only license that can be
+found in the LICENSE file.
+-->
+
+<resources xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- The application name displayed to the user. -->
+    <string name="app_name" translatable="false">Graphite</string>
+    <string name="bookmark_widget_title" translatable="false">Graphite bookmarks</string>
+    <string name="search_widget_title" translatable="false">Graphite search</string>
+    <string name="quick_action_search_widget_title" translatable="false">Graphite quick action search</string>
+</resources>

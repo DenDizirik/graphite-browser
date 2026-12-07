@@ -1,0 +1,16 @@
+Copyright © 2026 Graphite contributors
+
+Graphite is an independent downstream of GrapheneOS Vanadium. The original
+Vanadium project is Copyright © 2016-2026 GrapheneOS and its contributors.
+
+Graphite-specific patches, scripts and documentation are available under the
+terms of the GNU General Public License version 2 only, according to
+LICENSE.GPL-2.0. See LICENSE.WebView-note, LICENSE.Apache-2.0-note and
+LICENSE.FTL-note for exceptions that apply to portions inherited from
+Vanadium.
+
+The Chromium source code and third-party components retain their respective
+licenses. Nothing in this repository replaces or weakens upstream copyright
+notices.
+
+Graphite is not affiliated with, endorsed by, or sponsored by GrapheneOS.
