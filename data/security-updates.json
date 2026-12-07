@@ -50,11 +50,11 @@
       "chrome_released_utc": "2026-12-01T19:49:00Z",
       "vanadium_tag": "158.0.8127.107.0",
       "vanadium_released_utc": "2026-12-01T23:36:40Z",
-      "graphite_version": "158.0.8127.107.6",
-      "graphite_released_utc": "2026-12-07T06:34:25Z",
+      "graphite_version": "158.0.8127.107.7",
+      "graphite_released_utc": "2026-12-07T12:16:37Z",
       "build_status": "success",
       "test_status": "partial",
-      "notes": "Production-signed; content blocking, MTE and full site isolation runtime-unverified."
+      "notes": "Single bundled-config APK; content blocking, MTE and full site isolation runtime-unverified."
     },
     {
       "chrome_version": "158.0.8127.94",

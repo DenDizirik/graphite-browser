@@ -71,8 +71,7 @@ NOTES="$RELEASE_DIR/RELEASE-NOTES.md"
 cat > "$NOTES" <<EOF
 Graphite $VERSION
 
-Production-signed release. See README.md for download and update-delay details.
-Verify the artifacts with SHA256SUMS.
+Production-signed single-APK release. See README.md for download and update-delay details.
 EOF
 
 (cd "$RELEASE_DIR" && sha256sum *.apk *.tar.xz > SHA256SUMS && sha256sum -c SHA256SUMS)

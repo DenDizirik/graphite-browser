@@ -64,10 +64,7 @@ git -C "$ROOT" tag -a "v$VERSION" -m "Graphite $VERSION"
 git -C "$ROOT" push origin "v$VERSION"
 
 gh release create "v$VERSION" \
-    "$RELEASE_DIR"/*.apk \
-    "$RELEASE_DIR"/SHA256SUMS \
-    "$RELEASE_DIR"/release-manifest.json \
-    "$RELEASE_DIR"/graphite-"$VERSION"-source.tar.xz \
+    "$RELEASE_DIR"/Graphite-*-arm64-v8a.apk \
     --title "Graphite $VERSION" \
     --notes-file "$RELEASE_DIR/RELEASE-NOTES.md" \
     --latest

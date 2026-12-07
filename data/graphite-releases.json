@@ -2,17 +2,17 @@
   "schema_version": 1,
   "releases": [
     {
-      "graphite_version": "158.0.8127.107.6",
+      "graphite_version": "158.0.8127.107.7",
       "chrome_version": "158.0.8127.107",
       "vanadium_tag": "158.0.8127.107.0",
-      "released_utc": "2026-12-07T06:34:25Z",
+      "released_utc": "2026-12-07T12:16:37Z",
       "build_status": "success",
       "test_status": "partial",
-      "notes": "Production-signed; content blocking, MTE and full site isolation runtime-unverified.",
-      "browser_version_code": 812711304,
-      "config_version_code": 812710706,
-      "browser_sha256": "5eb9efbc8c04555490daba5a8686a49282d0ecd20d7b2b2819887434cb8413bb",
-      "config_sha256": "7efe4aac2dd8c50c35bb93c0385237f13916a3820b49787979fae3cabb075e42"
+      "notes": "Single bundled-config APK; content blocking, MTE and full site isolation runtime-unverified.",
+      "browser_version_code": 812711404,
+      "config_version_code": null,
+      "browser_sha256": "db8e83bfb43d2eeb14b22509753d99be1c98c62cc3e894786d49dd52838bb0a0",
+      "config_sha256": null
     }
   ]
 }
