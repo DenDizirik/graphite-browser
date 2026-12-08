@@ -1,16 +1,17 @@
 # Regional language check
 
-This is the repeatable device check used for the fresh profile.
+This is the repeatable device check used for the fresh profile. For a dev
+test build, substitute `app.graphitebrowser.android.test`.
 
 ## Change language
 
 ```bash
-adb shell cmd locale set-app-locales io.github.dendizirik.graphite \
+adb shell cmd locale set-app-locales app.graphitebrowser.android \
   --user 10 --locales de-DE
-adb shell cmd locale get-app-locales io.github.dendizirik.graphite --user 10
-adb shell am force-stop --user 10 io.github.dendizirik.graphite
+adb shell cmd locale get-app-locales app.graphitebrowser.android --user 10
+adb shell am force-stop --user 10 app.graphitebrowser.android
 adb shell am start --user 10 \
-  -n io.github.dendizirik.graphite/com.google.android.apps.chrome.Main
+  -n app.graphitebrowser.android/com.google.android.apps.chrome.Main
 ```
 
 Load a loopback page and inspect the request header with a small logging
@@ -36,6 +37,6 @@ The check proves the language input and the Config condition, not the exact
 runtime-selected asset. Revert to `en-US` after the test:
 
 ```bash
-adb shell cmd locale set-app-locales io.github.dendizirik.graphite \
+adb shell cmd locale set-app-locales app.graphitebrowser.android \
   --user 10 --locales en-US
 ```

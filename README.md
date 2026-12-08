@@ -23,7 +23,7 @@
 </p>
 
 <p align="center">
-  <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium%3A%2F%2Fapp%2F%257B%2522id%2522%253A%2522io.github.dendizirik.graphite%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fgithub.com%252FDenDizirik%252Fgraphite-browser%2522%252C%2522author%2522%253A%2522DenDizirik%2522%252C%2522name%2522%253A%2522Graphite%2522%257D"><img src="https://raw.githubusercontent.com/ImranR98/Obtainium/c570dccb097e7d5593234c369a359b730a128d5a/assets/graphics/badge_obtainium.png" width="176" alt="Get Graphite on Obtainium"></a>
+  <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium%3A%2F%2Fapp%2F%257B%2522id%2522%253A%2522app.graphitebrowser.android%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fgithub.com%252FDenDizirik%252Fgraphite-browser%2522%252C%2522author%2522%253A%2522DenDizirik%2522%252C%2522name%2522%253A%2522Graphite%2522%257D"><img src="https://raw.githubusercontent.com/ImranR98/Obtainium/c570dccb097e7d5593234c369a359b730a128d5a/assets/graphics/badge_obtainium.png" width="176" alt="Get Graphite on Obtainium"></a>
 </p>
 
 ---
@@ -89,14 +89,35 @@ upstream releases are tracked.
    fingerprint of its release signing certificate.
 
 ```text
-io.github.dendizirik.graphite
+app.graphitebrowser.android
 78:30:0C:8B:33:8D:F2:9A:4F:98:4D:38:AF:13:FC:E1:CA:02:BC:8E:3C:57:DA:63:39:61:B3:A4:C7:25:3E:1A
 ```
+
+Releases up to `v158.0.8127.107.9` use `io.github.dendizirik.graphite`;
+verify the APK you downloaded against its matching package ID.
 
 3. In your file manager, select the downloaded Graphite APK and choose
    **Share → AppVerifier**.
 4. Tap **Verify from clipboard** and look for **SUCCESS** under
    **Verification Status**.
+
+## Package ID and upgrades
+
+Graphite's next build uses `app.graphitebrowser.android` (WebView:
+`app.graphitebrowser.android.webview`; test builds:
+`app.graphitebrowser.android.test`). Releases up to `v158.0.8127.107.9` use
+`io.github.dendizirik.graphite`.
+
+Android treats the two IDs as separate applications. Installing the new APK
+does not migrate or delete data from the old app; both can coexist. Bookmarks,
+history, passwords, settings and open tabs are stored per package, so export
+anything you need before uninstalling the old app. Uninstalling the old app
+deletes its data. You may need to select the new app as the default browser and
+for links.
+
+Obtainium entries are tied to the package they track. See
+[docs/OBTAINIUM.md](docs/OBTAINIUM.md#package-id-change) for the old-entry
+procedure.
 
 ## Self-built Config
 

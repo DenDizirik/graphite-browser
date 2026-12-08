@@ -44,8 +44,9 @@
   },
   "project": {
     "name": "Graphite",
-    "browser_package": "io.github.dendizirik.graphite",
-    "webview_package": "io.github.dendizirik.graphite.webview",
+    "browser_package": "app.graphitebrowser.android",
+    "webview_package": "app.graphitebrowser.android.webview",
+    "test_package": "app.graphitebrowser.android.test",
     "production_signing_cert_sha256": "78300c8b338df29a4f984d38af13fce1ca02bc8e3c57da633961b3a4c7253e1a",
     "target_cpu": "arm64",
     "minimum_android_sdk": 34,

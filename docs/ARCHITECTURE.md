@@ -20,7 +20,9 @@ display. See `patches/series`.
 
 ## Single APK
 
-- Package: `io.github.dendizirik.graphite`
+- Package: `app.graphitebrowser.android`
+- WebView package: `app.graphitebrowser.android.webview` (not shipped)
+- Test builds: `app.graphitebrowser.android.test`
 - arm64-v8a only, minSdk 34
 - No separate Config APK (GrapheneOS ships `app.vanadium.config` separately)
 - No browser self-update

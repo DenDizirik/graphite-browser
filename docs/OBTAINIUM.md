@@ -10,6 +10,9 @@ The release also contains the corresponding source archive, release manifest,
 release notes and `SHA256SUMS`. Obtainium should select the `.apk` asset; the
 source archive and metadata are not installable APKs.
 
+The next build uses `app.graphitebrowser.android`. Releases up to
+`v158.0.8127.107.9` use `io.github.dendizirik.graphite`.
+
 ## Add Graphite to Obtainium
 
 1. Install Obtainium from its official source.
@@ -20,12 +23,48 @@ source archive and metadata are not installable APKs.
 4. Use the production certificate fingerprint from `README.md` as the expected
    signer if Obtainium supports signer verification.
 5. Install the selected release. Android will update an existing Graphite
-   installation only if the package ID and signing certificate match.
+   installation only if the package ID and signing certificate match. The new
+   package ID is a separate app; see [Package ID change](#package-id-change).
 
 Do not use the source archive or `release-manifest.json` as an APK. Do not
 install a `.test` APK from a review archive over the production package.
 
-## Verified release metadata
+## Package ID change
+
+Graphite's next build uses `app.graphitebrowser.android` instead of
+`io.github.dendizirik.graphite`. Android treats them as separate applications:
+
+- Installing the new APK does not migrate data and does not remove the old app.
+- Both can coexist; each has separate data, permissions and provider
+  authorities derived from its application ID.
+- Uninstalling the old app deletes its data.
+- Export bookmarks, passwords and settings first if you need them. There is no
+  automatic data migration and `allowBackup=false`.
+
+A dev-signed `app.graphitebrowser.android.test` build was installed alongside
+the old `.12` package on Android 14. Both remained installed with separate UIDs
+and data directories; the old `localStorage` marker was still readable while
+the new app had no marker. The new test APK's provider authorities were all
+prefixed with `app.graphitebrowser.android.test`, and its manifest contained no
+old-ID strings. The production package `app.graphitebrowser.android` was built
+with the development key only for manifest inspection; no production-signed
+new APK exists yet.
+
+Existing Obtainium entry:
+
+1. The old entry tracks the old package. It cannot update the new package.
+2. Add a new entry with the same GitHub source after the new release is
+   published. Obtainium will select the new APK and package.
+3. Keep the old entry only while you keep the old app. Removing an Obtainium
+   entry does not uninstall the app.
+4. If Obtainium shows a package mismatch or asks to replace the app, create a
+   new entry instead of uninstalling the old app to force an update.
+5. After installing the new app, reselect it as the default browser if needed.
+
+Do not install a `.test` build over the production package; use the matching
+package and signing key.
+
+## Historical release metadata (old package ID)
 
 Public release `v158.0.8127.107.9` (2026-12-08) was inspected read-only:
 
@@ -39,10 +78,11 @@ Public release `v158.0.8127.107.9` (2026-12-08) was inspected read-only:
 - signer SHA-256:
   `78300c8b338df29a4f984d38af13fce1ca02bc8e3c57da633961b3a4c7253e1a`.
 
-This proves the public release metadata and asset naming are suitable for
-Obtainium.
+This section documents the historical public `.9` release and its old package
+ID. The metadata is not renamed for the new package. The next build uses
+`app.graphitebrowser.android`.
 
-## Live Obtainium check (2026-12-08)
+## Historical live Obtainium check (old package ID)
 
 Obtainium 1.7.5 (`dev.imranr.obtainium.fdroid`, F-Droid build) was installed in
 a secondary profile on Android 14. The add form accepted
@@ -73,7 +113,9 @@ behavior is therefore **not** claimed as tested, and G-21 remains partial.
 
 ## Update and data evidence
 
-Tested on Android 14 in a secondary profile.
+Tested on Android 14 in a secondary profile. This evidence uses the historical
+`.12` package `io.github.dendizirik.graphite`; it is not relabeled for the new
+package ID.
 
 - production `.12` (versionCode `812711904`) installed over `.11` with
   `firstInstallTime` unchanged at `2026-12-07 04:41:36`;
@@ -89,3 +131,5 @@ Tested on Android 14 in a secondary profile.
 Tested installation and basic operation on Android 14. Android 15,
 16 and 17, GrapheneOS-specific behavior and Pixel 9a installation are **not**
 claimed as tested in this cycle. The APK declares minSdk 34 and targetSdk 36.
+The next build uses `app.graphitebrowser.android`; the `.12` evidence above used
+the old package ID.

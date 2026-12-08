@@ -7,11 +7,21 @@ set -o errexit
 set -o nounset
 set -o pipefail
 
-BROWSER_PACKAGE=io.github.dendizirik.graphite
+ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
+BROWSER_PACKAGE=${GRAPHITE_BROWSER_PACKAGE:-$(
+    python3 - "$ROOT/config/upstream.json" <<'PY'
+import json
+import sys
+with open(sys.argv[1], encoding="utf-8") as handle:
+    print(json.load(handle)["project"]["browser_package"])
+PY
+)}
 OUTDIR=${1:-"./device-report-$(date -u +%Y%m%dT%H%M%SZ)"}
+USER_ID=${GRAPHITE_USER_ID:-$(adb shell am get-current-user | tr -d '\r')}
 
 command -v adb >/dev/null || { echo "adb not found" >&2; exit 1; }
 [[ $(adb get-state 2>/dev/null) == device ]] || { echo "no authorised device" >&2; exit 1; }
+[[ $USER_ID =~ ^[0-9]+$ ]] || { echo "invalid Android user id: $USER_ID" >&2; exit 1; }
 
 mkdir -p "$OUTDIR"
 
@@ -24,7 +34,7 @@ mkdir -p "$OUTDIR"
     done
 } > "$OUTDIR/device.txt"
 
-adb shell pm list packages | tr -d '\r' | sort > "$OUTDIR/packages.txt"
+adb shell pm list packages --user "$USER_ID" | tr -d '\r' | sort > "$OUTDIR/packages.txt"
 adb shell dumpsys package "$BROWSER_PACKAGE" > "$OUTDIR/browser-package.txt" 2>&1 || true
 adb shell ps -A > "$OUTDIR/processes.txt" 2>&1 || true
 
