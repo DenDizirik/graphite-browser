@@ -44,6 +44,14 @@ expect_fail() {
 expect_ok "valid release and matching tag" "$RELEASE_DIR" "$TAG"
 expect_fail "tag points to a different commit" "$RELEASE_DIR" "v158.0.8127.107.10" "does not match"
 
+cp -a --reflink=auto "$RELEASE_DIR" "$TMP/missing-sums"
+rm -f "$TMP/missing-sums/SHA256SUMS"
+expect_fail "full release missing SHA256SUMS" "$TMP/missing-sums" "$TAG" "incomplete"
+
+cp -a --reflink=auto "$RELEASE_DIR" "$TMP/extra-file"
+printf 'unexpected\n' > "$TMP/extra-file/notes.txt"
+expect_fail "full release with an unexpected file" "$TMP/extra-file" "$TAG" "unexpected release files"
+
 # Source archive content mismatch with all public hashes updated: only the
 # Git-object comparison can catch this.
 cp -a --reflink=auto "$RELEASE_DIR" "$TMP/tampered"

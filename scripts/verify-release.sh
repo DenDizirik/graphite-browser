@@ -301,7 +301,7 @@ if [[ -n $SOURCE_ARCHIVE ]]; then
         scripts/update-filter-lists.sh scripts/verify-config-reproducibility.sh \
         tests/static-checks.sh tests/repository-checks.sh \
         docs/ARCHITECTURE.md docs/HARDENING.md docs/VERIFICATION.md \
-        docs/COMPONENTS.md docs/SAFE-BROWSING.md docs/CONFIG-BUILD.md \
+        docs/COMPONENTS.md docs/CONFIG-BUILD.md \
         data/graphite-releases.json data/security-updates.json \
         data/upstream-latest.json \
         SOURCE-IDENTITY.json SOURCE-OFFER.txt SOURCE-MANIFEST.json \

@@ -17,6 +17,12 @@ VersionCode: `<code>`
 - Graphite Config resource revision: `<revision>`
 - Config reproducibility: `<22/22 identical|not checked>`
 
+## VirusTotal
+
+- [VirusTotal report for the arm64-v8a APK](https://www.virustotal.com/gui/file/{sha256})
+- External reputation check keyed by the APK SHA-256; it does not replace
+  signature, manifest, source archive or Config verification.
+
 ## Verification
 
 - `tests/repository-checks.sh`: <pass|fail>

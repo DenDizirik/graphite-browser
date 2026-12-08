@@ -1,15 +1,17 @@
 # Obtainium installation and updates
 
-Graphite publishes a single ARM64 APK per GitHub release:
+Graphite publishes one ARM64 APK per GitHub release:
 
 ```text
 Graphite-<version>-arm64-v8a.apk
 ```
 
-The release page publishes the ARM64 APK. GitHub also exposes the tag's
-**Source code (zip/tar.gz)**. The release notes contain the package name,
-certificate fingerprint, APK SHA-256 and AppVerifier instructions. Obtainium
-should select the `.apk` asset; source archives are not installable APKs.
+The release page also publishes the corresponding source archive,
+`release-manifest.json`, `RELEASE-NOTES.md` and `SHA256SUMS`. GitHub exposes
+the tag's **Source code (zip/tar.gz)** archives as well. The release notes
+contain the package name, certificate fingerprint, APK/source SHA-256 values
+and AppVerifier instructions. Obtainium should select the `.apk` asset; the
+source archive, manifest, checksums and release notes are not installable APKs.
 
 ## Add Graphite to Obtainium
 
@@ -23,8 +25,9 @@ should select the `.apk` asset; source archives are not installable APKs.
 5. Install the selected release. Android will update an existing Graphite
    installation only if the package ID and signing certificate match.
 
-Do not use the source code archive or release notes as an APK. Do not
-install a `.test` APK from a review archive over the production package.
+Do not use the source archive, source code archive, manifest, checksums or
+release notes as an APK. Do not install a `.test` APK from a review archive over
+the production package.
 
 ## Update behavior and signing
 

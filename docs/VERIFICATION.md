@@ -17,22 +17,37 @@
 - Config: schema `228`, resource revision `2026-12-08.2`, 22 assets
 - Build commit/tag: `e04907925e42de3e31bf8dbacd3e73cc1657fbd9` /
   `v158.0.8127.107.13`
-- Public release assets: the APK plus GitHub's **Source code (zip/tar.gz)**.
-  No separate source archive, manifest or checksum file is uploaded.
-- Authoritative metadata: hidden `GRAPHITE-RELEASE-METADATA` block in the
-  release notes body. It records the APK hash/size, package, versionCode,
-  minSdk, ABI, signer, Config schema/revision, all 22 Config asset hashes/sizes
-  and the source-lock hash.
-- Release verifier: `scripts/verify-published-release.sh` verifies the APK
-  against that block, the tag commit, the pinned signer/package and the fixed
-  Config assets. It fails closed if the metadata block is missing.
-- Negative tests: `tests/published-release-checks.sh` covers full-release and
-  APK-only metadata paths, including missing metadata, wrong APK hash,
-  versionCode, Config asset hash, Config revision, minSdk, missing asset and
-  tag mismatch.
-- GitHub Actions: [repository checks](https://github.com/DenDizirik/graphite-browser/actions/runs/48167480480)
-  and [release checks](https://github.com/DenDizirik/graphite-browser/actions/runs/48167496762)
-  completed successfully for commit `4a06664`.
+- Source archive SHA-256:
+  `8ea5651539c4f1d85e0af015209de0e7453cc7182b2ca6a0064e1dea7d9b6f73`
+- Manifest SHA-256:
+  `8344fcb434fe42be2b93ebffe37dafba1f61829031862e0e231cd7c8ded269d3`
+- Public release assets: the APK, source archive, `release-manifest.json`,
+  `RELEASE-NOTES.md` and `SHA256SUMS`. GitHub also provides the tag's
+  **Source code (zip/tar.gz)** archives.
+- VirusTotal report:
+  <https://www.virustotal.com/gui/file/2c611876b671ca6cd7cb4996611e6c1c459d2fb208703a6ac6188704e70cbdac>.
+  This is an external reputation check keyed by the APK SHA-256. Results can
+  change over time and are not part of the signed artifact; VirusTotal does not
+  replace signature, manifest, source archive or Config verification.
+- Authoritative metadata: `release-manifest.json` plus a visible **Release
+  verification** summary and a hidden `GRAPHITE-RELEASE-METADATA` block in the
+  release notes. The manifest records the build commit, APK/source hashes,
+  package, versionCode, minSdk, ABI, signer, Config schema/revision and all 22
+  Config asset hashes.
+- Release verifier: `scripts/verify-published-release.sh` verifies the
+  `SHA256SUMS` set, manifest, source archive against the tag commit, APK
+  signature/identity, Config assets and the pinned package/certificate. It
+  fails closed if part of the full release set is missing. The metadata-only
+  path remains for older releases that do not carry the sidecar files.
+- Negative tests: `tests/published-release-checks.sh` passes 14 checks across
+  full-release and APK-only metadata paths, including a partial full-release
+  set, unexpected files, missing metadata, wrong APK hash, versionCode, Config
+  asset hash, Config revision, minSdk, missing asset and tag mismatch.
+- GitHub Actions: the
+  [repository checks](https://github.com/DenDizirik/graphite-browser/actions/workflows/repository-checks.yml)
+  and
+  [release checks](https://github.com/DenDizirik/graphite-browser/actions/workflows/release-checks.yml)
+  workflows run for the current release commit.
 - Runtime: not repeated for `.13`; see historical evidence below.
 
 ## Evidence levels

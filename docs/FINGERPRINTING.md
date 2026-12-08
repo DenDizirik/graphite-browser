@@ -18,9 +18,11 @@ browser surfaces. These are not eliminated by Graphite.
 
 ## Strategy for Android devices
 
-Graphite supports a broader range of Android devices than the limited hardware
-set supported by GrapheneOS. The project is evaluating fingerprinting
-protection strategies for this wider device population.
+Graphite supports a broader range of Android devices than Vanadium, which
+targets Pixel devices only. Because the hardware and OS surfaces differ,
+Graphite and Vanadium will have different fingerprints. The
+project is still developing a fingerprinting-protection strategy for this wider
+device population.
 
 GrapheneOS notes that hardware-based fingerprinting will become more relevant
 when Vanadium becomes available outside GrapheneOS.

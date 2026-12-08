@@ -31,13 +31,6 @@ remote Config channel.
 Filter lists are compiled into the signed APK. Graphite does not fetch rules
 from a remote list server. An APK update is required to change the lists.
 
-## Safe Browsing
-
-Safe Browsing is disabled by default, as in Vanadium. This reduces phishing and
-malware warnings; it is a deliberate trade-off, not a claim that Safe Browsing
-is unnecessary. The user can review the setting but Graphite does not silently
-enable reporting.
-
 ## Private mode
 
 Private mode uses Chromium's normal ephemeral profile behavior. It does not add

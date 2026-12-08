@@ -85,7 +85,9 @@ trap 'rm -rf "$STAGE"' EXIT
 for file in \
     "Graphite-$VERSION-arm64-v8a.apk" \
     "graphite-$VERSION-source.tar.xz" \
-    "RELEASE-NOTES.md"; do
+    "release-manifest.json" \
+    "RELEASE-NOTES.md" \
+    "SHA256SUMS"; do
     cp --reflink=auto "$RELEASE_DIR/$file" "$STAGE/$file"
 done
 
@@ -97,6 +99,11 @@ GRAPHITE_SOURCE_ARCHIVE="$STAGE/graphite-$VERSION-source.tar.xz" \
 python3 - "$STAGE/release-manifest.json" "$STAGE/RELEASE-NOTES.md" <<'PY'
 import json, pathlib, sys
 manifest = json.load(open(sys.argv[1], encoding="utf-8"))
+notes = pathlib.Path(sys.argv[2])
+text = notes.read_text(encoding="utf-8")
+expected = "https://www.virustotal.com/gui/file/" + manifest["browser"]["sha256"]
+if expected not in text:
+    raise SystemExit(f"release notes are missing the VirusTotal report link: {expected}")
 metadata = {
     "schema_version": 1,
     "version_name": manifest["version_name"],
@@ -104,8 +111,6 @@ metadata = {
     "browser": manifest["browser"],
     "vanadium_config": manifest["vanadium_config"],
 }
-notes = pathlib.Path(sys.argv[2])
-text = notes.read_text(encoding="utf-8")
 if "GRAPHITE-RELEASE-METADATA" not in text:
     text = text.rstrip() + "\n\n<!-- GRAPHITE-RELEASE-METADATA\n" + json.dumps(metadata, indent=2, sort_keys=True) + "\n-->\n"
     notes.write_text(text, encoding="utf-8")
@@ -131,10 +136,14 @@ if (( TAG_EXISTS == 0 )); then
 fi
 git -C "$ROOT" push origin "v$VERSION"
 
-# Publish only the APK. GitHub generates the Source code (zip/tar.gz) assets
-# from the tag; release metadata stays in the release body/notes.
+# Publish the verified release set. GitHub additionally generates Source code
+# (zip/tar.gz) assets from the tag.
 gh release create "v$VERSION" \
     "$STAGE/Graphite-$VERSION-arm64-v8a.apk" \
+    "$STAGE/graphite-$VERSION-source.tar.xz" \
+    "$STAGE/release-manifest.json" \
+    "$STAGE/RELEASE-NOTES.md" \
+    "$STAGE/SHA256SUMS" \
     --title "Graphite $VERSION" \
     --notes-file "$STAGE/RELEASE-NOTES.md" \
     --latest

@@ -47,7 +47,6 @@ of a request.
 | `https://clients2.google.com/domainreliability/upload` | Domain Reliability | Config 228 `disable-domain-reliability` flag |
 | `https://content-autofill.googleapis.com` | Server autofill | Vanadium `0095-disable-autofill-server-communication-by-default.patch` |
 | `https://optimizationguide-pa.googleapis.com` | Optimization Guide/Hints | Vanadium `0116`–`0119` patches |
-| `https://safebrowsing.googleapis.com`, `https://safebrowsing.google.com`, `https://sb-ssl.google.com` | Safe Browsing reporting/update | Safe Browsing disabled by default; explicitly excluded from this review cycle |
 | `http://clients2.google.com/time/1/current` | Network time tracker | Vanadium `0120-disable-network-time-tracker-by-default.patch` |
 | `https://chromereporting-pa.googleapis.com` | Chrome reporting | Metrics/reporting defaults; no Graphite endpoint configured |
 

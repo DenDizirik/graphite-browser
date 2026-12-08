@@ -139,7 +139,6 @@ for required in (
     "docs/ARCHITECTURE.md",
     "docs/HARDENING.md",
     "docs/VERIFICATION.md",
-    "docs/SAFE-BROWSING.md",
     "docs/DEPENDENCIES.md",
     "docs/COMPONENTS.md",
     "docs/FINGERPRINTING.md",

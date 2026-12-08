@@ -18,10 +18,11 @@ not claim GrapheneOS-equivalent protection on standard Android.
    IP/TLS metadata.
 4. **Some Google endpoints** remain for optional sign-in, translation, Firebase
    messaging and Secure DNS. They are documented in `docs/NETWORK-AUDIT.md`.
-5. **Fingerprinting protection** is under evaluation. Graphite is choosing a
-   strategy for the wider range of Android hardware it supports. GrapheneOS
-   notes that hardware-based fingerprinting will become more relevant as
-   Vanadium becomes available outside GrapheneOS.
+5. **Fingerprinting protection** is still being developed. Graphite and
+   Vanadium will have different fingerprints because Vanadium targets Pixel
+   devices only, while Graphite supports a wider range of Android hardware.
+   GrapheneOS notes that hardware-based fingerprinting will become more
+   relevant as Vanadium becomes available outside GrapheneOS.
    [GrapheneOS features](https://grapheneos.org/features#vanadium)
 6. **Regional ruleset switching** can use the previous ruleset for the first
    start after a language change while the asynchronous update completes.

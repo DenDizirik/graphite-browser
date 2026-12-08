@@ -19,8 +19,7 @@
 <p align="center">
   <a href="https://github.com/DenDizirik/graphite-browser/releases">GitHub Releases</a> ·
   <a href="docs/ARCHITECTURE.md">Architecture</a> ·
-  <a href="docs/HARDENING.md">Hardening</a> ·
-  <a href="SECURITY.md">Security</a>
+  <a href="docs/HARDENING.md">Hardening</a>
 </p>
 
 <p align="center">
@@ -121,13 +120,11 @@ SHA-256, license and attribution. See [docs/CONFIG-BUILD.md](docs/CONFIG-BUILD.m
 - **Component updates:** Graphite contacts Chromium’s HTTPS update service
   directly for signed security components. Google can see the client IP.
   See the [network audit](docs/NETWORK-AUDIT.md).
-- **Fingerprinting:** The protection strategy is being evaluated for the wider
-  range of Android devices supported by Graphite.
+- **Fingerprinting:** The protection strategy is still being developed.
+  Graphite and Vanadium will have different fingerprints because Vanadium
+  targets Pixel devices only, while Graphite supports a wider range of Android
+  devices.
   [See discussion](https://discuss.grapheneos.org/d/11183-vanadium-on-other-os-planned/5).
-- **Safe Browsing is disabled by default:** Graphite does not provide Chrome's
-  Safe Browsing warnings or Google Play Protect integration. This is a
-  deliberate privacy/security trade-off; see
-  [docs/SAFE-BROWSING.md](docs/SAFE-BROWSING.md).
 - **Permissions and dependencies:** Some are inherited from Chromium and Vanadium.
 
 ## Credits

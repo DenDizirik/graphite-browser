@@ -13,7 +13,7 @@ permissions:
   contents: read
 
 jobs:
-  verify-published-apk:
+  verify-published-release:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -28,17 +28,35 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Download release APK and metadata
+      - name: Download published release assets and notes
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ inputs.tag }}
         run: |
           mkdir -p "$RUNNER_TEMP/release"
-          gh release download "$TAG" --dir "$RUNNER_TEMP/release" --clobber
+          gh release download "$TAG" --dir "$RUNNER_TEMP/release"
           gh api "repos/${GITHUB_REPOSITORY}/releases/tags/$TAG" --jq .body \
-            > "$RUNNER_TEMP/release/RELEASE-NOTES.md"
+            > "$RUNNER_TEMP/release-body.md"
+          python3 - "$RUNNER_TEMP/release-body.md" \
+            "$RUNNER_TEMP/release/release-manifest.json" <<'PY'
+          import json
+          import pathlib
+          import sys
 
-      - name: Verify published APK metadata, signature and Config assets
+          body = pathlib.Path(sys.argv[1]).read_text(encoding="utf-8")
+          manifest = json.load(open(sys.argv[2], encoding="utf-8"))
+          sha = manifest["browser"]["sha256"]
+          if sha not in body:
+              raise SystemExit("release body does not contain the manifest APK SHA-256")
+          if "GRAPHITE-RELEASE-METADATA" not in body:
+              raise SystemExit("release body metadata block is missing")
+          vt = f"https://www.virustotal.com/gui/file/{sha}"
+          if vt not in body:
+              raise SystemExit("release body is missing the VirusTotal report link")
+          print("release body matches the published manifest")
+          PY
+
+      - name: Verify published release assets, source archive, signature and Config
         env:
           TAG: ${{ inputs.tag }}
         run: |

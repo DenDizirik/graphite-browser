@@ -85,21 +85,25 @@ See `docs/config-versioning.md`.
 
 `scripts/package-release.sh` creates a local release directory containing the
 APK, source archive, release manifest, checksums and notes for verification.
-It does not publish. `scripts/publish-release.sh` uploads only the APK;
-GitHub generates the Source code (zip/tar.gz) assets from the tag, and the
-release notes body carries the structured release metadata. Publication
-requires the production key, a clean repository, a matching pinned certificate
-and maintainer approval.
+It does not publish. `scripts/publish-release.sh` uploads the APK, source
+archive, `release-manifest.json`, `RELEASE-NOTES.md` and `SHA256SUMS`;
+GitHub also generates Source code (zip/tar.gz) assets from the tag. The
+release notes body carries a visible verification summary, a VirusTotal
+report link keyed by the APK SHA-256 and a structured metadata block.
+Publication requires the production key, a clean repository, a matching pinned
+certificate and maintainer approval; publication refuses notes without the
+VirusTotal report link.
 
 ## Reproducibility
 
-The GitHub source code archives for the tag contain the downstream patches,
-build scripts, fixed filter lists, lock manifest, docs, tests and legal files.
-The pinned Chromium and Vanadium trees are fetched from the exact commits in
-`config/upstream.json`. The local source archive produced by
-`scripts/package-release.sh` is retained for audit and is not a GitHub release
-asset. Config compilation is checked twice in independent directories; all 22
-assets and the manifest are byte-identical
+Both the published source archive and GitHub's source code archives for the
+tag contain the downstream patches, build scripts, fixed filter lists, lock
+manifest, docs, tests and legal files. The pinned Chromium and Vanadium trees
+are fetched from the exact commits in `config/upstream.json`. The source
+archive produced by `scripts/package-release.sh` is published with the release
+and matches the tag commit. Config compilation is checked twice in independent
+directories; all 22 assets and the manifest are byte-identical
 (`scripts/verify-config-reproducibility.sh`). Chromium build outputs can still
 vary with host toolchain paths and timestamps; release provenance is recorded
-in the release metadata. This is not a claim of binary reproducibility.
+in the release manifest and metadata block. This is not a claim of binary
+reproducibility.

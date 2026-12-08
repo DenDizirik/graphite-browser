@@ -38,10 +38,15 @@ mapfile -t APKS < <(find "$DIR" -maxdepth 1 -name 'Graphite-*-arm64-v8a.apk' -pr
 APK=${APKS[0]}
 SOURCE=$(find "$DIR" -maxdepth 1 -name '*-source.tar.xz' -print -quit)
 
-# Current GitHub releases upload only the APK. The authoritative metadata is
-# the hidden GRAPHITE-RELEASE-METADATA block in the release notes body. Fail
-# closed if it is missing; do not fall back to tag-derived partial checks.
-if [[ ! -f $MANIFEST || -z $SOURCE || ! -f $DIR/SHA256SUMS ]]; then
+# A full release publishes the APK, source archive, manifest, release notes and
+# SHA256SUMS together. A partial set must fail closed; the metadata-only path is
+# only for releases that carry none of the full-release sidecars.
+if [[ -f $MANIFEST || -n $SOURCE || -f $DIR/SHA256SUMS ]]; then
+    [[ -f $MANIFEST && -n $SOURCE && -f $DIR/SHA256SUMS ]] \
+        || die "release set is incomplete: manifest, source archive and SHA256SUMS must be published together"
+fi
+
+if [[ ! -f $MANIFEST && -z $SOURCE && ! -f $DIR/SHA256SUMS ]]; then
     [[ -n $TAG ]] || die "APK-only release verification requires expected tag"
     META_DIR=$(mktemp -d)
     trap 'rm -rf "$META_DIR"' EXIT
@@ -179,8 +184,16 @@ PY
     exit 0
 fi
 
-[[ -f $MANIFEST && -n $APK && -n $SOURCE ]] || die "release set is incomplete"
-[[ -f $DIR/SHA256SUMS ]] || die "SHA256SUMS missing"
+for required in "$MANIFEST" "$SOURCE" "$DIR/SHA256SUMS" "$DIR/RELEASE-NOTES.md"; do
+    [[ -f $required ]] || die "release set is incomplete: missing $(basename "$required")"
+done
+mapfile -t EXTRA < <(find "$DIR" -maxdepth 1 -type f \
+    ! -name 'Graphite-*-arm64-v8a.apk' \
+    ! -name '*-source.tar.xz' \
+    ! -name 'release-manifest.json' \
+    ! -name 'RELEASE-NOTES.md' \
+    ! -name 'SHA256SUMS' -print)
+[[ ${#EXTRA[@]} -eq 0 ]] || die "unexpected release files: ${EXTRA[*]}"
 
 (cd "$DIR" && sha256sum -c SHA256SUMS) || die "release checksum verification failed"
 
@@ -249,7 +262,12 @@ if (name, int(code), version) != (b["package"], int(b["version_code"]), m["versi
     raise SystemExit(f"APK identity mismatch: {name} {code} {version}")
 if "native-code: 'arm64-v8a'" not in bad:
     raise SystemExit("APK native-code does not declare arm64-v8a")
-print(f"APK identity {name} {version} ({code}), arm64-v8a")
+min_sdk = re.search(r"minSdkVersion:'([^']+)'", bad)
+if not min_sdk or int(min_sdk.group(1)) != int(b["min_sdk"]):
+    raise SystemExit(
+        f"APK minSdk {min_sdk.group(1) if min_sdk else '?'} != {b['min_sdk']}"
+    )
+print(f"APK identity {name} {version} ({code}), minSdk {min_sdk.group(1)}, arm64-v8a")
 PY
 
 TMP=$(mktemp -d)
@@ -292,11 +310,16 @@ import hashlib, json, sys, zipfile
 apk, manifest = sys.argv[1], json.load(open(sys.argv[2], encoding="utf-8"))
 config = manifest.get("vanadium_config") or {}
 assets = config.get("assets") or {}
+if len(assets) != 22:
+    raise SystemExit(f"manifest Config asset count {len(assets)} != 22")
 with zipfile.ZipFile(apk) as z:
     names = set(z.namelist())
+    actual_assets = {
+        n for n in names if n == "proto_config.pb2" or n.startswith("unindexed_ruleset")
+    }
+    if actual_assets != set(assets):
+        raise SystemExit("APK Config asset set differs from the release manifest")
     for name, meta in assets.items():
-        if name not in names:
-            raise SystemExit(f"APK missing Config asset {name}")
         if hashlib.sha256(z.read(name)).hexdigest() != meta["sha256"]:
             raise SystemExit(f"APK Config asset hash mismatch: {name}")
     revision = config.get("resource_revision")
@@ -306,9 +329,14 @@ with zipfile.ZipFile(apk) as z:
         actual = z.read("graphite_config_revision").decode().strip()
         if actual != revision:
             raise SystemExit(f"graphite_config_revision {actual} != {revision}")
-        print(f"Config assets verified: {len(assets)}, revision {revision}")
-    else:
-        print(f"Config assets verified (legacy): {len(assets)}")
+    schema = config.get("version_code")
+    if schema:
+        if "vanadium_config_version" not in names:
+            raise SystemExit("APK missing vanadium_config_version")
+        actual_schema = z.read("vanadium_config_version").decode().strip()
+        if actual_schema != str(schema):
+            raise SystemExit(f"vanadium_config_version {actual_schema} != {schema}")
+    print(f"Config assets verified: {len(assets)}, revision {revision or 'legacy'}")
 PY
 
 info "published release verification passed${TAG:+ for $TAG}"
