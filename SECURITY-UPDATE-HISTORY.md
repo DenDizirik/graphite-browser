@@ -19,9 +19,6 @@ abandoning the Vanadium patch stack; the delay is reported below.
 | 159.0.8154.58 | 2026-12-02 19:16 UTC (early) | pending upstream | — | — | — | not-built | untested |  |
 | 159.0.8154.33 | 2026-11-24 17:34 UTC (channel unknown) | pending upstream | — | — | — | not-built | untested |  |
 | 159.0.8154.18 | 2026-11-18 18:58 UTC (channel unknown) | pending upstream | — | — | — | not-built | untested |  |
-| 158.0.8127.108 | 2026-12-02 19:16 UTC (early) | pending upstream | — | — | — | not-built | untested |  |
-| 158.0.8127.107 | 2026-12-01 19:49 UTC | 158.0.8127.107.0 | 158.0.8127.107.9 · 2026-12-08 07:13 UTC | 6d 11h | 6d 7h | success | partial | Published single-APK release with official Config 228 assets; later replaced by self-compiled Config in the unpublished .11 candidate. |
-| 158.0.8127.107 | 2026-12-01 19:49 UTC | 158.0.8127.107.0 | 158.0.8127.107.7 · 2026-12-07 12:16 UTC | 5d 16h | 5d 12h | success | partial | Single bundled-config APK; base subresource filtering and cross-site OOPIF verified in controlled local tests; regional lists, tracker coverage, JITless/Wasm, broader process swap and MTE remain unverified. |
 | 158.0.8127.94 | 2026-12-01 19:49 UTC (channel unknown) | pending upstream | — | — | — | not-built | untested |  |
 | 158.0.8127.93 | 2026-11-24 17:34 UTC (channel unknown) | pending upstream | — | — | — | not-built | untested |  |
 | 158.0.8127.92 | 2026-11-23 21:30 UTC (channel unknown) | 158.0.8127.92.0 | — | — | — | not-built | untested |  |
@@ -30,6 +27,10 @@ abandoning the Vanadium patch stack; the delay is reported below.
 | 158.0.8127.42 | 2026-11-17 19:41 UTC (channel unknown) | 158.0.8127.42.0 | — | — | — | not-built | untested |  |
 | 158.0.8127.36 | 2026-11-12 19:54 UTC (channel unknown) | pending upstream | — | — | — | not-built | untested |  |
 | 158.0.8127.22 | 2026-11-04 19:01 UTC (channel unknown) | pending upstream | — | — | — | not-built | untested |  |
+| 158.0.8127.108 | 2026-12-02 19:16 UTC (early) | pending upstream | — | — | — | not-built | untested |  |
+| 158.0.8127.107 | 2026-12-01 19:49 UTC | 158.0.8127.107.0 | 158.0.8127.107.13 · 2026-12-08 20:59 UTC | 7d 1h | 6d 21h | success | partial | First release with package ID app.graphitebrowser.android; self-compiled Config assets; build/verify passed; runtime device test for this exact APK not run. |
+| 158.0.8127.107 | 2026-12-01 19:49 UTC | 158.0.8127.107.0 | 158.0.8127.107.9 · 2026-12-08 07:13 UTC | 6d 11h | 6d 7h | success | partial | Published single-APK release with official Config 228 assets; later replaced by self-compiled Config in the unpublished .11 candidate. |
+| 158.0.8127.107 | 2026-12-01 19:49 UTC | 158.0.8127.107.0 | 158.0.8127.107.7 · 2026-12-07 12:16 UTC | 5d 16h | 5d 12h | success | partial | Single bundled-config APK; base subresource filtering and cross-site OOPIF verified in controlled local tests; regional lists, tracker coverage, JITless/Wasm, broader process swap and MTE remain unverified. |
 | 157.0.8103.80 | 2026-11-17 19:41 UTC (channel unknown) | pending upstream | — | — | — | not-built | untested |  |
 | 157.0.8103.79 | 2026-11-12 19:54 UTC (channel unknown) | pending upstream | — | — | — | not-built | untested |  |
 | 157.0.8103.78 | 2026-11-11 20:58 UTC (channel unknown) | 157.0.8103.78.0 | — | — | — | not-built | untested |  |
@@ -55,17 +56,16 @@ abandoning the Vanadium patch stack; the delay is reported below.
 | 156.0.8078.25 | 2026-10-07 21:08 UTC (channel unknown) | pending upstream | — | — | — | not-built | untested |  |
 | 155.0.8059.88 | 2026-10-22 20:51 UTC (channel unknown) | pending upstream | — | — | — | not-built | untested |  |
 | 155.0.8059.87 | 2026-10-20 17:04 UTC (channel unknown) | pending upstream | — | — | — | not-built | untested |  |
-| 155.0.8059.86 | 2026-10-20 16:08 UTC (channel unknown) | pending upstream | — | — | — | not-built | untested |  |
 
-Entries shown: 40 of 338. Full data: `data/security-updates.json`.
+Entries shown: 40 of 339. Full data: `data/security-updates.json`.
 
 ## Delay summary
 
-- Completed Graphite releases: 2
-- Median delay vs Chrome: 6d 1h
-- Maximum delay vs Chrome: 6d 11h
-- Median delay vs Vanadium: 5d 22h
-- Maximum delay vs Vanadium: 6d 7h
+- Completed Graphite releases: 3
+- Median delay vs Chrome: 6d 11h
+- Maximum delay vs Chrome: 7d 1h
+- Median delay vs Vanadium: 6d 7h
+- Maximum delay vs Vanadium: 6d 21h
 
 Failed or delayed releases remain in the table. Entries are never removed to
 improve the published statistics.

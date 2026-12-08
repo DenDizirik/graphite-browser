@@ -6,7 +6,7 @@ on:
       tag:
         description: "Published release tag to verify"
         required: true
-        default: "v158.0.8127.107.12"
+        default: "v158.0.8127.107.13"
         type: string
 
 permissions:
@@ -20,6 +20,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
+          fetch-depth: 0
           persist-credentials: false
 
       - name: Set up Python

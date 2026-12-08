@@ -36,10 +36,6 @@ built-in ad and tracker blocking.
 
 ## Security and privacy
 
-Graphite does not ship a separate Config APK. Ad, tracker and regional filter
-lists, together with Config feature data, are compiled into the signed browser
-APK and update only with a new Graphite release.
-
 **Planned:** Memory Tagging Extension (MTE) on compatible Android devices.
 Runtime verification is pending.
 
@@ -75,49 +71,26 @@ Runtime verification is pending.
 
 | Public release | Chrome for Android | Delay after Chrome | Vanadium | Delay after Vanadium |
 | --- | --- | --- | --- | --- |
-| [158.0.8127.107.7](https://github.com/DenDizirik/graphite-browser/releases/tag/v158.0.8127.107.7) · **First release** | 158.0.8127.107 | 5d 16h 28m | 158.0.8127.107.0 | 5d 12h 40m |
-| [158.0.8127.107.9](https://github.com/DenDizirik/graphite-browser/releases/tag/v158.0.8127.107.9) | 158.0.8127.107 | 6d 11h 24m | 158.0.8127.107.0 | 6d 7h 37m |
+| [158.0.8127.107.7](https://github.com/DenDizirik/graphite-browser/tree/v158.0.8127.107.7) · **First release** | 158.0.8127.107 | 5d 16h 28m | 158.0.8127.107.0 | 5d 12h 40m |
+| [158.0.8127.107.9](https://github.com/DenDizirik/graphite-browser/tree/v158.0.8127.107.9) | 158.0.8127.107 | 6d 11h 24m | 158.0.8127.107.0 | 6d 7h 37m |
+| [158.0.8127.107.13](https://github.com/DenDizirik/graphite-browser/releases/tag/v158.0.8127.107.13) | 158.0.8127.107 | 7d 1h 10m | 158.0.8127.107.0 | 6d 21h 23m |
 
-Both releases use the same upstream versions. The first row records the
-project launch. The [update history](SECURITY-UPDATE-HISTORY.md) describes how
-upstream releases are tracked.
+The table keeps historical rows. Older release assets are no longer published;
+their links point to the corresponding Git tags. The
+[update history](SECURITY-UPDATE-HISTORY.md) retains the full data.
 
 ## Verify with AppVerifier
 
 1. Install [AppVerifier from Accrescent](https://accrescent.app/app/dev.soupslurpr.appverifier).
-2. Copy both lines below. They contain Graphite's package name and the SHA-256
-   fingerprint of its release signing certificate.
-
-```text
-app.graphitebrowser.android
-78:30:0C:8B:33:8D:F2:9A:4F:98:4D:38:AF:13:FC:E1:CA:02:BC:8E:3C:57:DA:63:39:61:B3:A4:C7:25:3E:1A
-```
-
-Releases up to `v158.0.8127.107.9` use `io.github.dendizirik.graphite`;
-verify the APK you downloaded against its matching package ID.
-
-3. In your file manager, select the downloaded Graphite APK and choose
+2. Open the [latest release notes](https://github.com/DenDizirik/graphite-browser/releases/latest).
+   The notes contain Graphite's package name, the release signing certificate
+   SHA-256 fingerprint in a code block with a copy button, and a short
+   AppVerifier instruction.
+3. Copy the package name and fingerprint from the release notes.
+4. In your file manager, select the downloaded Graphite APK and choose
    **Share → AppVerifier**.
-4. Tap **Verify from clipboard** and look for **SUCCESS** under
+5. Tap **Verify from clipboard** and look for **SUCCESS** under
    **Verification Status**.
-
-## Package ID and upgrades
-
-Graphite's next build uses `app.graphitebrowser.android` (WebView:
-`app.graphitebrowser.android.webview`; test builds:
-`app.graphitebrowser.android.test`). Releases up to `v158.0.8127.107.9` use
-`io.github.dendizirik.graphite`.
-
-Android treats the two IDs as separate applications. Installing the new APK
-does not migrate or delete data from the old app; both can coexist. Bookmarks,
-history, passwords, settings and open tabs are stored per package, so export
-anything you need before uninstalling the old app. Uninstalling the old app
-deletes its data. You may need to select the new app as the default browser and
-for links.
-
-Obtainium entries are tied to the package they track. See
-[docs/OBTAINIUM.md](docs/OBTAINIUM.md#package-id-change) for the old-entry
-procedure.
 
 ## Self-built Config
 

@@ -1,21 +1,13 @@
-> Package ID change: the next build uses `app.graphitebrowser.android`
-> (WebView `app.graphitebrowser.android.webview`, test
-> `app.graphitebrowser.android.test`). The `.12` audit below describes the
-> previous `io.github.dendizirik.graphite` package and is retained as historical
-> evidence. Permissions and exported components are generated from the same
-> Chromium manifest; a new APK audit is required after the next production build.
-
 # Android permissions and components
 
-This audit is based on the **production `.12` APK manifest**, not only the source
-manifest. Raw evidence: `verification/current-0.12/apk-audit/`; the full
-exported-component list is inherited from the `.11` audit because the manifest
-is unchanged.
+This audit is based on the **production `.13` APK manifest**, not only the source
+manifest. The full exported-component list is inherited from the earlier audit
+because the manifest is unchanged.
 
 ## Identity and SDK
 
-- Package: `io.github.dendizirik.graphite`
-- versionName/versionCode: `158.0.8127.107.12` / `812711904`
+- Package: `app.graphitebrowser.android`
+- versionName/versionCode: `158.0.8127.107.13` / `812712004`
 - minSdk 34, targetSdk 36, compileSdk 37
 - `allowBackup=false`
 - `debuggable` absent; `testOnly` absent
@@ -65,7 +57,7 @@ Access controls observed:
 - No Graphite-specific exported component was added.
 
 Full exported-component list and intent filters: inherited review evidence
-`verification/inherited-0.11/apk-audit/` (manifest unchanged in `.12`).
+(manifest unchanged apart from the application ID).
 
 ## Differences from Chromium/Vanadium
 

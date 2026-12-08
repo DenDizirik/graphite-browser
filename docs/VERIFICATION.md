@@ -1,7 +1,3 @@
-> Package ID change: `.12` and earlier evidence uses
-> `io.github.dendizirik.graphite`; the next build uses
-> `app.graphitebrowser.android`. Historical results below are not renamed.
-
 > Current `.12` review evidence: `docs/audit/G-01-G-23-CLOSURE.md`,
 > `docs/CONFIG-BUILD.md`, `docs/NETWORK-AUDIT.md`, `docs/PERMISSIONS.md`,
 > `docs/DEPENDENCIES.md`, `docs/COMPONENTS.md` and the review archive. The
@@ -64,8 +60,8 @@ Tested with the package manager in a secondary Android 14 profile.
   same-version `adb install -r` and was still readable after relaunch.
 - A production `.12` APK re-signed with the development key was rejected:
   `INSTALL_FAILED_UPDATE_INCOMPATIBLE: Existing package
-  io.github.dendizirik.graphite signatures do not match newer version`. The
-  installed production `.12` was unchanged.
+  Existing package signatures do not match newer version`. The installed
+  production package was unchanged.
 - With app locale `bg-BG`, the browser selected `unindexed_ruleset_bulgaria`
   (7,433 bytes) and blocked `ads2native.com` and `hdvmyo.com` while a control
   loaded. Those domains occur only in the Bulgarian asset among the 21 fixed

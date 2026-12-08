@@ -60,7 +60,7 @@ Status vocabulary:
 | Repository checks (`tests/repository-checks.sh`) | Passed: shell/Python syntax, JSON, 3 patch checksums, cert/config pins, required docs |
 | Static hardening checks (`tests/static-checks.sh`) | Passed: generated CFI/LTO/stack flags, no CFI override, 15,195 typeids, V8 sandbox/CFI/DrumBrake defines, seccomp source |
 | APK signature | Production certificate pinned in `config/upstream.json`; `.9` matches |
-| APK identity | `io.github.dendizirik.graphite`, `158.0.8127.107.9`, versionCode `812711604`, arm64-v8a, minSdk 34 |
+| APK identity | `158.0.8127.107.9`, versionCode `812711604`, arm64-v8a, minSdk 34 |
 | Config assets | 22 assets; official Config 228; per-asset SHA-256 verified; metadata version `228` |
 | Install | `.9` installed over `.8`; `firstInstallTime` preserved |
 | About page | Application `158.0.8127.107.9`, official Config `228`, rules version `812711604` |

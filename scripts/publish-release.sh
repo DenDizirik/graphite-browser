@@ -113,15 +113,18 @@ if (( TAG_EXISTS == 0 )); then
 fi
 git -C "$ROOT" push origin "v$VERSION"
 
+# Publish only the APK. GitHub generates the Source code (zip/tar.gz) assets
+# from the tag; release metadata stays in the release body/notes.
 gh release create "v$VERSION" \
     "$STAGE/Graphite-$VERSION-arm64-v8a.apk" \
-    "$STAGE/graphite-$VERSION-source.tar.xz" \
-    "$STAGE/release-manifest.json" \
-    "$STAGE/SHA256SUMS" \
-    "$STAGE/RELEASE-NOTES.md" \
     --title "Graphite $VERSION" \
     --notes-file "$STAGE/RELEASE-NOTES.md" \
     --latest
 
-"$ROOT/scripts/record-release.sh" "$VERSION"
+cp "$RELEASE_DIR/release-manifest.json" "$DIST_DIR/release-manifest.json"
+"$ROOT/scripts/record-release.sh" "$VERSION" \
+    --chrome-version "$(json_get chromium.tag)" \
+    --vanadium-tag "$(json_get vanadium.tag)" \
+    --test-status partial \
+    --notes "Package ID app.graphitebrowser.android; self-compiled Config assets."
 info "release published: v$VERSION"

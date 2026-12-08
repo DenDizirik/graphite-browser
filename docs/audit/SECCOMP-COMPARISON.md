@@ -53,7 +53,7 @@ package (`seccomp.tsv`, `processes.tsv`). `Seccomp: 2` means filter mode 2
 
 | Process | Android process | Policy source | NoNewPrivs | Seccomp | Filters |
 | --- | --- | --- | ---: | ---: | ---: |
-| Browser | `io.github.dendizirik.graphite` (app UID) | `BaselinePolicyAndroid` | 0 | 2 | 1 |
+| Browser | Graphite browser (app UID) | `BaselinePolicyAndroid` | 0 | 2 | 1 |
 | GPU | `:privileged_processN` (app UID) | `BaselinePolicyAndroid` | 0 | 2 | 1 |
 | Zygote | `graphite_zygote` | zygote policy | 1 | 2 | 2 |
 | Renderer | `:sandboxed_processN` (isolated UID `10xxx`) | `RendererProcessPolicy` | 1 | 2 | 4 |

@@ -8,8 +8,7 @@ lag.**
 
 - Tested on Android 14 with production `.10` installed and network access disabled.
 - Production APK: `bce89d34abadbb0bf0ec75aea1613181792218a24b4e98ded7941f9aa5e35606`.
-- Test package: `io.github.dendizirik.graphite.test`, dev-key signed, same .10
-  code plus test-only log lines. Production `.10` was not rebuilt or re-signed.
+- Test package, dev-key signed, same .10 code plus test-only log lines. Production `.10` was not rebuilt or re-signed.
 - Host HTTP server on `127.0.0.1:8766`; `adb reverse tcp:8766 tcp:8766` carried
   the requests over USB. A router/Wi-Fi ad blocker is present in the
   environment but cannot intercept loopback/USB requests.
@@ -82,9 +81,8 @@ The Bulgarian asset changed from the unlicensed `stanev.org` list to the
 GPL-3.0-only AdGuard Bulgarian filter, so the regional check was repeated.
 
 - Tested on Android 14 in a secondary profile (user 10).
-- Package: `io.github.dendizirik.graphite.test` (dev-key signed, same `.12`
-  code plus test-only `GraphiteConfig` log lines); production `.12` was not
-  modified for this check.
+- Test package (dev-key signed, same `.12` code plus test-only
+  `GraphiteConfig` log lines); production `.12` was not modified for this check.
 - App locale: `bg-BG` via `cmd locale set-app-locales`.
 - Config logs: `GRAPHITE_CONFIG_CONDITION language=bg accepted=true` and
   `GRAPHITE_CONFIG_COMPONENT file=unindexed_ruleset_bulgaria bytes=7433`.

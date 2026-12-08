@@ -17,26 +17,83 @@ need unzip
 find_tool() {
     local name=$1
     if command -v "$name" >/dev/null 2>&1; then
-        command -v "$name"
+        command -v "$name" | head -n 1
         return
     fi
     local root
     for root in "${ANDROID_HOME:-}" "${ANDROID_SDK_ROOT:-}" /usr/local/lib/android/sdk /opt/android-sdk; do
         [[ -n $root && -d $root ]] || continue
-        find "$root/build-tools" -maxdepth 2 -type f -name "$name" 2>/dev/null | sort -V | tail -1
+        find "$root/build-tools" -maxdepth 2 -type f -name "$name" -perm -111 2>/dev/null | sort -V | tail -1
     done
 }
 
-APKSIGNER=$(find_tool apksigner)
-AAPT2=$(find_tool aapt2)
-[[ -n $APKSIGNER ]] || die "apksigner not found; install Android build-tools"
-[[ -n $AAPT2 ]] || die "aapt2 not found; install Android build-tools"
+APKSIGNER=$(find_tool apksigner | head -n 1)
+AAPT2=$(find_tool aapt2 | head -n 1)
+[[ -n $APKSIGNER && -x $APKSIGNER ]] || die "apksigner not found or not executable: ${APKSIGNER:-missing}"
+[[ -n $AAPT2 && -x $AAPT2 ]] || die "aapt2 not found or not executable: ${AAPT2:-missing}"
 
 MANIFEST="$DIR/release-manifest.json"
 mapfile -t APKS < <(find "$DIR" -maxdepth 1 -name 'Graphite-*-arm64-v8a.apk' -print)
 [[ ${#APKS[@]} -eq 1 ]] || die "expected exactly one arm64-v8a APK, found ${#APKS[@]}"
 APK=${APKS[0]}
 SOURCE=$(find "$DIR" -maxdepth 1 -name '*-source.tar.xz' -print -quit)
+
+# Current GitHub releases upload only the APK; GitHub generates the source
+# archives from the tag. Verify the APK identity against the tag's config and
+# the pinned production certificate in that mode.
+if [[ ! -f $MANIFEST || -z $SOURCE || ! -f $DIR/SHA256SUMS ]]; then
+    [[ -n $TAG ]] || die "APK-only release verification requires expected tag"
+    TAG_COMMIT=$(git -C "$ROOT" rev-parse -q --verify "refs/tags/$TAG^{commit}" 2>/dev/null || true)
+    if [[ -z $TAG_COMMIT ]]; then
+        ORIGIN=$(git -C "$ROOT" remote get-url origin 2>/dev/null || true)
+        [[ -n $ORIGIN ]] || die "tag $TAG is not local and no git origin is configured"
+        TAG_COMMIT=$(git ls-remote --tags "$ORIGIN" "refs/tags/$TAG^{}" 2>/dev/null | awk '{print $1}' | head -1)
+        [[ -n $TAG_COMMIT ]] || TAG_COMMIT=$(git ls-remote --tags "$ORIGIN" "refs/tags/$TAG" 2>/dev/null | awk '{print $1}' | head -1)
+        [[ -n $TAG_COMMIT ]] || die "cannot resolve release tag $TAG"
+        git -C "$ROOT" fetch --quiet origin "refs/tags/$TAG:refs/tags/$TAG" 2>/dev/null || true
+    fi
+    [[ $(git -C "$ROOT" rev-parse -q --verify "refs/tags/$TAG^{commit}" 2>/dev/null) == "$TAG_COMMIT" ]] \
+        || die "cannot resolve local tag $TAG"
+    CONFIG_JSON=$(git -C "$ROOT" show "$TAG:config/upstream.json" 2>/dev/null) \
+        || die "cannot read config/upstream.json at $TAG"
+    EXPECTED_PACKAGE=$(CONFIG_JSON="$CONFIG_JSON" python3 - <<'PY'
+import json, os
+print(json.loads(os.environ["CONFIG_JSON"])["project"]["browser_package"])
+PY
+)
+    PINNED_CERT=$(CONFIG_JSON="$CONFIG_JSON" python3 - <<'PY'
+import json, os
+print(json.loads(os.environ["CONFIG_JSON"])["project"]["production_signing_cert_sha256"])
+PY
+)
+    EXPECTED_VERSION=${TAG#v}
+    [[ $TAG == v* ]] || die "tag $TAG does not start with v"
+    ACTUAL_CERT=$("$APKSIGNER" verify --print-certs "$APK" \
+        | awk -F': ' '/certificate SHA-256 digest/{print $NF; exit}' | tr 'A-F' 'a-f')
+    [[ $ACTUAL_CERT == "$PINNED_CERT" ]] || die "APK signer $ACTUAL_CERT is not the pinned production cert"
+    "$APKSIGNER" verify "$APK" >/dev/null || die "APK signature verification failed"
+    BADGING=$("$AAPT2" dump badging "$APK" 2>/dev/null)
+    BADGING="$BADGING" EXPECTED_PACKAGE="$EXPECTED_PACKAGE" EXPECTED_VERSION="$EXPECTED_VERSION" python3 - <<'PY'
+import os, re
+bad = os.environ["BADGING"]
+m = re.search(r"package: name='([^']+)' versionCode='([^']+)' versionName='([^']+)'", bad)
+if not m:
+    raise SystemExit("cannot parse APK badging")
+name, code, version = m.groups()
+if name != os.environ["EXPECTED_PACKAGE"]:
+    raise SystemExit(f"APK package {name} != {os.environ['EXPECTED_PACKAGE']}")
+if version != os.environ["EXPECTED_VERSION"]:
+    raise SystemExit(f"APK version {version} != {os.environ['EXPECTED_VERSION']}")
+if int(code) <= 0:
+    raise SystemExit("APK versionCode is not positive")
+if "native-code: 'arm64-v8a'" not in bad:
+    raise SystemExit("APK native-code does not declare arm64-v8a")
+print(f"APK identity {name} {version} ({code}), arm64-v8a")
+PY
+    info "APK-only published release verification passed for $TAG"
+    exit 0
+fi
+
 [[ -f $MANIFEST && -n $APK && -n $SOURCE ]] || die "release set is incomplete"
 [[ -f $DIR/SHA256SUMS ]] || die "SHA256SUMS missing"
 
