@@ -36,9 +36,11 @@ ships built-in ad and tracker blocking in a single APK.
 
 ## Security and privacy
 
-Graphite ships one APK with built-in ad and tracker blocking. It compiles
-EasyList, EasyPrivacy, Anti-Adblock and 20 regional rulesets using Vanadium's
-tools. The rules ship with browser updates.
+Graphite blocks ads and trackers using the same built-in Chromium Subresource
+Filter as Vanadium. It adds no separate filtering engine, browser extension,
+or filter update service. Graphite uses Vanadium’s tools to compile EasyList,
+EasyPrivacy, Anti-Adblock and 20 regional rulesets, then ships the rules in the
+signed browser APK.
 
 **Planned:** Memory Tagging Extension (MTE) on compatible Android devices.
 Runtime verification is pending.
