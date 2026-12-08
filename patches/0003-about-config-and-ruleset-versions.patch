@@ -1,0 +1,112 @@
+From 8f4f7b73dde9037aa0de9c0bd77d039e79a522c5 Mon Sep 17 00:00:00 2001
+From: DenDizirik <dendizirik@users.noreply.github.com>
+Date: Tue, 8 Dec 2026 01:11:53 +0300
+Subject: [PATCH] about: separate official Config and ruleset versions
+
+Display the bundled official Vanadium Config version independently from the Android/ruleset content version.
+---
+ .../about_settings/AboutChromeSettings.java   | 21 ++++++++++-----
+ .../vanadium/config/VanadiumConfParser.java   | 26 +++++++++++++++++++
+ .../strings/android_chrome_ext_strings.grdp   |  7 +++--
+ 3 files changed, 46 insertions(+), 8 deletions(-)
+
+diff --git a/chrome/android/java/src/org/chromium/chrome/browser/about_settings/AboutChromeSettings.java b/chrome/android/java/src/org/chromium/chrome/browser/about_settings/AboutChromeSettings.java
+index b939d7228e..a27b128d96 100644
+--- a/chrome/android/java/src/org/chromium/chrome/browser/about_settings/AboutChromeSettings.java
++++ b/chrome/android/java/src/org/chromium/chrome/browser/about_settings/AboutChromeSettings.java
+@@ -76,15 +76,24 @@ public class AboutChromeSettings extends ChromeBaseSettingsFragment
+         p = findPreference(PREF_OS_VERSION);
+         assumeNonNull(p);
+         p.setSummary(AboutSettingsBridge.getOSVersion());
+-        long vanadiumConfigVersion =
+-                app.vanadium.config.VanadiumConfParser.getConfigVersionCode();
+-        if (vanadiumConfigVersion >= 1) {
+-            int order = p.getOrder();
++        final int versionOrder = p.getOrder();
++        long bundledConfigVersion =
++                app.vanadium.config.VanadiumConfParser.getBundledConfigVersion();
++        if (bundledConfigVersion >= 1) {
+             p = new Preference(requireContext());
+             p.setTitle(R.string.vanadium_config_version_title);
+-            p.setSummary("" + vanadiumConfigVersion);
++            p.setSummary("" + bundledConfigVersion);
++            p.setOrder(versionOrder);
++            getPreferenceScreen().addPreference(p);
++        }
++        long rulesetContentVersion =
++                app.vanadium.config.VanadiumConfParser.getConfigVersionCode();
++        if (rulesetContentVersion >= 1) {
++            p = new Preference(requireContext());
++            p.setTitle(R.string.graphite_ruleset_version_title);
++            p.setSummary("" + rulesetContentVersion);
++            p.setOrder(versionOrder + 1);
+             getPreferenceScreen().addPreference(p);
+-            p.setOrder(order);
+         }
+         p = findPreference(PREF_LEGAL_INFORMATION);
+         assumeNonNull(p);
+diff --git a/vanadium/android_config/parser/java/src/app/vanadium/config/VanadiumConfParser.java b/vanadium/android_config/parser/java/src/app/vanadium/config/VanadiumConfParser.java
+index 72f69f5103..8182244205 100644
+--- a/vanadium/android_config/parser/java/src/app/vanadium/config/VanadiumConfParser.java
++++ b/vanadium/android_config/parser/java/src/app/vanadium/config/VanadiumConfParser.java
+@@ -31,6 +31,7 @@ import app.vanadium.ext.utils.SystemFeatureInfoMapCache;
+ import java.io.IOException;
+ import java.io.InputStream;
+ import java.lang.reflect.Method;
++import java.nio.charset.StandardCharsets;
+ import java.util.LinkedHashMap;
+ import java.util.LinkedHashSet;
+ import java.util.List;
+@@ -278,6 +279,31 @@ public final class VanadiumConfParser {
+         return configs.configVersionCode;
+     }
+ 
++    // Version of the official Vanadium Config artifact bundled into this APK.
++    // This is intentionally separate from the Android package/ruleset version
++    // returned by getConfigVersionCode().
++    public static long getBundledConfigVersion() {
++        ParsedConfigs configs = getParsedConfigs();
++        if (configs == null || configs.configFilePath.isEmpty()) {
++            return -1L;
++        }
++
++        try (ZipFile f = new ZipFile(configs.configFilePath)) {
++            ZipEntry e = findEntry(f, "vanadium_config_version");
++            if (e == null) {
++                return -1L;
++            }
++            try (InputStream inputStream = f.getInputStream(e)) {
++                String version = new String(
++                        inputStream.readAllBytes(), StandardCharsets.US_ASCII).trim();
++                return Long.parseLong(version);
++            }
++        } catch (IOException | NumberFormatException e) {
++            Log.e(TAG, "unable to read bundled config version", e);
++            return -1L;
++        }
++    }
++
+     public static void initForBrowser(Context ctx) {
+         init(ctx, SpecType.BROWSER);
+     }
+diff --git a/vanadium/chromium_src/chrome/browser/ui/android/strings/android_chrome_ext_strings.grdp b/vanadium/chromium_src/chrome/browser/ui/android/strings/android_chrome_ext_strings.grdp
+index f10e4f3c65..1491d3d070 100644
+--- a/vanadium/chromium_src/chrome/browser/ui/android/strings/android_chrome_ext_strings.grdp
++++ b/vanadium/chromium_src/chrome/browser/ui/android/strings/android_chrome_ext_strings.grdp
+@@ -28,8 +28,11 @@
+   <message name="IDS_OPEN_LINKS_IN_INCOGNITO_SUMMARY" desc="Summary of opening external links in incognito tabs menu item">
+     Open links navigated by external apps in incognito tabs
+   </message>
+-  <message name="IDS_VANADIUM_CONFIG_VERSION_TITLE" desc="Title of the Graphite config version menu item">
+-    Graphite Config version
++  <message name="IDS_VANADIUM_CONFIG_VERSION_TITLE" desc="Title of the official Vanadium Config version menu item">
++    Official Vanadium Config version
++  </message>
++  <message name="IDS_GRAPHITE_RULESET_VERSION_TITLE" desc="Title of the bundled content-filter ruleset version menu item">
++    Content filter rules version
+   </message>
+   <!-- WebRTC toggle -->
+   <message name="IDS_WEBRTC_POLICY_TITLE" desc="WebRTC policy setting label">
+-- 
+2.56.1
+

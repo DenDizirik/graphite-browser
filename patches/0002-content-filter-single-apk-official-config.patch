@@ -1,15 +1,16 @@
-From dec01210c6c0eb84df35a69b8f5a99b22b036741 Mon Sep 17 00:00:00 2001
+From dda623b389aa9015d9117770c131be33be8d9bfd Mon Sep 17 00:00:00 2001
 From: DenDizirik <dendizirik@users.noreply.github.com>
-Date: Mon, 7 Dec 2026 14:54:35 +0300
-Subject: [PATCH] content-filter: bundle config and ruleset in the browser APK
+Date: Mon, 7 Dec 2026 19:16:16 +0300
+Subject: [PATCH] content-filter: bundle official Config in one APK
 
+Read Config and rulesets from the browser APK, stop the external config-APK path, and remove build-time filter compilation in favor of verified official assets.
 ---
  chrome/android/chrome_public_apk_tmpl.gni     |   2 -
  chrome/android/java/AndroidManifest.xml       |   6 -
  vanadium/android_config/parser/BUILD.gn       |   1 -
  .../vanadium/config/VanadiumConfParser.java   | 139 +++++++-----------
- vanadium/chromium_src/chrome/android/BUILD.gn |   6 +
- 5 files changed, 56 insertions(+), 98 deletions(-)
+ vanadium/chromium_src/chrome/android/BUILD.gn |   1 +
+ 5 files changed, 51 insertions(+), 98 deletions(-)
 
 diff --git a/chrome/android/chrome_public_apk_tmpl.gni b/chrome/android/chrome_public_apk_tmpl.gni
 index e84a63b82f..e48df305f6 100644
@@ -356,19 +357,14 @@ index 052532c45c..72f69f5103 100644
  
      private static @Nullable PackageInfo getPackageInfoOrNull(
 diff --git a/vanadium/chromium_src/chrome/android/BUILD.gn b/vanadium/chromium_src/chrome/android/BUILD.gn
-index af8397dc9f..cb8bb92a1b 100644
+index af8397dc9f..dca67f7cf8 100644
 --- a/vanadium/chromium_src/chrome/android/BUILD.gn
 +++ b/vanadium/chromium_src/chrome/android/BUILD.gn
-@@ -25,6 +25,12 @@ if (_is_default_toolchain) {
+@@ -25,6 +25,7 @@ if (_is_default_toolchain) {
      # target_sdk_version = 37
  
      enable_lint = false
 +
-+    # Bundle the content-blocking ruleset and proto config in the browser APK.
-+    deps = [
-+      "//vanadium/android_config/filter_lists:ruleset_assets",
-+      "//vanadium/android_config/proto/assets:proto_config_assets",
-+    ]
    }
  }
  

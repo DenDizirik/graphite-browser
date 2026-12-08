@@ -59,6 +59,25 @@ state_value() {
     python3 -c 'import json, sys; print(json.load(open(sys.argv[1]))[sys.argv[2]])' "$@"
 }
 
+repo_is_git() {
+    git -C "$ROOT" rev-parse --git-dir >/dev/null 2>&1
+}
+
+repo_commit() {
+    if repo_is_git; then
+        git -C "$ROOT" rev-parse HEAD
+    elif [[ -f "$ROOT/SOURCE-IDENTITY.json" ]]; then
+        python3 - "$ROOT/SOURCE-IDENTITY.json" <<'PY'
+import json
+import sys
+with open(sys.argv[1], encoding="utf-8") as handle:
+    print(json.load(handle).get("repository_commit", "unknown"))
+PY
+    else
+        printf 'unknown\n'
+    fi
+}
+
 require_clean_tree() {
     local dir=$1
     local status

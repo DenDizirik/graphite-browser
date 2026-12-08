@@ -11,7 +11,9 @@ exceptions in LICENSES/ (Apache-2.0 patent clause, FTL credit clause and
 WebView boundary).
 
 The Chromium source code and third-party components retain their respective
-licenses. Nothing in this repository replaces or weakens upstream copyright
-notices. See LICENSES/THIRD_PARTY-NOTICES.md for attribution.
+licenses. The fixed filter-list sources retain their upstream licenses; see
+`config/filter-lists.lock.json`, `LICENSES/FILTER-LISTS.md` and
+`LICENSES/filter-list-texts/`. Nothing in this repository replaces or weakens
+upstream copyright notices. See LICENSES/THIRD_PARTY-NOTICES.md for attribution.
 
 Graphite is not affiliated with, endorsed by, or sponsored by GrapheneOS.

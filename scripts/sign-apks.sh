@@ -38,6 +38,24 @@ mkdir -p "$DIST"
 
 VERSION=$(state_value "$BUILD_RESULT" version_name)
 EXPECTED_DIGEST=$(state_value "$BUILD_RESULT" cert_digest)
+PINNED_DIGEST=$(json_get project.production_signing_cert_sha256)
+BUILD_DEV_KEY=$(python3 - "$BUILD_RESULT" <<'PY'
+import json
+import sys
+
+with open(sys.argv[1], encoding="utf-8") as handle:
+    print("true" if json.load(handle).get("dev_key") is True else "false")
+PY
+)
+if [[ $BUILD_DEV_KEY == true ]]; then
+    [[ ${GRAPHITE_ALLOW_DEV_KEY:-0} == 1 ]] \
+        || die "development-key build; set GRAPHITE_ALLOW_DEV_KEY=1 for explicit local test signing"
+else
+    [[ ${GRAPHITE_ALLOW_DEV_KEY:-0} != 1 ]] \
+        || die "GRAPHITE_ALLOW_DEV_KEY=1 was set for a production build; refusing ambiguous signing mode"
+    [[ $EXPECTED_DIGEST == "$PINNED_DIGEST" ]] \
+        || die "build certificate $EXPECTED_DIGEST does not match pinned production certificate $PINNED_DIGEST"
+fi
 
 BROWSER_IN="$OUT_DIR/apks/VanadiumBrowser.apk"
 [[ -f $BROWSER_IN ]] || die "expected browser APK under $OUT_DIR/apks"
@@ -65,6 +83,25 @@ sign_one() {
 
 TMP="$DIST/.align-$$"
 sign_one "$BROWSER_IN" "$BROWSER_OUT" "$TMP-browser.apk"
+
+BROWSER_SHA=$(sha256_file "$BROWSER_OUT")
+BROWSER_SIZE=$(stat -c '%s' "$BROWSER_OUT")
+python3 - "$BUILD_RESULT" "$BROWSER_OUT" "$BROWSER_SHA" "$BROWSER_SIZE" <<'PY'
+import json
+import pathlib
+import sys
+import time
+
+path = pathlib.Path(sys.argv[1])
+state = json.loads(path.read_text(encoding="utf-8"))
+state["signed_browser_file"] = sys.argv[2]
+state["signed_browser_sha256"] = sys.argv[3]
+state["signed_browser_size"] = int(sys.argv[4])
+state["signed_at_unix"] = int(time.time())
+temporary = path.with_suffix(".tmp")
+temporary.write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")
+temporary.replace(path)
+PY
 
 (cd "$DIST" && sha256sum "$(basename "$BROWSER_OUT")" > SHA256SUMS)
 info "signed artifact:"

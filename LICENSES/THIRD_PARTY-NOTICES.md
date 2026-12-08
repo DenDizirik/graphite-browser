@@ -22,22 +22,22 @@ Graphite's downstream patches are also GPL-2.0-only.
 
 ## Content-blocking filter lists
 
-Vanadium downloads filter lists at build time and compiles them into the config
-APK. The lists are third-party data and retain their own licenses; Graphite does
-not relicense them.
+Graphite compiles the 22 `proto_config.pb2` / `unindexed_ruleset*` resources
+itself with the original Vanadium tools from the fixed lists under
+`config/filter-lists/`. It does **not** embed the official Vanadium Config 228
+APK, and the resources are not called a byte-for-byte copy of it.
 
-The primary EasyList and EasyPrivacy lists are, unless otherwise noted, dual
-licensed under GPL-3.0-or-later and CC-BY-SA-3.0-or-later by the EasyList
-authors (https://easylist.to/). Attribution: "The EasyList authors
-(https://easylist.to/)". Other regional lists have their own authors and terms;
-the exact URLs are listed in `.gclient` in the Vanadium revision pinned by
-`config/upstream.json`.
-
-Graphite distributes the filter lists only as compiled data inside the
-GraphiteConfig APK and includes the downloaded source lists and their notices in
-the release source bundle. No filter-list code is linked into Graphite's GPL-2.0
-patches. Anyone redistributing the lists must comply with the applicable list
-licenses.
+Every source list is recorded in `config/filter-lists.lock.json` with its
+upstream URL, retrieval date, version/revision, SHA-256, license and
+attribution. The applicable license texts are under
+`LICENSES/filter-list-texts/`. EasyList/EasyPrivacy and the EasyList regional
+lists are GPL-3.0-or-later or CC-BY-SA-3.0-or-later; other regional lists use
+the terms stated by their authors. The Bulgarian asset uses the AdGuard
+Bulgarian filter from `AdguardTeam/AdguardFilters`, distributed under
+GPL-3.0-only; the original `stanev.org` list was removed because it had no
+explicit redistribution license. AdGuard-specific syntax unsupported by
+Chromium's converter is dropped, so Bulgarian coverage is narrower. See
+`LICENSES/FILTER-LISTS.md` and `docs/CONFIG-BUILD.md`.
 
 ## Android, LLVM, and other build dependencies
 
@@ -48,12 +48,13 @@ not vendor or relicense them.
 
 ## Graphite artwork
 
-The final Graphite launcher artwork was supplied for this project as a completed
-Steel-theme kit. "Steel" is only the colour-theme name; the product is
-Graphite. The artwork is not a GrapheneOS, Vanadium or Chrome APK asset and
-does not imply affiliation with those projects; the blue centre is a colour
-value, not a Chrome logo. Unless a separate notice is supplied, the artwork is
-distributed under the project's GPL-2.0-only terms.
+The final Graphite launcher artwork is original project artwork created by the
+project owner for Graphite. It is distributed under the project's
+GPL-2.0-only terms as part of this repository. "Steel" is only the colour-theme
+name; the product is Graphite. The artwork is not a GrapheneOS, Vanadium or
+Chrome APK asset and does not imply affiliation with those projects; the blue
+centre is a colour value, not a Chrome logo. No separate third-party artwork
+license or attribution is required. See [`ARTWORK.md`](ARTWORK.md).
 
 ## Reporting a licensing problem
 

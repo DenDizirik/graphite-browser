@@ -1,15 +1,5 @@
 # Graphite patch series, applied after all Vanadium patches.
 # One filename per line. Comments and blank lines are ignored.
-0001-branding-add-application-identity-and-launcher.patch
-0002-branding-use-the-product-name-in-user-visible.patch
-0003-branding-label-the-config-APK.patch
-0004-compat-drop-Chrome-s-original-package-identity-and-c.patch
-0005-security-remove-Vanadium-specific-component-update-e.patch
-0006-compat-fix-invalid-manifest-comment.patch
-0007-branding-set-config-apk-label.patch
-0008-branding-fix-app-menu-description.patch
-0009-branding-final-icon-kit.patch
-0010-branding-replace-remaining-user-visible-Vanadium.patch
-0011-branding-rename-product-to-Graphite-and-Steel-icon.patch
-0012-content-filter-bundle-config-in-browser-apk.patch
-0013-content-filter-stop-compiling-bundled-filter-assets.patch
+0001-branding-graphite-identity-and-compatibility.patch
+0002-content-filter-single-apk-official-config.patch
+0003-about-config-and-ruleset-versions.patch
