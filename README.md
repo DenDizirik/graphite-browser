@@ -36,6 +36,10 @@ built-in ad and tracker blocking.
 
 ## Security and privacy
 
+Graphite does not ship a separate Config APK. Ad, tracker and regional filter
+lists, together with Config feature data, are compiled into the signed browser
+APK and update only with a new Graphite release.
+
 **Planned:** Memory Tagging Extension (MTE) on compatible Android devices.
 Runtime verification is pending.
 
@@ -111,6 +115,14 @@ SHA-256, license and attribution. See [docs/CONFIG-BUILD.md](docs/CONFIG-BUILD.m
 
 ## Known limitations
 
+- **Filter and Config updates require a new release:** GrapheneOS Vanadium
+  ships a separate `app.vanadium.config` APK, so its content-blocking lists and
+  Config data can update independently of the browser. Graphite does not ship a
+  separate Config APK: EasyList, EasyPrivacy, Anti-Adblock, regional rulesets
+  and Config feature data are compiled into the signed browser APK. New lists
+  or Config changes therefore arrive only with a new Graphite APK/release.
+  Signed security components such as CRLSet and PKI metadata still use
+  Chromium's Component Updater.
 - **Component updates:** Graphite contacts Chromium’s HTTPS update service
   directly for signed security components. Google can see the client IP.
   See the [network audit](docs/NETWORK-AUDIT.md).

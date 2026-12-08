@@ -22,12 +22,13 @@ display. See `patches/series`.
 
 - Package: `io.github.dendizirik.graphite`
 - arm64-v8a only, minSdk 34
-- No separate config APK
+- No separate Config APK (GrapheneOS ships `app.vanadium.config` separately)
 - No browser self-update
 - No in-browser filter/config updater
 
-Filter lists and feature flags are updated only by installing a new signed
-Graphite APK.
+Filter lists and Config feature data are updated only by installing a new signed
+Graphite APK. Signed security components such as CRLSet and PKI metadata still
+use Chromium's Component Updater.
 
 ## Self-built Config assets
 
