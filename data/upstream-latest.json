@@ -1,8 +1,27 @@
 {
-  "checked_at_utc": "2026-12-07T00:21:23Z",
+  "checked_at_utc": "2026-12-08T19:50:25Z",
+  "pinned_chromium_tag": "158.0.8127.107",
   "pinned_vanadium_tag": "158.0.8127.107.0",
+  "latest_chromium_full_stable": "158.0.8127.107",
+  "latest_chromium_full_stable_at_utc": "2026-12-01T19:49:00Z",
+  "latest_chromium_full_stable_rollout_at_utc": "2026-12-08T19:38:00Z",
+  "latest_chromium_early_stable": null,
+  "latest_chromium_early_stable_at_utc": null,
+  "latest_chromium_early_stable_rollout_at_utc": null,
+  "latest_chrome_android_stable": "158.0.8127.107",
+  "latest_chrome_android_stable_at_utc": "2026-12-01T19:49:00Z",
+  "latest_chrome_android_early_stable": null,
+  "latest_chrome_android_early_stable_at_utc": null,
   "latest_vanadium_tag": "158.0.8127.107.0",
   "latest_vanadium_tagged_at_utc": "2026-12-01T23:36:40Z",
-  "latest_chrome_android_stable": "159.0.8154.58",
-  "latest_chrome_android_stable_at_utc": "2026-12-02T19:16:50Z"
+  "latest_public_graphite_version": "158.0.8127.107.9",
+  "latest_public_graphite_chrome_version": "158.0.8127.107",
+  "latest_public_graphite_vanadium_tag": "158.0.8127.107.0",
+  "latest_public_graphite_released_utc": "2026-12-08T07:13:17Z",
+  "latest_public_graphite_url": "https://github.com/DenDizirik/graphite-browser/releases/tag/v158.0.8127.107.9",
+  "public_release_source": "github",
+  "pin_published": true,
+  "alerts": [
+    "INFO: Public Graphite 158.0.8127.107.9 matches full Stable Chrome 158.0.8127.107."
+  ]
 }

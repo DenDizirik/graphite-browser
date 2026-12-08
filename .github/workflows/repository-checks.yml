@@ -1,0 +1,58 @@
+name: repository checks
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: repository-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.12"
+
+      - name: Repository structure, pins, licenses and negative archive tests
+        run: tests/repository-checks.sh
+
+      - name: JSON manifests
+        run: |
+          for f in config/*.json data/*.json docs/SBOM.cdx.json; do
+            python3 -m json.tool "$f" >/dev/null
+          done
+
+      - name: Fixed filter-list hashes
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, pathlib
+          root = pathlib.Path('.')
+          lock = json.load(open('config/filter-lists.lock.json', encoding='utf-8'))
+          for item in lock['lists']:
+              p = root / item['file']
+              data = p.read_bytes()
+              assert hashlib.sha256(data).hexdigest() == item['sha256'], item['file']
+              assert len(data) == item['size'], item['file']
+          print(f"{len(lock['lists'])} fixed lists verified")
+          PY
+
+      - name: Documentation links present
+        run: |
+          for f in docs/NETWORK-AUDIT.md docs/PERMISSIONS.md docs/DEPENDENCIES.md docs/SBOM.cdx.json docs/PRIVACY.md KNOWN-LIMITATIONS.md CONTRIBUTING.md CHANGELOG.md; do
+            test -s "$f"
+          done

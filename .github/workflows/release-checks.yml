@@ -1,0 +1,42 @@
+name: release checks
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Published release tag to verify"
+        required: true
+        default: "v158.0.8127.107.12"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  verify-release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.12"
+
+      - name: Download release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/release"
+          gh release download "$TAG" --dir "$RUNNER_TEMP/release" --clobber
+
+      - name: Verify checksums, signature, identity and Config assets
+        env:
+          TAG: ${{ inputs.tag }}
+        run: |
+          scripts/verify-published-release.sh "$RUNNER_TEMP/release" "$TAG"

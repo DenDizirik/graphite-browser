@@ -1,0 +1,15 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Graphite content-filter test</title>
+<script src="/control/cbr.js"></script>
+<script src="/ads/cbr.js"></script>
+<script src="/control/cbr-again.js"></script>
+<script>
+  window.results = {
+    control1: window.control1 === true,
+    control2: window.control2 === true,
+    adScriptLoaded: window.adScriptLoaded === true
+  };
+  document.body.textContent = JSON.stringify(window.results);
+</script>
+<body></body>

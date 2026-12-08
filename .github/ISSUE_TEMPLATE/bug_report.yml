@@ -1,0 +1,48 @@
+name: Bug report
+description: Report a reproducible Graphite browser issue that is not security-sensitive.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Report vulnerabilities through [GitHub private vulnerability reporting](https://github.com/DenDizirik/graphite-browser/security/advisories/new).
+        Remove cookies, tokens, account identifiers and
+        device serial numbers from logs.
+  - type: input
+    id: version
+    attributes:
+      label: Graphite version
+      placeholder: 158.0.8127.107.11
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and Android version
+      placeholder: Pixel 9a, Android 16
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduction steps
+      description: Exact steps, expected behavior and actual behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Sanitized logs
+      description: Remove personal data, cookies and tokens before pasting.
+      render: text
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I am using the latest published release.
+          required: true
+        - label: This is not a security vulnerability.
+          required: true
+        - label: I removed private data from logs.
+          required: true

@@ -1,0 +1,13 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Graphite OOPIF test</title>
+<iframe src="/oopif/same.html" width="200" height="100"></iframe>
+<iframe class="cross" data-host="localhost" width="200" height="100"></iframe>
+<iframe class="cross" data-host="lvh.me" width="200" height="100"></iframe>
+<iframe class="cross" data-host="localtest.me" width="200" height="100"></iframe>
+<script>
+  for (const frame of document.querySelectorAll('iframe.cross')) {
+    frame.src =
+      'http://' + frame.dataset.host + ':' + location.port + '/oopif/cross.html';
+  }
+</script>

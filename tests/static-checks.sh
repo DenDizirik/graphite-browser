@@ -43,6 +43,60 @@ for flag in \
     fi
 done
 
+# Build-generated toolchain flags are stronger evidence than the GN source.
+TOOLCHAIN="$OUT_DIR/toolchain.ninja"
+[[ -f $TOOLCHAIN ]] || die "generated toolchain.ninja missing; build first"
+for flag in \
+    '-fsanitize=cfi-vcall' \
+    '-fsanitize=cfi-derived-cast' \
+    '-fsanitize=cfi-unrelated-cast' \
+    '-flto=thin' \
+    '-fwhole-program-vtables' \
+    '-fstack-protector-strong' \
+    '-fstack-clash-protection' \
+    '-ftrivial-auto-var-init=zero' \
+    '-fwrapv'; do
+    if grep -q -- "$flag" "$TOOLCHAIN"; then
+        printf 'ok: generated toolchain flag %s\n' "$flag"
+    else
+        printf 'FAIL: generated toolchain flag missing: %s\n' "$flag" >&2
+        FAIL=1
+    fi
+done
+if grep -q -- '-fno-sanitize=cfi' "$TOOLCHAIN"; then
+    printf 'FAIL: generated toolchain disables CFI\n' >&2
+    FAIL=1
+else
+    printf 'ok: no CFI-disabling override in generated toolchain\n'
+fi
+
+# CFI metadata in the linked binary, not just flags in a config file.
+UNSTRIPPED="$OUT_DIR/lib.unstripped/libchrome.so"
+if [[ -f $UNSTRIPPED ]]; then
+    TYPEIDS=$(nm "$UNSTRIPPED" 2>/dev/null | grep -c '__typeid' || true)
+    if (( TYPEIDS > 1000 )); then
+        printf 'ok: %s CFI type metadata symbols in libchrome.so\n' "$TYPEIDS"
+    else
+        printf 'FAIL: only %s CFI type metadata symbols in libchrome.so\n' "$TYPEIDS" >&2
+        FAIL=1
+    fi
+else
+    printf 'FAIL: unstripped libchrome.so missing; cannot verify CFI metadata\n' >&2
+    FAIL=1
+fi
+
+# V8 build definitions.
+V8_DEFINES=$(find "$OUT_DIR/obj/v8" -maxdepth 1 -type f -name '*.ninja' -print0 \
+    | xargs -0 grep -hoE -- '-DV8_[A-Z0-9_]+' 2>/dev/null | sort -u || true)
+for define in -DV8_ENABLE_SANDBOX -DV8_COMPRESS_POINTERS_IN_SHARED_CAGE -DV8_ENABLE_DRUMBRAKE; do
+    if grep -qx -- "$define" <<<"$V8_DEFINES"; then
+        printf 'ok: V8 define %s\n' "$define"
+    else
+        printf 'FAIL: V8 define missing: %s\n' "$define" >&2
+        FAIL=1
+    fi
+done
+
 # The dynamic-code seccomp patch must be present in source.
 if grep -q 'RestrictMmapFlagsNoWX' "$CHROMIUM_DIR/sandbox/linux/seccomp-bpf-helpers/syscall_parameters_restrictions.cc"; then
     printf 'ok: dynamic-code seccomp restrictions present\n'
@@ -50,6 +104,10 @@ else
     printf 'FAIL: dynamic-code seccomp restrictions missing\n' >&2
     FAIL=1
 fi
+
+# Verify the Graphite patch series still reproduces the prepared tree.
+"$ROOT/scripts/source-state.py" "$ROOT" "$BUILD_DIR" verify \
+    || { printf 'FAIL: source tree does not match the pinned patch series\n' >&2; FAIL=1; }
 
 "$ROOT/scripts/verify-release.sh" || FAIL=1
 
