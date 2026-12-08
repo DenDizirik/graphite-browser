@@ -20,14 +20,17 @@ display. See `patches/series`.
 
 ## Single APK
 
-- Package: `io.github.dendizirik.graphite`
+- Package: `app.graphitebrowser.android`
+- WebView package: `app.graphitebrowser.android.webview` (not shipped)
+- Test builds: `app.graphitebrowser.android.test`
 - arm64-v8a only, minSdk 34
-- No separate config APK
+- No separate Config APK (GrapheneOS ships `app.vanadium.config` separately)
 - No browser self-update
 - No in-browser filter/config updater
 
-Filter lists and feature flags are updated only by installing a new signed
-Graphite APK.
+Filter lists and Config feature data are updated only by installing a new signed
+Graphite APK. Signed security components such as CRLSet and PKI metadata still
+use Chromium's Component Updater.
 
 ## Self-built Config assets
 

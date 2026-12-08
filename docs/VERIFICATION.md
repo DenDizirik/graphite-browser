@@ -1,3 +1,7 @@
+> Package ID change: `.12` and earlier evidence uses
+> `io.github.dendizirik.graphite`; the next build uses
+> `app.graphitebrowser.android`. Historical results below are not renamed.
+
 > Current `.12` review evidence: `docs/audit/G-01-G-23-CLOSURE.md`,
 > `docs/CONFIG-BUILD.md`, `docs/NETWORK-AUDIT.md`, `docs/PERMISSIONS.md`,
 > `docs/DEPENDENCIES.md`, `docs/COMPONENTS.md` and the review archive. The

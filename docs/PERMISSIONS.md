@@ -1,3 +1,10 @@
+> Package ID change: the next build uses `app.graphitebrowser.android`
+> (WebView `app.graphitebrowser.android.webview`, test
+> `app.graphitebrowser.android.test`). The `.12` audit below describes the
+> previous `io.github.dendizirik.graphite` package and is retained as historical
+> evidence. Permissions and exported components are generated from the same
+> Chromium manifest; a new APK audit is required after the next production build.
+
 # Android permissions and components
 
 This audit is based on the **production `.12` APK manifest**, not only the source

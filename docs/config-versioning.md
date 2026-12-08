@@ -58,6 +58,11 @@ the review archive record the same revision. A list update creates a new
 revision and requires a new browser versionCode; it does not rewrite the
 upstream schema version.
 
+GrapheneOS ships a separate `app.vanadium.config` APK, so its Config data can
+update without a new browser build. Graphite does not ship that APK and has no
+independent Config update channel. A new resource revision or Config change is
+delivered only in a new signed Graphite browser APK.
+
 ## Self-built assets
 
 Graphite compiles the 22 resources with the original Vanadium tools:

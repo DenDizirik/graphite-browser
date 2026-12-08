@@ -73,7 +73,18 @@ for name in names:
         problems.append(f"patch checksum mismatch: {name}")
 
 config = json.loads((root / "config/upstream.json").read_text(encoding="utf-8"))
-cert = config.get("project", {}).get("production_signing_cert_sha256", "")
+project = config.get("project", {})
+browser_package = project.get("browser_package", "")
+webview_package = project.get("webview_package", "")
+test_package = project.get("test_package", "")
+package_re = re.compile(r"^[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*)+$")
+if not package_re.fullmatch(browser_package):
+    problems.append("project.browser_package is not a valid Android application ID")
+if webview_package != f"{browser_package}.webview":
+    problems.append("project.webview_package is not the browser package plus .webview")
+if test_package != f"{browser_package}.test":
+    problems.append("project.test_package is not the browser package plus .test")
+cert = project.get("production_signing_cert_sha256", "")
 if not re.fullmatch(r"[0-9a-f]{64}", cert):
     problems.append("production signing certificate pin is not a lowercase SHA-256")
 config_apk = config.get("vanadium_config", {})

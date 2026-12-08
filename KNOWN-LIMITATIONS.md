@@ -6,15 +6,22 @@ not claim GrapheneOS-equivalent protection on standard Android.
 
 1. **Independent clean Chromium build** and byte-for-byte reproducibility of the
    browser APK are not claimed. Config resources are reproducible separately.
-2. **Component updater** contacts Google for signed security
+2. **Filter and Config updates are release-bound.** GrapheneOS Vanadium ships a
+   separate `app.vanadium.config` APK; Graphite does not. The 22 Config assets
+   (EasyList, EasyPrivacy, Anti-Adblock, regional rulesets and Config feature
+   data) are compiled into the signed browser APK. New filters or Config
+   changes therefore require a new Graphite APK/release and cannot be updated
+   independently. CRLSet/PKI security components still use Chromium's signed
+   Component Updater.
+3. **Component updater** contacts Google for signed security
    components. Pings are disabled, but update checks remain and expose normal
    IP/TLS metadata.
-3. **Some Google endpoints** remain for optional sign-in, translation, Firebase
+4. **Some Google endpoints** remain for optional sign-in, translation, Firebase
    messaging and Secure DNS. They are documented in `docs/NETWORK-AUDIT.md`.
-4. **Fingerprinting protection** is under evaluation. Graphite is choosing a
+5. **Fingerprinting protection** is under evaluation. Graphite is choosing a
    strategy for the wider range of Android hardware it supports. GrapheneOS
    notes that hardware-based fingerprinting will become more relevant as
    Vanadium becomes available outside GrapheneOS.
    [GrapheneOS features](https://grapheneos.org/features#vanadium)
-5. **Regional ruleset switching** can use the previous ruleset for the first
+6. **Regional ruleset switching** can use the previous ruleset for the first
    start after a language change while the asynchronous update completes.
