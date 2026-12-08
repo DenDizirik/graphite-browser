@@ -39,6 +39,8 @@ install a `.test` APK from a review archive over the production package.
 
 ## Android compatibility
 
-Tested installation and basic operation on Android 14. Android 15,
-16 and 17, GrapheneOS-specific behavior and Pixel 9a installation are **not**
-claimed as tested in this cycle. The APK declares minSdk 34 and targetSdk 36.
+Android 14 installation was exercised with earlier builds. The exact `.13` APK
+was not installed or runtime-tested in this cycle, and no Obtainium-driven
+install or update is claimed. Android 15, 16 and 17, GrapheneOS-specific
+behavior and Pixel 9a installation are **not** claimed as tested. The APK
+declares minSdk 34 and targetSdk 36.

@@ -2,20 +2,20 @@
 
 The table records the latest evidence for each area. Results from older
 builds are identified so reviewers can assess which checks were repeated
-after the Config changes in .12.
+after the Config changes in the current release line.
 
 | Area | Evidence | Result and scope |
 | --- | --- | --- |
-| APK and release assets | [Artifact verification](../VERIFICATION.md), [release regressions](../../tests/release-checks.sh), [published-release regressions](../../tests/published-release-checks.sh), [archive safety](../../tests/archive-safety.sh) | .12 APK identity and signature verified. Negative tests cover invalid signatures, source mismatches and invalid archive paths. Public release verification also checks the tag against the manifest. |
+| APK and release assets | [Artifact verification](../VERIFICATION.md), [release regressions](../../tests/release-checks.sh), [published-release regressions](../../tests/published-release-checks.sh), [archive safety](../../tests/archive-safety.sh) | `.13` APK identity and signature verified. APK-only verifier checks release metadata, APK hash, versionCode, minSdk, ABI, all 22 Config assets and tag binding; 12 negative cases pass. |
 | Build hardening | [Compiler and binary evidence](../HARDENING.md), [static checks](../../tests/static-checks.sh), [artifact inspection](../../tests/inspect-artifacts.sh) | CFI, ThinLTO and ELF hardening were inspected. Independent clean Chromium compilation remains deferred. |
-| Config reproducibility | [Config build](../CONFIG-BUILD.md), [verification script](../../scripts/verify-config-reproducibility.sh) | Two separate Config builds for .12 produced byte-identical copies of all 22 embedded resources. |
-| Ad and tracker blocking | [Content filter](../../tests/runtime-content-filter.md), [tracker test](../../tests/runtime-tracker.md) | .12 repeated the basic ad-blocking case. Earlier controlled runs tested fresh-profile behavior and four tracker scripts. |
+| Config reproducibility | [Config build](../CONFIG-BUILD.md), [verification script](../../scripts/verify-config-reproducibility.sh) | Two separate Config builds produced byte-identical copies of all 22 embedded resources. |
+| Ad and tracker blocking | [Content filter](../../tests/runtime-content-filter.md), [tracker test](../../tests/runtime-tracker.md) | Earlier controlled runs tested basic ad blocking, fresh-profile behavior and four tracker scripts; the exact `.13` APK was not runtime-tested. |
 | Regional filtering | [Regional evidence](../audit/REGIONAL-FILTER-RUNTIME.md) | .11 exercised selection across the regional rulesets and German activation/deactivation. .12 rechecked the replacement Bulgarian ruleset and a sample block. |
 | JITless and WebAssembly | [Runtime procedure](../../tests/runtime-jitless.md), [hardening evidence](../HARDENING.md) | Earlier production and instrumented builds exercised the default and site exception. Explicit WebAssembly tier labels came from the instrumented build. |
 | Isolation, BFCache and seccomp | [Runtime verification](../VERIFICATION.md), [seccomp comparison](../audit/SECCOMP-COMPARISON.md) | Earlier builds exercised cross-site iframes, separate renderer UIDs, cross-site BFCache restore and active seccomp filters. Full policy coverage and MTE runtime verification remain open. |
 | Network and components | [Network audit](../NETWORK-AUDIT.md), [component checks](../COMPONENTS.md) | Earlier builds exercised documented network scenarios, component checks and offline behavior. The CRLSet version stayed the same during the observed check. |
 | Installation and updates | [Obtainium and Android update checks](../OBTAINIUM.md) | On Android 14, .12 upgraded over .11, retained data on reinstall and rejected an APK signed with a different key. Live Obtainium add/update remained incomplete. |
-| Update monitor and CI | [Monitor regression cases](../../tests/monitor-checks.py), [repository checks](../../tests/repository-checks.sh) | Local checks exercise same-milestone updates, Early Stable classification and a pin update awaiting public delivery. |
+| Update monitor and CI | [Monitor regression cases](../../tests/monitor-checks.py), [repository checks](../../tests/repository-checks.sh) | Local checks exercise same-milestone updates, Early Stable classification and a pin update awaiting public delivery. GitHub Actions repository and release checks pass for `.13`. |
 | Permissions and dependencies | [Permissions](../PERMISSIONS.md), [dependency audit and SBOM](../DEPENDENCIES.md) | The APK manifest, exported components and native dependencies were inventoried. |
 
 The scripts and synthetic pages are in [tests/](../../tests/). The

@@ -38,11 +38,29 @@ mapfile -t APKS < <(find "$DIR" -maxdepth 1 -name 'Graphite-*-arm64-v8a.apk' -pr
 APK=${APKS[0]}
 SOURCE=$(find "$DIR" -maxdepth 1 -name '*-source.tar.xz' -print -quit)
 
-# Current GitHub releases upload only the APK; GitHub generates the source
-# archives from the tag. Verify the APK identity against the tag's config and
-# the pinned production certificate in that mode.
+# Current GitHub releases upload only the APK. The authoritative metadata is
+# the hidden GRAPHITE-RELEASE-METADATA block in the release notes body. Fail
+# closed if it is missing; do not fall back to tag-derived partial checks.
 if [[ ! -f $MANIFEST || -z $SOURCE || ! -f $DIR/SHA256SUMS ]]; then
     [[ -n $TAG ]] || die "APK-only release verification requires expected tag"
+    META_DIR=$(mktemp -d)
+    trap 'rm -rf "$META_DIR"' EXIT
+    META_FILE="$META_DIR/release-metadata.json"
+    BODY=""
+    for candidate in "$DIR/RELEASE-NOTES.md" "$DIR/release-body.md"; do
+        if [[ -s $candidate ]]; then BODY=$candidate; break; fi
+    done
+    [[ -n $BODY ]] || die "APK-only release requires release notes with GRAPHITE-RELEASE-METADATA"
+    python3 - "$BODY" "$META_FILE" <<'PY'
+import json, pathlib, re, sys
+text = pathlib.Path(sys.argv[1]).read_text(encoding="utf-8")
+match = re.search(r"<!--\s*GRAPHITE-RELEASE-METADATA\s*(\{.*?\})\s*-->", text, re.S)
+if not match:
+    raise SystemExit("release metadata block is missing or malformed")
+data = json.loads(match.group(1))
+pathlib.Path(sys.argv[2]).write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+print("release metadata block parsed")
+PY
     TAG_COMMIT=$(git -C "$ROOT" rev-parse -q --verify "refs/tags/$TAG^{commit}" 2>/dev/null || true)
     if [[ -z $TAG_COMMIT ]]; then
         ORIGIN=$(git -C "$ROOT" remote get-url origin 2>/dev/null || true)
@@ -66,14 +84,45 @@ import json, os
 print(json.loads(os.environ["CONFIG_JSON"])["project"]["production_signing_cert_sha256"])
 PY
 )
-    EXPECTED_VERSION=${TAG#v}
-    [[ $TAG == v* ]] || die "tag $TAG does not start with v"
+    mapfile -t META < <(python3 - "$META_FILE" <<'PY'
+import json, sys
+m = json.load(open(sys.argv[1], encoding="utf-8"))
+b = m["browser"]
+v = m["vanadium_config"]
+for value in (
+    m["version_name"], m["repository_commit"], b["package"], b["version_code"],
+    b["min_sdk"], b["abi"], b["sha256"], b["size"], b["signer_sha256"],
+    v["version_code"], v["resource_revision"], v["source_lock_sha256"],
+    len(v["assets"]),
+):
+    print(value)
+PY
+)
+    [[ ${#META[@]} -eq 13 ]] || die "release metadata is incomplete"
+    META_VERSION=${META[0]}; META_COMMIT=${META[1]}; META_PACKAGE=${META[2]}
+    META_CODE=${META[3]}; META_MIN_SDK=${META[4]}; META_ABI=${META[5]}
+    META_SHA=${META[6]}; META_SIZE=${META[7]}; META_SIGNER=${META[8]}
+    META_SCHEMA=${META[9]}; META_REVISION=${META[10]}; META_LOCK=${META[11]}
+    META_ASSETS=${META[12]}
+    [[ $META_VERSION == "${TAG#v}" ]] || die "metadata version $META_VERSION does not match tag $TAG"
+    [[ $TAG_COMMIT == "$META_COMMIT" ]] \
+        || die "Git tag $TAG points to $TAG_COMMIT, metadata says $META_COMMIT"
+    [[ $META_PACKAGE == "$EXPECTED_PACKAGE" ]] \
+        || die "metadata package $META_PACKAGE != pinned $EXPECTED_PACKAGE"
+    [[ $META_SIGNER == "$PINNED_CERT" ]] \
+        || die "metadata signer $META_SIGNER != pinned $PINNED_CERT"
+    [[ $META_ASSETS == 22 ]] || die "metadata must list exactly 22 Config assets, found $META_ASSETS"
+    ACTUAL_SHA=$(sha256sum "$APK" | awk '{print $1}')
+    [[ $ACTUAL_SHA == "$META_SHA" ]] || die "APK SHA-256 $ACTUAL_SHA != metadata $META_SHA"
+    [[ $(stat -c%s "$APK") == "$META_SIZE" ]] || die "APK size differs from metadata"
     ACTUAL_CERT=$("$APKSIGNER" verify --print-certs "$APK" \
         | awk -F': ' '/certificate SHA-256 digest/{print $NF; exit}' | tr 'A-F' 'a-f')
     [[ $ACTUAL_CERT == "$PINNED_CERT" ]] || die "APK signer $ACTUAL_CERT is not the pinned production cert"
     "$APKSIGNER" verify "$APK" >/dev/null || die "APK signature verification failed"
     BADGING=$("$AAPT2" dump badging "$APK" 2>/dev/null)
-    BADGING="$BADGING" EXPECTED_PACKAGE="$EXPECTED_PACKAGE" EXPECTED_VERSION="$EXPECTED_VERSION" python3 - <<'PY'
+    BADGING="$BADGING" EXPECTED_PACKAGE="$EXPECTED_PACKAGE" EXPECTED_VERSION="$META_VERSION" \
+        EXPECTED_CODE="$META_CODE" EXPECTED_MIN_SDK="$META_MIN_SDK" EXPECTED_ABI="$META_ABI" \
+        python3 - <<'PY'
 import os, re
 bad = os.environ["BADGING"]
 m = re.search(r"package: name='([^']+)' versionCode='([^']+)' versionName='([^']+)'", bad)
@@ -84,13 +133,49 @@ if name != os.environ["EXPECTED_PACKAGE"]:
     raise SystemExit(f"APK package {name} != {os.environ['EXPECTED_PACKAGE']}")
 if version != os.environ["EXPECTED_VERSION"]:
     raise SystemExit(f"APK version {version} != {os.environ['EXPECTED_VERSION']}")
-if int(code) <= 0:
-    raise SystemExit("APK versionCode is not positive")
-if "native-code: 'arm64-v8a'" not in bad:
-    raise SystemExit("APK native-code does not declare arm64-v8a")
-print(f"APK identity {name} {version} ({code}), arm64-v8a")
+if code != os.environ["EXPECTED_CODE"]:
+    raise SystemExit(f"APK versionCode {code} != {os.environ['EXPECTED_CODE']}")
+min_sdk = re.search(r"minSdkVersion:'([^']+)'", bad)
+if not min_sdk or min_sdk.group(1) != os.environ["EXPECTED_MIN_SDK"]:
+    raise SystemExit(f"APK minSdk {min_sdk.group(1) if min_sdk else '?'} != {os.environ['EXPECTED_MIN_SDK']}")
+if f"native-code: '{os.environ['EXPECTED_ABI']}'" not in bad:
+    raise SystemExit(f"APK native-code does not declare {os.environ['EXPECTED_ABI']}")
+print(f"APK identity {name} {version} ({code}), minSdk {min_sdk.group(1)}, {os.environ['EXPECTED_ABI']}")
 PY
-    info "APK-only published release verification passed for $TAG"
+    LOCK_SHA=$(git -C "$ROOT" show "$TAG:config/filter-lists.lock.json" | sha256sum | awk '{print $1}')
+    [[ $LOCK_SHA == "$META_LOCK" ]] \
+        || die "Config source lock at $TAG differs from metadata ($LOCK_SHA != $META_LOCK)"
+    python3 - "$APK" "$META_FILE" <<'PY'
+import hashlib, json, sys, zipfile
+apk, meta_path = sys.argv[1], sys.argv[2]
+meta = json.load(open(meta_path, encoding="utf-8"))
+config = meta["vanadium_config"]
+assets = config["assets"]
+if len(assets) != 22:
+    raise SystemExit(f"metadata Config asset count {len(assets)} != 22")
+with zipfile.ZipFile(apk) as z:
+    names = set(z.namelist())
+    actual_assets = {n for n in names if n == "proto_config.pb2" or n.startswith("unindexed_ruleset")}
+    if actual_assets != set(assets):
+        raise SystemExit("APK Config asset set differs from metadata")
+    for name, expected in assets.items():
+        data = z.read(name)
+        if len(data) != expected["size"]:
+            raise SystemExit(f"Config asset size mismatch: {name}")
+        if hashlib.sha256(data).hexdigest() != expected["sha256"]:
+            raise SystemExit(f"Config asset hash mismatch: {name}")
+    if "graphite_config_revision" not in names:
+        raise SystemExit("APK missing graphite_config_revision")
+    if z.read("graphite_config_revision").decode().strip() != config["resource_revision"]:
+        raise SystemExit("embedded Config revision differs from metadata")
+    if "vanadium_config_version" not in names:
+        raise SystemExit("APK missing vanadium_config_version")
+    if z.read("vanadium_config_version").decode().strip() != str(config["version_code"]):
+        raise SystemExit("embedded Config schema version differs from metadata")
+    print(f"Config assets verified: {len(assets)}, revision {config['resource_revision']}")
+PY
+    info "APK-only published release metadata verification passed for $TAG"
+    info "tag/metadata binding is not a binary reproducibility proof"
     exit 0
 fi
 

@@ -8,10 +8,11 @@ registered on Android. Content-filter rules are compiled into the signed APK.
 
 ### Registered components
 
-The production `.11` `chrome://components` page lists 15 registered components.
+An earlier production build's `chrome://components` page lists 15 registered components.
 The public-key hashes below were read from the pinned Chromium source and also
 matched the runtime `expected_key_sha256 == actual_key_sha256` log for all 15
-CRX verifications.
+CRX verifications in an earlier instrumented build. The `.13` APK was not
+runtime-tested in this cycle.
 
 | Component | App ID | Purpose | Public key SHA-256 (source + runtime) |
 | --- | --- | --- | --- |
@@ -70,15 +71,15 @@ matching expected/actual key hashes are the production evidence.
 ### Persistence and failure behavior
 
 `chrome://components` state is stored in the app profile. Component versions
-were observed across browser restarts and a test-package APK update; the `.11`
-production install over `.10` preserved app data. With the update service
+were observed across browser restarts and a test-package APK update; a
+production install over an earlier build preserved app data. With the update service
 unavailable, the browser keeps the installed component files and shows the
 normal update state; it does not block startup. Component payload hashes remain
 in app-private storage and are not published.
 
 ## Exported Android components
 
-The production `.11` manifest has 48 activities, 8 activity-aliases, 47
+The production APK manifest has 48 activities, 8 activity-aliases, 47
 services, 27 receivers and 9 providers. 24 components are exported. They are the
 normal Chromium surface: browser/launcher activities, Custom Tabs connection,
 webapp launcher, widgets, search activity, payment details service,

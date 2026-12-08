@@ -1,4 +1,4 @@
-# Network audit — Graphite 158.0.8127.107.12
+# Network audit — Graphite 158.0.8127.107.13
 
 Status: **scoped production audit; no hidden telemetry or Vanadium/GrapheneOS
 service dependency found.** Some first-run/OS scenarios are covered by source
@@ -7,17 +7,17 @@ marked explicitly.
 
 ## Scope and method
 
-- Production APK: `d197c17e…` for `.12`; the `.11` APK `8816a2ae…` and `.10`
-  APK `bce89d34…` use the same Chromium/Vanadium network code. The `.12` APK
-  was inspected directly; network behavior is inherited.
+- Production APK: `2c611876…` for `.13`; the `.12` APK `d197c17e…`, `.11` APK
+  `8816a2ae…` and `.10` APK `bce89d34…` use the same Chromium/Vanadium network
+  code. The `.13` APK was inspected directly; network behavior is inherited.
 - NetLog was captured with the dev-signed `.11` test package because the
   production package is not debuggable and `chrome://net-export` files live in
-  app-private storage. The `.12` test package contains the same browser code and
-  network stack; only the bundled Config revision differs. The `.11` NetLog is
+  app-private storage. The earlier `.11` test package contains the same browser code and network
+  stack; only the bundled Config revision differs. The `.11` NetLog is
   inherited as network evidence.
 - Component update traffic was also captured in the earlier `.9` NetLog
   (`net-export-log.json`) because it contains actual `update.googleapis.com`
-  requests. The component updater code and endpoints are unchanged in `.12`.
+  requests. The component updater code and endpoints are unchanged in `.13`.
 - Wi-Fi and cellular were available for these tests. The phone and host share a
   normal home network; a router-level ad blocker may exist, so loopback tests are
   used for filter correctness and are not used to infer external endpoints.

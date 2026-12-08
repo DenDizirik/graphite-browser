@@ -13,7 +13,7 @@ permissions:
   contents: read
 
 jobs:
-  verify-release:
+  verify-published-apk:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -28,15 +28,17 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Download release assets
+      - name: Download release APK and metadata
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ inputs.tag }}
         run: |
           mkdir -p "$RUNNER_TEMP/release"
           gh release download "$TAG" --dir "$RUNNER_TEMP/release" --clobber
+          gh api "repos/${GITHUB_REPOSITORY}/releases/tags/$TAG" --jq .body \
+            > "$RUNNER_TEMP/release/RELEASE-NOTES.md"
 
-      - name: Verify checksums, signature, identity and Config assets
+      - name: Verify published APK metadata, signature and Config assets
         env:
           TAG: ${{ inputs.tag }}
         run: |

@@ -1,8 +1,10 @@
 # Audit remediation status
 
-> Historical `.9` remediation record. The current `.10` closure matrix is
+> Historical `.9` remediation record. The current closure matrix is
 > `docs/audit/G-01-G-23-CLOSURE.md`; this file is retained for the `.9` audit
-> trail and is not a `.10` status claim.
+> trail and is not a current status claim. The publication model changed for
+> `.13`: GitHub Releases contain only the APK, with structured metadata in the
+> release body; see `docs/VERIFICATION.md`.
 
 Review candidate: **158.0.8127.107.9** (versionCode `812711604`). It is not
 published. The latest public release remains `158.0.8127.107.7`.

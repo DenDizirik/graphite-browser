@@ -2,9 +2,10 @@
 
 This is the exact matrix rebuilt from the supplied original review documents
 (`Graphite-original-G01-G23.md` and `Graphite-original-acceptance.md`). The
-original wording is summarized; no lost item is reconstructed. Status is for
-the `.12` review candidate at commit
-`b8529d72eeafa0dbeec654af754fb544106d59a2`.
+original wording is summarized; no lost item is reconstructed. Status is the
+historical `.12` review candidate at commit
+`b8529d72eeafa0dbeec654af754fb544106d59a2`. Current `.13` release and CI status
+is documented in `docs/VERIFICATION.md`.
 
 Status vocabulary:
 

@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:maven/graphite/graphite-browser@158.0.8127.107.11",
+      "bom-ref": "pkg:maven/graphite/graphite-browser@158.0.8127.107.13",
       "name": "graphite-browser",
-      "version": "158.0.8127.107.11",
+      "version": "158.0.8127.107.13",
       "licenses": [
         {
           "license": {
@@ -37,9 +37,9 @@
   "components": [
     {
       "type": "library",
-      "bom-ref": "pkg:maven/graphite/graphite-browser@158.0.8127.107.11",
+      "bom-ref": "pkg:maven/graphite/graphite-browser@158.0.8127.107.13",
       "name": "graphite-browser",
-      "version": "158.0.8127.107.11",
+      "version": "158.0.8127.107.13",
       "description": "Graphite browser identity, Config bundle and release layer.",
       "licenses": [
         {

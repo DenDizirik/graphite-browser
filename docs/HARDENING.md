@@ -1,8 +1,8 @@
-> Current `.11` review evidence: `docs/audit/G-01-G-23-CLOSURE.md`,
-> `docs/CONFIG-BUILD.md`, `docs/NETWORK-AUDIT.md`, `docs/PERMISSIONS.md`,
-> `docs/DEPENDENCIES.md`, `docs/COMPONENTS.md` and the review archive. The
-> `.9`/`.10` results below are historical and are not relabeled as `.11`
-> evidence.
+> Current public release: `.13`. Source/build/binary checks refer to the
+> current release or the pinned source tree. Runtime evidence below comes from
+> earlier builds and a dev-signed instrumented test package; the exact `.13`
+> APK has not been installed or runtime-tested in this cycle. Historical
+> results are not relabeled as `.13` evidence.
 
 # Hardening verification
 
@@ -10,7 +10,7 @@ This document separates source/build evidence from binary and runtime evidence.
 
 ## Compiler and linker flags
 
-The `.9` build GN args retain `is_official_build=true`, `is_cfi=true`,
+The `.13` build GN args retain `is_official_build=true`, `is_cfi=true`,
 `use_cfi_cast=true`, LTO and the Vanadium compiler configuration.
 
 The generated Ninja toolchain contains:
@@ -36,7 +36,7 @@ __typeid__ZTSN..._global_addr
 __typeid__ZTSN..._byte_array
 ```
 
-The `.9` build contains 15,195 `__typeid` symbols. The stripped APK library
+The `.13` build contains 15,195 `__typeid` symbols. The stripped APK library
 retains the CFI-instrumented code but not the symbol names. The presence of the
 CFI typeid metadata plus the active compile flags is binary evidence that CFI
 instrumentation was emitted; it is not a runtime exploit test.
@@ -59,7 +59,7 @@ Generated V8 defines include `V8_ENABLE_SANDBOX`, pointer compression,
 `V8_ENABLE_DRUMBRAKE`. Vanadium's JITless/site-setting patches remain in the
 series.
 
-On the fresh `.9` profile, **JavaScript JIT** defaulted to **Don't allow sites
+On the earlier fresh `.9` profile, **JavaScript JIT** defaulted to **Don't allow sites
 to use JavaScript JIT**. A minimal Wasm module instantiated under that default.
 
 A separate local test build (development key, separate test package ID) added
@@ -73,7 +73,7 @@ A separate local test build (development key, separate test package ID) added
 - the Wasm return values match the expected arithmetic results.
 
 The published APK contains none of this instrumentation. An earlier production
-`.9` run also showed the per-site exception changing a 50M Wasm loop from
+earlier `.9` production run also showed the per-site exception changing a 50M Wasm loop from
 seconds to a few hundred milliseconds (cold 1.8 s / warm 0.29 s), but the
 instrumented test build is the source of the explicit tier labels. A repeated
 per-site-exception attempt on the test package did not persist the exception
@@ -84,7 +84,7 @@ not a production claim.
 
 PartitionAlloc is part of Chromium and is inherited from the Vanadium build; it
 was not separately audited for this candidate. MTE operation depends on the
-device and kernel. The `.9` review device is not claimed to be MTE-capable; MTE
+device and kernel. The review device used for earlier runtime checks is not claimed to be MTE-capable; MTE
 runtime verification remains pending on suitable hardware.
 
 ## Runtime evidence collected
@@ -102,11 +102,20 @@ On the Android 14 arm64 review device:
   `blockedReason=subresource-filter`, while two control scripts executed,
   including in the fresh profile;
 - four known tracker scripts (Facebook, Google Tag Manager, Google Ads,
-  Twitter) were blocked with `blockedReason=subresource-filter`.
+  Twitter) were blocked with `blockedReason=subresource-filter`;
+- BFCache restore reported `pageshow.persisted=true` with JS/DOM state intact,
+  no document reload, and separate origin-keyed SiteInstances across a
+  cross-site restore;
+- 20 locales selected all 20 regional assets; German activation/deactivation
+  and restart persistence were rechecked, and the Bulgarian sample blocked
+  `ads2native.com`/`hdvmyo.com` while a control loaded.
 
-This is a spot check, not a complete seccomp, content-filter or site-isolation
-audit. Regional lists, tracker coverage, JITless/site exceptions, broader
-process-swap coverage and MTE remain open. See `docs/VERIFICATION.md`.
+These runtime results are historical evidence from earlier builds/test
+packages. JITless/DrumBrake and Wasm bounds checks, per-site JIT exceptions,
+site isolation/OOPIF, BFCache, seccomp and regional filtering each have separate
+runtime evidence in `docs/VERIFICATION.md` and the audit pages. That evidence
+was not repeated on the `.13` APK. MTE remains deferred. See
+`docs/VERIFICATION.md`.
 
 ## Rebuilding the evidence
 

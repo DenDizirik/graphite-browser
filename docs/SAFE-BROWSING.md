@@ -53,4 +53,4 @@ Any future change must document:
 5. how the feature is tested (positive and negative);
 6. why the security benefit outweighs the added attack and privacy surface.
 
-No such change is part of `.9`.
+No such change is part of the current `.13` policy.

@@ -1,35 +1,67 @@
-> Current `.12` review evidence: `docs/audit/G-01-G-23-CLOSURE.md`,
-> `docs/CONFIG-BUILD.md`, `docs/NETWORK-AUDIT.md`, `docs/PERMISSIONS.md`,
-> `docs/DEPENDENCIES.md`, `docs/COMPONENTS.md` and the review archive. The
-> `.9`/`.10` results below are historical and are not relabeled as `.12`
-> evidence.
-
 # Verification methodology and current results
 
-## Current `.12` candidate
+> Current public release: `158.0.8127.107.13`, published 2026-12-08. The exact
+> `.13` APK was not installed or runtime-tested in this cycle. Runtime sections
+> below are historical evidence from earlier builds and the dev-signed test
+> package; they are not relabeled as `.13` runtime results.
 
-- APK SHA-256: `d197c17edc781632767aec52d9770f5ebbfddf35a1fb7e520f0819e0acc7d27b`
-- Source SHA-256: `fc3d03374befcb89b32d85215bf9b64b5f2b9170f553e8d34b47e6ab4f4b37f3`
-- Manifest SHA-256: `202c3c103e3d6309b856cac91c7f6d4e5d565574a5cd0b81f8535fe3ceaa6e71`
-- VersionCode: `812711904`
-- Config: 22/22 self-built assets, resource revision `2026-12-08.2`
-- Reproducibility: two independent compilations, 22/22 byte-identical and identical manifest
-- Tests: `repository-checks.sh` PASS, `static-checks.sh` PASS, `release-checks.sh` 9/9, `verify-release.sh` PASS
-- Release verifier: `verify-published-release.sh` PASS on `.12`; negative tag/source checks 3/3
+## Current `.13` public release
 
-This document separates source evidence, binary evidence and runtime evidence.
-A build flag is not a runtime guarantee.
+- APK SHA-256: `2c611876b671ca6cd7cb4996611e6c1c459d2fb208703a6ac6188704e70cbdac`
+- APK size: `355478110` bytes
+- Package: `app.graphitebrowser.android`
+- versionName/versionCode: `158.0.8127.107.13` / `812712004`
+- minSdk/targetSdk: `34` / `36`; ABI: `arm64-v8a`
+- Production signer SHA-256:
+  `78300c8b338df29a4f984d38af13fce1ca02bc8e3c57da633961b3a4c7253e1a`
+- Config: schema `228`, resource revision `2026-12-08.2`, 22 assets
+- Build commit/tag: `e04907925e42de3e31bf8dbacd3e73cc1657fbd9` /
+  `v158.0.8127.107.13`
+- Public release assets: the APK plus GitHub's **Source code (zip/tar.gz)**.
+  No separate source archive, manifest or checksum file is uploaded.
+- Authoritative metadata: hidden `GRAPHITE-RELEASE-METADATA` block in the
+  release notes body. It records the APK hash/size, package, versionCode,
+  minSdk, ABI, signer, Config schema/revision, all 22 Config asset hashes/sizes
+  and the source-lock hash.
+- Release verifier: `scripts/verify-published-release.sh` verifies the APK
+  against that block, the tag commit, the pinned signer/package and the fixed
+  Config assets. It fails closed if the metadata block is missing.
+- Negative tests: `tests/published-release-checks.sh` covers full-release and
+  APK-only metadata paths, including missing metadata, wrong APK hash,
+  versionCode, Config asset hash, Config revision, minSdk, missing asset and
+  tag mismatch.
+- GitHub Actions: repository checks and release checks are reported in the
+  workflow runs for this commit. Links are added after the final run.
+- Runtime: not repeated for `.13`; see historical evidence below.
+
+## Evidence levels
+
+- **Source evidence:** Git tag contents, pinned Chromium/Vanadium commits,
+  downstream patch series, fixed filter lists and lock manifest.
+- **Build evidence:** GN args, generated toolchain flags, build logs, Config
+  reproducibility report and release metadata generation.
+- **Binary evidence:** APK signature, package/version identity, hashes, ABI,
+  minSdk and embedded Config resources.
+- **Runtime evidence:** device observations from earlier builds/test packages;
+  these are not attributed to `.13` unless explicitly stated.
+
+Tag/metadata agreement and APK hashes do not prove that the binary is
+bit-for-bit reproducible from source. No such claim is made.
 
 ## Artifact verification
 
-For each release the tooling verifies:
+For the public release the tooling verifies:
 
-- APK package, version name/code, minSdk, arm64-v8a ABI;
+- APK package, version name/code, minSdk and arm64-v8a ABI;
 - APK Signature Scheme v3 and the pinned production certificate;
-- SHA-256 of the APK;
-- exact self-built Config asset set and per-file SHA-256;
-- bundled Config version metadata;
-- list of published files and their SHA-256.
+- APK SHA-256 and size against the release metadata block;
+- all 22 self-built Config assets, their SHA-256 and sizes;
+- embedded Config revision and schema version;
+- tag commit against the metadata build commit;
+- source-lock SHA-256 against the lock file at that tag.
+
+The metadata is authoritative for the release identity. It does not prove
+binary reproducibility.
 
 ## Source and patch verification
 
@@ -50,18 +82,18 @@ For each release the tooling verifies:
 - `protoc` decode of `proto_config.pb2` and `ruleset_converter` parse of every
   ruleset.
 
-## Current `.12` Android 14 checks
+## Historical `.12` Android 14 checks (not `.13`)
 
-Tested with the package manager in a secondary Android 14 profile.
+These checks used the earlier `.12` build in a secondary Android 14 profile;
+they were not repeated on `.13`.
 
 - Production `.12` (`versionCode 812711904`) installed over `.11`;
   `firstInstallTime` remained `2026-12-07 04:41:36`.
 - A `localStorage` marker written through Chrome DevTools survived a
   same-version `adb install -r` and was still readable after relaunch.
 - A production `.12` APK re-signed with the development key was rejected:
-  `INSTALL_FAILED_UPDATE_INCOMPATIBLE: Existing package
-  Existing package signatures do not match newer version`. The installed
-  production package was unchanged.
+  `INSTALL_FAILED_UPDATE_INCOMPATIBLE: Existing package signatures do not
+  match newer version`. The installed production package was unchanged.
 - With app locale `bg-BG`, the browser selected `unindexed_ruleset_bulgaria`
   (7,433 bytes) and blocked `ads2native.com` and `hdvmyo.com` while a control
   loaded. Those domains occur only in the Bulgarian asset among the 21 fixed
@@ -70,9 +102,10 @@ Tested with the package manager in a secondary Android 14 profile.
   the GitHub API itself returned the `.9` release and five assets from the
   device. No Obtainium-driven update is claimed. See `docs/OBTAINIUM.md`.
 
-## Runtime verification
+## Historical `.9` runtime evidence
 
-For the `.9` candidate on an Android 14 arm64 device:
+These results are from the earlier `.9` build on an Android 14 arm64 device;
+they are not `.13` runtime evidence.
 
 - production-signed APK installed over the unpublished `.8` candidate;
 - `firstInstallTime` preserved, versionCode advanced to `812711604`;
@@ -202,5 +235,5 @@ scripts/verify-release.sh
 tests/static-checks.sh
 ```
 
-Release-specific evidence is recorded in the release manifest and review
-bundle, not inferred from this document.
+Release-specific evidence is recorded in the public release metadata block
+and the local review bundle, not inferred from this document.

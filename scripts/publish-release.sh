@@ -94,6 +94,24 @@ GRAPHITE_RESULTS_DIR="$RESULTS_DIR" \
 GRAPHITE_SOURCE_ARCHIVE="$STAGE/graphite-$VERSION-source.tar.xz" \
     "$ROOT/scripts/verify-release.sh"
 
+python3 - "$STAGE/release-manifest.json" "$STAGE/RELEASE-NOTES.md" <<'PY'
+import json, pathlib, sys
+manifest = json.load(open(sys.argv[1], encoding="utf-8"))
+metadata = {
+    "schema_version": 1,
+    "version_name": manifest["version_name"],
+    "repository_commit": manifest["repository_commit"],
+    "browser": manifest["browser"],
+    "vanadium_config": manifest["vanadium_config"],
+}
+notes = pathlib.Path(sys.argv[2])
+text = notes.read_text(encoding="utf-8")
+if "GRAPHITE-RELEASE-METADATA" not in text:
+    text = text.rstrip() + "\n\n<!-- GRAPHITE-RELEASE-METADATA\n" + json.dumps(metadata, indent=2, sort_keys=True) + "\n-->\n"
+    notes.write_text(text, encoding="utf-8")
+print("release metadata block prepared")
+PY
+
 (
     cd "$STAGE"
     sha256sum ./*.apk ./*.tar.xz ./release-manifest.json ./RELEASE-NOTES.md \

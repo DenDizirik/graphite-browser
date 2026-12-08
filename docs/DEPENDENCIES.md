@@ -1,6 +1,6 @@
 # Dependencies and SBOM
 
-This is a scoped inventory of the production `.11` APK. It is **not** a full
+This is a scoped inventory of the production `.13` APK. It is **not** a full
 transitive Software Bill of Materials for every Chromium third-party directory.
 The machine-readable subset is `docs/SBOM.cdx.json` (CycloneDX 1.5).
 
@@ -25,7 +25,7 @@ target/dependency and functional audit.
 | --- | --- | --- | --- |
 | Chromium | 158.0.8127.107 | Browser engine | BSD-3-Clause + third-party |
 | Vanadium patches | 158.0.8127.107.0 | Hardening/privacy downstream | GPL-2.0 with upstream exceptions |
-| Graphite | 158.0.8127.107.11 | Identity/compat, single-APK Config, About | GPL-2.0-only |
+| Graphite | 158.0.8127.107.13 | Identity/compat, single-APK Config, About | GPL-2.0-only |
 | V8 | Chromium 158 | JavaScript/Wasm engine | BSD-3-Clause |
 | BoringSSL | Chromium 158 | TLS/crypto | ISC-style |
 | protobuf-javalite | 4.37.0-RC1 | Config protobuf runtime | BSD-3-Clause |

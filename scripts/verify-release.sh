@@ -154,8 +154,9 @@ PY
 fi
 
 if (( PRODUCTION_MODE == 1 )) && [[ -f "$ROOT/data/graphite-releases.json" ]]; then
-    python3 - "$ROOT/data/graphite-releases.json" "$VERSION_CODE" <<'PY' \
-        || die "versionCode is not greater than the latest recorded release"
+    python3 - "$ROOT/data/graphite-releases.json" "$VERSION_CODE" "$BROWSER" <<'PY' \
+        || die "versionCode does not satisfy the release registry"
+import hashlib
 import json
 import sys
 
@@ -163,8 +164,22 @@ with open(sys.argv[1], encoding="utf-8") as handle:
     releases = json.load(handle).get("releases", [])
 codes = [r.get("browser_version_code") for r in releases if r.get("browser_version_code")]
 current = int(sys.argv[2])
-if codes and current <= max(codes):
-    raise SystemExit(f"browser versionCode {current} must increase from {max(codes)}")
+apk_sha = hashlib.sha256(open(sys.argv[3], "rb").read()).hexdigest()
+if not codes:
+    raise SystemExit(0)
+latest = max(codes)
+if current < latest:
+    raise SystemExit(f"browser versionCode {current} is older than recorded {latest}")
+if current == latest:
+    matching = [
+        r for r in releases
+        if r.get("browser_version_code") == current
+        and r.get("browser_sha256") == apk_sha
+    ]
+    if not matching:
+        raise SystemExit(
+            f"browser versionCode {current} is already recorded with different APK bytes"
+        )
 PY
 fi
 

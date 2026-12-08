@@ -13,7 +13,7 @@ repository.
   commit `5e0db42336624b5bd95c3f1985c9dc722c528543`)
 - 306 Vanadium patches followed by 3 Graphite patches
 - Upstream Config schema version 228 (`proto_config`/Vanadium Config)
-- Graphite Config resource revision `2026-12-06.1`, fixed in
+- Graphite Config resource revision `2026-12-08.2`, fixed in
   `config/filter-lists.lock.json`
 
 `config/upstream.json` is the authoritative upstream source pin. The official
@@ -42,7 +42,7 @@ scripts/verify-upstream.sh
 scripts/build-config.sh
 scripts/verify-config-reproducibility.sh
 
-GRAPHITE_EXT_VERSION=8 \
+GRAPHITE_EXT_VERSION=13 \
 GRAPHITE_KEYSTORE=/path/to/keystore \
 GRAPHITE_KEY_ALIAS=graphite-release \
 GRAPHITE_KEY_PASS_FILE=/path/to/passfile \
@@ -73,7 +73,7 @@ official Config 228.
 - The same numeric value is the ruleset content version, so a new APK triggers
   a ruleset reindex.
 - The upstream Config schema version is 228; the Graphite resource revision is
-  separate (`2026-12-06.1` in this cycle).
+  separate (`2026-12-08.2` in this cycle).
 - The browser versionCode is also the ruleset content version used by upstream
   `RulesetUpdater`.
 - Production builds must advance the versionCode and must not reuse a version
@@ -83,18 +83,23 @@ See `docs/config-versioning.md`.
 
 ## Release
 
-`scripts/package-release.sh` creates a release directory containing the APK,
-source archive, release manifest, checksums and notes. It does not publish.
-Publication is a separate explicit step (`scripts/publish-release.sh`) and
+`scripts/package-release.sh` creates a local release directory containing the
+APK, source archive, release manifest, checksums and notes for verification.
+It does not publish. `scripts/publish-release.sh` uploads only the APK;
+GitHub generates the Source code (zip/tar.gz) assets from the tag, and the
+release notes body carries the structured release metadata. Publication
 requires the production key, a clean repository, a matching pinned certificate
 and maintainer approval.
 
 ## Reproducibility
 
-The source archive contains all Graphite and Vanadium patches, build scripts,
-fixed filter lists, lock manifest, docs, tests and legal files. The full
-Chromium tree is reconstructed from the pinned commits. Config compilation is
-checked twice in independent directories; all 22 assets and the manifest are
-byte-identical (`scripts/verify-config-reproducibility.sh`). Chromium build
-outputs can still vary with host toolchain paths and timestamps; release
-provenance is recorded in the release manifest.
+The GitHub source code archives for the tag contain the downstream patches,
+build scripts, fixed filter lists, lock manifest, docs, tests and legal files.
+The pinned Chromium and Vanadium trees are fetched from the exact commits in
+`config/upstream.json`. The local source archive produced by
+`scripts/package-release.sh` is retained for audit and is not a GitHub release
+asset. Config compilation is checked twice in independent directories; all 22
+assets and the manifest are byte-identical
+(`scripts/verify-config-reproducibility.sh`). Chromium build outputs can still
+vary with host toolchain paths and timestamps; release provenance is recorded
+in the release metadata. This is not a claim of binary reproducibility.
