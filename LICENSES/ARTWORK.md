@@ -12,13 +12,7 @@ with those projects; the blue centre is a colour value, not a Chrome logo.
 
 ## Files
 
-The artwork is under `branding/`, including:
-
-- `branding/graphite-icon.svg` and `branding/preview.png`
-- `branding/res_graphite_base/` launcher resources
-- `branding/android/sources/`
-- `branding/github-web/`
-- `branding/store/`
-- `branding/source/`
+The README uses `icon.png`. Android launcher resources are included in the
+Graphite patch series.
 
 No separate third-party artwork license or attribution is required.

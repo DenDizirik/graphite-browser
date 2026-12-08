@@ -1,12 +1,12 @@
 <p align="center">
-  <img src="branding/github-web/logo-1024.png" width="132" alt="Graphite logo">
+  <img src="icon.png" width="132" alt="Graphite logo">
 </p>
 
 <h1 align="center">Graphite</h1>
 
 <p align="center">
   A security-first browser for Android with built-in privacy protections.<br>
-  Based on GrapheneOS Vanadium and distributed as a single APK.
+  Based on GrapheneOS Vanadium.
 </p>
 
 <p align="center">
@@ -32,15 +32,9 @@
 
 Graphite is [Vanadium](https://github.com/GrapheneOS/Vanadium) adapted to run
 on regular Android phones. It brings over Vanadium's browser hardening and
-ships built-in ad and tracker blocking in a single APK.
+built-in ad and tracker blocking.
 
 ## Security and privacy
-
-Graphite blocks ads and trackers using the same built-in Chromium Subresource
-Filter as Vanadium. It adds no separate filtering engine, browser extension,
-or filter update service. Graphite uses Vanadium’s tools to compile EasyList,
-EasyPrivacy, Anti-Adblock and 20 regional rulesets, then ships the rules in the
-signed browser APK.
 
 **Planned:** Memory Tagging Extension (MTE) on compatible Android devices.
 Runtime verification is pending.
@@ -115,32 +109,13 @@ Two independent builds produce **22/22 byte-identical** resources and an
 identical manifest. The source lock records every URL, retrieval date, version,
 SHA-256, license and attribution. See [docs/CONFIG-BUILD.md](docs/CONFIG-BUILD.md).
 
-## Documentation
-
-- [Architecture](docs/ARCHITECTURE.md)
-- [Hardening](docs/HARDENING.md)
-- [Privacy and network audit](docs/NETWORK-AUDIT.md)
-- [Components](docs/COMPONENTS.md)
-- [Permissions](docs/PERMISSIONS.md)
-- [Dependencies and SBOM](docs/DEPENDENCIES.md)
-- [Tests and results](docs/testing/README.md)
-- [Verification](docs/VERIFICATION.md)
-- [Config build](docs/CONFIG-BUILD.md)
-- [Config versioning](docs/config-versioning.md)
-- [Obtainium setup](docs/OBTAINIUM.md)
-- [Fingerprinting](docs/FINGERPRINTING.md)
-- [Known limitations](KNOWN-LIMITATIONS.md)
-- [Building](BUILDING.md)
-- [Contributing](CONTRIBUTING.md)
-- [Changelog](CHANGELOG.md)
-
 ## Known limitations
 
 - **Component updates:** Graphite contacts Chromium’s HTTPS update service
   directly for signed security components. Google can see the client IP.
   See the [network audit](docs/NETWORK-AUDIT.md).
-- **Fingerprinting and some upstream permissions/dependencies** are inherited
-  from Chromium/Vanadium and are not fully eliminated.
+- **Fingerprinting:** Improved fingerprinting protection is currently being tested.
+- **Permissions and dependencies:** Some are inherited from Chromium and Vanadium.
 
 ## Credits
 

@@ -16,6 +16,16 @@ Websites can still observe IP address, TLS/HTTP behavior, user agent, screen and
 device characteristics, installed fonts, canvas/WebGL behavior and other
 browser surfaces. These are not eliminated by Graphite.
 
+## Strategy for Android devices
+
+Graphite supports a broader range of Android devices than the limited hardware
+set supported by GrapheneOS. The project is evaluating fingerprinting
+protection strategies for this wider device population.
+
+GrapheneOS notes that hardware-based fingerprinting will become more relevant
+when Vanadium becomes available outside GrapheneOS.
+[GrapheneOS features](https://grapheneos.org/features#vanadium)
+
 ## Status
 
 A comparative, same-environment fingerprinting measurement against Chrome and

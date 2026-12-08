@@ -9,7 +9,7 @@ import subprocess
 import sys
 
 # Keep SECURITY.md in the Git comparison for existing source archives.
-ROOT_FILES = ("README.md", "SECURITY.md", "BUILDING.md", "LICENSE", "NOTICE")
+ROOT_FILES = ("README.md", "SECURITY.md", "BUILDING.md", "LICENSE", "NOTICE", "icon.png")
 MANAGED_DIRS = (
     "patches", "scripts", "tests", "config", "branding", "docs",
     "LICENSES", "data", ".github",
