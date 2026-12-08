@@ -1,0 +1,100 @@
+# Building Graphite
+
+Graphite is built from a pinned Chromium checkout with the Vanadium and
+Graphite patch series applied. Full Chromium source is not stored in this
+repository.
+
+## Pinned inputs
+
+- Chromium `158.0.8127.107`
+  (`03768130ff041b65ae5b9ec12e4f1902756ffb44`)
+- Vanadium `158.0.8127.107.0`
+  (tag object `43c64cfb8220ddbb6f2d4a96283dfa6b3d4a8f9e`,
+  commit `5e0db42336624b5bd95c3f1985c9dc722c528543`)
+- 306 Vanadium patches followed by 3 Graphite patches
+- Upstream Config schema version 228 (`proto_config`/Vanadium Config)
+- Graphite Config resource revision `2026-12-06.1`, fixed in
+  `config/filter-lists.lock.json`
+
+`config/upstream.json` is the authoritative upstream source pin. The official
+Config 228 APK hash is retained only for comparison; Graphite does not embed
+that APK. The 21 fixed filter-list files and their metadata are under
+`config/filter-lists/` and `config/filter-lists.lock.json`.
+
+## Requirements
+
+- Linux x86-64 build host with sufficient disk, RAM and CPU for Chromium.
+- `depot_tools`, GN, Ninja or Siso, the bundled JDK and Android SDK.
+- Network access to `chromium.googlesource.com` and
+  `github.com/GrapheneOS/Vanadium` for the pinned source checkout.
+- A signing keystore supplied outside the repository.
+- No network access is needed to compile Config once the lists and host tools
+  are present; `scripts/update-filter-lists.sh --fetch` is the explicit list
+  update operation.
+
+## Commands
+
+```bash
+scripts/fetch-upstream.sh
+scripts/apply-patches.sh
+scripts/verify-upstream.sh
+
+scripts/build-config.sh
+scripts/verify-config-reproducibility.sh
+
+GRAPHITE_EXT_VERSION=8 \
+GRAPHITE_KEYSTORE=/path/to/keystore \
+GRAPHITE_KEY_ALIAS=graphite-release \
+GRAPHITE_KEY_PASS_FILE=/path/to/passfile \
+scripts/build.sh
+
+GRAPHITE_KEYSTORE=/path/to/keystore \
+GRAPHITE_KEY_ALIAS=graphite-release \
+GRAPHITE_KEY_PASS_FILE=/path/to/passfile \
+scripts/sign-apks.sh
+
+scripts/verify-release.sh
+tests/static-checks.sh
+scripts/package-release.sh
+```
+
+`scripts/build-config.sh` compiles `proto_config.pb2` and all 21 rulesets from
+the fixed local lists with the upstream Vanadium generator and
+`ruleset_converter`. It does not fetch lists or build Chromium.
+`scripts/build.sh` validates the generated assets against the current
+Chromium schema/reader, injects them into the unsigned APK, then signs through
+`scripts/sign-apks.sh`. The result is a self-compiled Config, not a byte copy of
+official Config 228.
+
+## Versioning
+
+- Android `versionCode` is generated from the Chromium version and
+  `GRAPHITE_EXT_VERSION` (0..99).
+- The same numeric value is the ruleset content version, so a new APK triggers
+  a ruleset reindex.
+- The upstream Config schema version is 228; the Graphite resource revision is
+  separate (`2026-12-06.1` in this cycle).
+- The browser versionCode is also the ruleset content version used by upstream
+  `RulesetUpdater`.
+- Production builds must advance the versionCode and must not reuse a version
+  name with different source or Config resources.
+
+See `docs/config-versioning.md`.
+
+## Release
+
+`scripts/package-release.sh` creates a release directory containing the APK,
+source archive, release manifest, checksums and notes. It does not publish.
+Publication is a separate explicit step (`scripts/publish-release.sh`) and
+requires the production key, a clean repository, a matching pinned certificate
+and maintainer approval.
+
+## Reproducibility
+
+The source archive contains all Graphite and Vanadium patches, build scripts,
+fixed filter lists, lock manifest, docs, tests and legal files. The full
+Chromium tree is reconstructed from the pinned commits. Config compilation is
+checked twice in independent directories; all 22 assets and the manifest are
+byte-identical (`scripts/verify-config-reproducibility.sh`). Chromium build
+outputs can still vary with host toolchain paths and timestamps; release
+provenance is recorded in the release manifest.

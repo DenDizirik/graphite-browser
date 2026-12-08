@@ -1,6 +1,6 @@
 # Configuration and version semantics
 
-Graphite keeps three independent version concepts. They must not be
+Graphite keeps four independent version concepts. They must not be
 interchanged.
 
 ## Android package versionCode
@@ -17,8 +17,8 @@ version and `ext_version_increment`:
 
 Production builds refuse to start if the computed versionCode is not greater
 than the latest recorded release in `data/graphite-releases.json`. They also
-refuse to reuse a version name with a different source state or Vanadium Config
-SHA-256; change either only together with a new `EXT`.
+refuse to reuse a version name with a different source state or Config resource
+lock; change either only together with a new `EXT`.
 
 ## Ruleset content version
 
@@ -36,26 +36,42 @@ This is intentional:
 
 The name `configVersionCode` in the upstream parser predates Graphite's
 single-APK layout. In Graphite it is an internal ruleset content version, not
-the official Vanadium Config version.
+the upstream Config schema version or the Graphite resource revision.
 
-## Official Vanadium Config version
+## Upstream Config schema version
 
-`config/upstream.json` pins the official `app.vanadium.config` APK:
+The upstream Vanadium schema/configuration version is **228** for this cycle.
+It comes from the pinned Vanadium `args.gn` (`config_apk_version_code`) and the
+`config.proto` schema. It is recorded in `config/upstream.json` and in the
+compiled Config manifest.
 
-- `version_code` / `version_name` identify the upstream artifact;
-- `sha256` and `size` pin the APK bytes;
-- `cert_sha256` pins the GrapheneOS Config signing certificate.
+It is not Graphite's Android versionCode. It is not used for package download
+or `Spec` version gating. The APK carries `vanadium_config_version=228` for
+compatibility with the upstream parser/About page.
 
-`scripts/fetch-vanadium-config.sh` verifies the APK signature, package,
-versionCode, size and SHA-256, then extracts `proto_config.pb2` and all
-`unindexed_ruleset*` files. `scripts/build.sh` decodes `proto_config.pb2`
-against the current schema, validates every ruleset with the current
-`ruleset_converter` reader, and injects the exact bytes into the unsigned
-browser APK before signing.
+## Graphite Config resource revision
 
-The upstream Config version is build/provenance metadata only. It is not
-Graphite's Android versionCode and is not used for package or `Spec` version
-gating.
+`config/filter-lists.lock.json` identifies the fixed list snapshot with a
+separate `resource_revision` (for this cycle `2026-12-08.2`). The compiled
+manifest, the APK entry `graphite_config_revision`, the release manifest and
+the review archive record the same revision. A list update creates a new
+revision and requires a new browser versionCode; it does not rewrite the
+upstream schema version.
+
+## Self-built assets
+
+Graphite compiles the 22 resources with the original Vanadium tools:
+
+- `app.vanadium.config.host.ConfigGenerator` for `proto_config.pb2`;
+- `//components/subresource_filter/tools:ruleset_converter` for the 21
+  `unindexed_ruleset*` files.
+
+The inputs are the fixed text files under `config/filter-lists/`. Normal builds
+do not download lists and do not use the official Config APK. See
+`docs/CONFIG-BUILD.md`.
+
+The official Config 228 APK in `config/upstream.json` is retained only as a
+comparison artifact. Graphite does not claim its bytes are embedded.
 
 ## Feature-flag conditions
 
@@ -63,30 +79,33 @@ gating.
 
 - `spec_types` selects browser vs WebView;
 - `min_version` / `max_version` compare against the **browser or WebView
-  package versionCode** (not the Chromium version string and not the Vanadium
-  Config version);
+  package versionCode** (not the Chromium version string, not the upstream
+  Config schema version and not the Graphite resource revision);
 - `sys_feature_conditions` compare against `SystemFeatureInfoMapCache` (for
   example `grapheneos.version`, which comes from the OS);
 - `device_support_condition` compares against `Build.DEVICE`.
 
-Replacing the package versionCode with the upstream Config version would make
-conditions such as `min_version = 777817800` or `810400000` fail and disable
-flags. Do not do that.
+Replacing the package versionCode with the upstream Config version or the
+resource revision would make conditions such as `min_version = 777817800` or
+`810400000` fail and disable flags. Do not do that.
 
 ## Asset-only mini-release
 
-1. Update `config/upstream.json` to the reviewed official Config artifact and
-   pin its version, size, SHA-256 and certificate.
-2. Bump `GRAPHITE_EXT_VERSION` (or move to a newer Chromium patch when the
-   ext counter is exhausted).
-3. Run `scripts/build.sh`; it fetches/verifies the Config APK, validates the
-   rulesets, performs the incremental browser build, injects the official
-   bytes, and records the Config version/SHA-256 and per-asset hashes.
-4. Run `scripts/sign-apks.sh`, `scripts/verify-release.sh`,
+1. Run `scripts/update-filter-lists.sh --fetch` explicitly and review the
+   changed list hashes/versions/licenses.
+2. Set a new `resource_revision` in `config/filter-lists.sources.json`, then
+   regenerate the lock with the update script.
+3. Run `scripts/build-config.sh` and
+   `scripts/verify-config-reproducibility.sh`; require 22/22 identical.
+4. Bump `GRAPHITE_EXT_VERSION` (or move to a newer Chromium patch when the ext
+   counter is exhausted). This keeps the Android versionCode and ruleset
+   content version monotonic.
+5. Run `scripts/build.sh`; it compiles the fixed lists, validates the rulesets,
+   performs the incremental browser build, injects the new assets and records
+   the schema version, resource revision, lock hash and per-asset hashes.
+6. Run `scripts/sign-apks.sh`, `scripts/verify-release.sh`,
    `scripts/package-release.sh`.
-5. Record/publish only after the normal review and approval process.
+7. Record/publish only after the normal review and approval process.
 
-The final APK contains the official main and regional rulesets byte-for-byte.
-The browser build does not compile filter lists or generate
-`proto_config.pb2`; those bytes come only from the verified official Config
-APK.
+The final APK contains self-compiled main and regional rulesets. The browser
+build does not use a Config APK and does not fetch filter lists.
