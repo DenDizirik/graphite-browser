@@ -114,7 +114,10 @@ SHA-256, license and attribution. See [docs/CONFIG-BUILD.md](docs/CONFIG-BUILD.m
 - **Component updates:** Graphite contacts Chromium’s HTTPS update service
   directly for signed security components. Google can see the client IP.
   See the [network audit](docs/NETWORK-AUDIT.md).
-- **Fingerprinting:** Improved fingerprinting protection is currently being tested.
+- **Fingerprinting:** The protection strategy is being evaluated for the wider
+  range of Android devices supported by Graphite. GrapheneOS notes that
+  hardware-based fingerprinting will become more relevant as Vanadium becomes
+  available outside GrapheneOS. [GrapheneOS Features](https://grapheneos.org/features#vanadium)
 - **Permissions and dependencies:** Some are inherited from Chromium and Vanadium.
 
 ## Credits
