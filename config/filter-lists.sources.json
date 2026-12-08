@@ -1,0 +1,348 @@
+{
+  "schema_version": 1,
+  "resource_revision": "2026-12-08.2",
+  "config_schema_version": 228,
+  "upstream_vanadium_tag": "158.0.8127.107.0",
+  "upstream_vanadium_commit": "5e0db42336624b5bd95c3f1985c9dc722c528543",
+  "notes": "Sources are fixed local snapshots. The update script is the only operation that fetches these URLs. The main list is the concatenation of the three URLs in the listed order. The Bulgarian asset uses the AdGuard Bulgarian filter (GPL-3.0) instead of the stanev.org list to provide an explicit redistribution license.",
+  "lists": [
+    {
+      "key": "arabic",
+      "asset": "unindexed_ruleset_arabic",
+      "source_file": "config/filter-lists/filter_lists_easylist_arabic.txt",
+      "title": "Liste AR",
+      "urls": [
+        "https://easylist-downloads.adblockplus.org/liste_ar.txt"
+      ],
+      "version": "202612061351",
+      "upstream_last_modified": "06 Dec 2026 13:51 UTC",
+      "git_revision": null,
+      "license": "CC-BY-SA-3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "attribution": "Liste AR contributors",
+      "notes": "License stated in the list header."
+    },
+    {
+      "key": "bulgaria",
+      "asset": "unindexed_ruleset_bulgaria",
+      "source_file": "config/filter-lists/filter_lists_easylist_bulgaria.txt",
+      "title": "AdGuard Bulgarian filter",
+      "urls": [
+        "https://raw.githubusercontent.com/AdguardTeam/AdguardFilters/8595de6319512aa300078610ddac55e205eb0716/CyrillicFilters/Bulgarian/sections/filter.txt"
+      ],
+      "version": null,
+      "upstream_last_modified": null,
+      "git_revision": null,
+      "license": "GPL-3.0-only",
+      "license_url": "https://github.com/AdguardTeam/AdguardFilters/blob/master/LICENSE",
+      "attribution": "AdGuard Filters authors",
+      "notes": "Replaces the stanev.org list with an explicitly GPL-3.0-licensed AdGuard regional list. AdGuard-specific syntax unsupported by ruleset_converter is dropped."
+    },
+    {
+      "key": "china",
+      "asset": "unindexed_ruleset_china",
+      "source_file": "config/filter-lists/filter_lists_easylist_china.txt",
+      "title": "EasyList China",
+      "urls": [
+        "https://easylist-downloads.adblockplus.org/easylistchina.txt"
+      ],
+      "version": "202612061351",
+      "upstream_last_modified": "06 Dec 2026 13:51 UTC",
+      "git_revision": null,
+      "license": "GPL-3.0-or-later OR CC-BY-SA-3.0-or-later",
+      "license_url": "https://easylist.to/pages/licence.html",
+      "attribution": "The EasyList authors",
+      "notes": "EasyList China."
+    },
+    {
+      "key": "dutch",
+      "asset": "unindexed_ruleset_dutch",
+      "source_file": "config/filter-lists/filter_lists_easylist_dutch.txt",
+      "title": "EasyList Dutch",
+      "urls": [
+        "https://easylist-downloads.adblockplus.org/easylistdutch.txt"
+      ],
+      "version": "202612061351",
+      "upstream_last_modified": "06 Dec 2026 13:51 UTC",
+      "git_revision": null,
+      "license": "GPL-3.0-or-later OR CC-BY-SA-3.0-or-later",
+      "license_url": "https://easylist.to/pages/licence.html",
+      "attribution": "The EasyList authors",
+      "notes": "EasyList Dutch."
+    },
+    {
+      "key": "french",
+      "asset": "unindexed_ruleset_french",
+      "source_file": "config/filter-lists/filter_lists_easylist_french.txt",
+      "title": "Liste FR",
+      "urls": [
+        "https://easylist-downloads.adblockplus.org/liste_fr.txt"
+      ],
+      "version": "202612061351",
+      "upstream_last_modified": "06 Dec 2026 13:51 UTC",
+      "git_revision": null,
+      "license": "CC-BY-SA-3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "attribution": "Liste FR contributors",
+      "notes": "License stated in the list header."
+    },
+    {
+      "key": "germany",
+      "asset": "unindexed_ruleset_germany",
+      "source_file": "config/filter-lists/filter_lists_easylist_germany.txt",
+      "title": "EasyList Germany",
+      "urls": [
+        "https://easylist.to/easylistgermany/easylistgermany.txt"
+      ],
+      "version": "202612021703",
+      "upstream_last_modified": "02 Dec 2026 17:03 UTC",
+      "git_revision": "2d65137ff2ba9192bf577cb7995db793201d2774",
+      "license": "GPL-3.0-or-later OR CC-BY-SA-3.0-or-later",
+      "license_url": "https://easylist.to/pages/licence.html",
+      "attribution": "The EasyList authors",
+      "notes": "EasyList Germany."
+    },
+    {
+      "key": "hebrew",
+      "asset": "unindexed_ruleset_hebrew",
+      "source_file": "config/filter-lists/filter_lists_easylist_hebrew.txt",
+      "title": "EasyList Hebrew",
+      "urls": [
+        "https://raw.githubusercontent.com/easylist/EasyListHebrew/master/EasyListHebrew.txt"
+      ],
+      "version": null,
+      "upstream_last_modified": "27 Nov 2026 12:56 UTC",
+      "git_revision": null,
+      "license": "GPL-3.0-or-later OR CC-BY-SA-3.0-or-later",
+      "license_url": "https://easylist.to/pages/licence.html",
+      "attribution": "The EasyList authors",
+      "notes": "EasyList Hebrew."
+    },
+    {
+      "key": "indian",
+      "asset": "unindexed_ruleset_indian",
+      "source_file": "config/filter-lists/filter_lists_easylist_indian.txt",
+      "title": "IndianList",
+      "urls": [
+        "https://easylist-downloads.adblockplus.org/indianlist.txt"
+      ],
+      "version": "202612061351",
+      "upstream_last_modified": "06 Dec 2026 13:51 UTC",
+      "git_revision": null,
+      "license": "GPL-3.0-or-later OR CC-BY-SA-3.0-or-later",
+      "license_url": "https://easylist.to/pages/licence.html",
+      "attribution": "The EasyList authors",
+      "notes": "IndianList."
+    },
+    {
+      "key": "indonesia",
+      "asset": "unindexed_ruleset_indonesia",
+      "source_file": "config/filter-lists/filter_lists_easylist_indonesia.txt",
+      "title": "ABPindo",
+      "urls": [
+        "https://raw.githubusercontent.com/heradhis/indonesianadblockrules/master/subscriptions/abpindo.txt"
+      ],
+      "version": "202612050311",
+      "upstream_last_modified": "05 Dec 2026 03:11 UTC",
+      "git_revision": null,
+      "license": "GPL-3.0-or-later OR CC-BY-SA-3.0-or-later",
+      "license_url": "https://raw.githubusercontent.com/ABPindo/indonesianadblockrules/master/LICENSE",
+      "attribution": "The ABPindo authors",
+      "notes": "ABPindo dual-license text is included in LICENSES/filter-list-texts/ABPindo-LICENSE.txt."
+    },
+    {
+      "key": "italy",
+      "asset": "unindexed_ruleset_italy",
+      "source_file": "config/filter-lists/filter_lists_easylist_italy.txt",
+      "title": "EasyList Italy",
+      "urls": [
+        "https://easylist-downloads.adblockplus.org/easylistitaly.txt"
+      ],
+      "version": "202612061351",
+      "upstream_last_modified": "06 Dec 2026 13:51 UTC",
+      "git_revision": null,
+      "license": "GPL-3.0-or-later OR CC-BY-SA-3.0-or-later",
+      "license_url": "https://easylist.to/pages/licence.html",
+      "attribution": "The EasyList authors",
+      "notes": "EasyList Italy; Italian header points to the EasyList licence."
+    },
+    {
+      "key": "korean",
+      "asset": "unindexed_ruleset_korean",
+      "source_file": "config/filter-lists/filter_lists_easylist_korean.txt",
+      "title": "KoreanList",
+      "urls": [
+        "https://easylist-downloads.adblockplus.org/koreanlist.txt"
+      ],
+      "version": "202612061351",
+      "upstream_last_modified": "06 Dec 2026 13:51 UTC",
+      "git_revision": null,
+      "license": "GPL-3.0-or-later OR CC-BY-SA-3.0-or-later",
+      "license_url": "https://easylist.to/pages/licence.html",
+      "attribution": "The EasyList authors",
+      "notes": "KoreanList."
+    },
+    {
+      "key": "latvian",
+      "asset": "unindexed_ruleset_latvian",
+      "source_file": "config/filter-lists/filter_lists_easylist_latvian.txt",
+      "title": "Latvian List",
+      "urls": [
+        "https://raw.githubusercontent.com/Latvian-List/adblock-latvian/master/lists/latvian-list.txt"
+      ],
+      "version": "202612051344",
+      "upstream_last_modified": "2026-12-05 13:44 UTC",
+      "git_revision": null,
+      "license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution": "Latvian List contributors",
+      "notes": "License stated in the list header."
+    },
+    {
+      "key": "lithuanian",
+      "asset": "unindexed_ruleset_lithuanian",
+      "source_file": "config/filter-lists/filter_lists_easylist_lithuanian.txt",
+      "title": "EasyList Lithuania",
+      "urls": [
+        "https://raw.githubusercontent.com/EasyList-Lithuania/easylist_lithuania/master/easylistlithuania.txt"
+      ],
+      "version": "4December2026v1",
+      "upstream_last_modified": null,
+      "git_revision": null,
+      "license": "GPL-3.0-only",
+      "license_url": "https://www.gnu.org/licenses/gpl-3.0.txt",
+      "attribution": "EasyList Lithuania contributors",
+      "notes": "License stated in the list header."
+    },
+    {
+      "key": "main",
+      "asset": "unindexed_ruleset",
+      "source_file": "config/filter-lists/filter_lists_easylist.txt",
+      "title": "Adblock Warning Removal List",
+      "urls": [
+        "https://easylist-downloads.adblockplus.org/antiadblockfilters.txt",
+        "https://easylist.to/easylist/easylist.txt",
+        "https://easylist.to/easylist/easyprivacy.txt"
+      ],
+      "version": "202612061351",
+      "upstream_last_modified": "06 Dec 2026 13:51 UTC",
+      "git_revision": "41329272c303dc170809bc1dfe7ad132b2e843f1",
+      "license": "GPL-3.0-or-later OR CC-BY-SA-3.0-or-later",
+      "license_url": "https://easylist.to/pages/licence.html",
+      "attribution": "The EasyList authors (https://easylist.to/)",
+      "notes": "Anti-Adblock Filters, EasyList and EasyPrivacy combined."
+    },
+    {
+      "key": "nordic",
+      "asset": "unindexed_ruleset_nordic",
+      "source_file": "config/filter-lists/filter_lists_easylist_nordic.txt",
+      "title": "\ud83c\udfd4\ufe0f Dandelion Sprouts helnordiske filtre (M\u00f8ter ABPs inkluderingsregler \u2014 Firefox \u2265121, Chrom* \u2265105)",
+      "urls": [
+        "https://raw.githubusercontent.com/DandelionSprout/adfilt/master/NorwegianExperimentalList%20alternate%20versions/NordicFiltersABP-Inclusion.txt"
+      ],
+      "version": "281120261",
+      "upstream_last_modified": "Sun, 22 Nov 2026 18:40:10 +0200",
+      "git_revision": null,
+      "license": "Dandelicence-1.4",
+      "license_url": "https://github.com/DandelionSprout/adfilt/blob/master/LICENSE.md",
+      "attribution": "Dandelion Sprout",
+      "notes": "Custom Dandelicence 1.4; full text included in LICENSES/filter-list-texts/Dandelicence-1.4.md."
+    },
+    {
+      "key": "polish",
+      "asset": "unindexed_ruleset_polish",
+      "source_file": "config/filter-lists/filter_lists_easylist_polish.txt",
+      "title": "EasyList Polish",
+      "urls": [
+        "https://easylist-downloads.adblockplus.org/easylistpolish.txt"
+      ],
+      "version": "202612061351",
+      "upstream_last_modified": "06 Dec 2026 13:51 UTC",
+      "git_revision": null,
+      "license": "GPL-3.0-or-later OR CC-BY-SA-3.0-or-later",
+      "license_url": "https://easylist.to/pages/licence.html",
+      "attribution": "The EasyList authors",
+      "notes": "EasyList Polish."
+    },
+    {
+      "key": "portuguese",
+      "asset": "unindexed_ruleset_portuguese",
+      "source_file": "config/filter-lists/filter_lists_easylist_portuguese.txt",
+      "title": "EasyList Portuguese",
+      "urls": [
+        "https://easylist-downloads.adblockplus.org/easylistportuguese.txt"
+      ],
+      "version": "202612061351",
+      "upstream_last_modified": "06 Dec 2026 13:51 UTC",
+      "git_revision": null,
+      "license": "GPL-3.0-or-later OR CC-BY-SA-3.0-or-later",
+      "license_url": "https://easylist.to/pages/licence.html",
+      "attribution": "The EasyList authors",
+      "notes": "EasyList Portuguese."
+    },
+    {
+      "key": "romanian",
+      "asset": "unindexed_ruleset_romanian",
+      "source_file": "config/filter-lists/filter_lists_easylist_romanian.txt",
+      "title": "ROLIST - Romanian Adblock List",
+      "urls": [
+        "https://zoso.ro/pages/rolist.txt"
+      ],
+      "version": null,
+      "upstream_last_modified": "23 APR 2026 06:00 UTC",
+      "git_revision": null,
+      "license": "CC-BY-3.0",
+      "license_url": "http://creativecommons.org/licenses/by/3.0/",
+      "attribution": "ROList contributors",
+      "notes": "License stated in the list header."
+    },
+    {
+      "key": "russian",
+      "asset": "unindexed_ruleset_russian",
+      "source_file": "config/filter-lists/filter_lists_easylist_russian.txt",
+      "title": "RU, UA, UZ, KZ",
+      "urls": [
+        "https://easylist-downloads.adblockplus.org/ruadlist.txt"
+      ],
+      "version": "202612061352",
+      "upstream_last_modified": "06 Dec 2026 13:52 UTC",
+      "git_revision": null,
+      "license": "CC-BY-3.0",
+      "license_url": "http://creativecommons.org/licenses/by/3.0/",
+      "attribution": "RU AdList contributors",
+      "notes": "License stated in the list header."
+    },
+    {
+      "key": "spanish",
+      "asset": "unindexed_ruleset_spanish",
+      "source_file": "config/filter-lists/filter_lists_easylist_spanish.txt",
+      "title": "EasyList Spanish",
+      "urls": [
+        "https://easylist-downloads.adblockplus.org/easylistspanish.txt"
+      ],
+      "version": "202612061351",
+      "upstream_last_modified": "06 Dec 2026 13:51 UTC",
+      "git_revision": null,
+      "license": "GPL-3.0-or-later OR CC-BY-SA-3.0-or-later",
+      "license_url": "https://easylist.to/pages/licence.html",
+      "attribution": "The EasyList authors",
+      "notes": "EasyList Spanish."
+    },
+    {
+      "key": "vietnam",
+      "asset": "unindexed_ruleset_vietnam",
+      "source_file": "config/filter-lists/filter_lists_easylist_vietnam.txt",
+      "title": "ABPVN List",
+      "urls": [
+        "https://abpvn.com/filter/abpvn-IPl6HE.txt"
+      ],
+      "version": "20261206090900656",
+      "upstream_last_modified": "06 Dec 2026 09:09:00 UTC+7",
+      "git_revision": null,
+      "license": "GPL-3.0-only",
+      "license_url": "https://github.com/abpvn/abpvn/blob/master/LICENSE",
+      "attribution": "ABPVN contributors",
+      "notes": "License stated in the list header."
+    }
+  ]
+}

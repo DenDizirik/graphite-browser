@@ -1,0 +1,50 @@
+name: upstream monitor
+
+on:
+  schedule:
+    # Every three hours; the 24-hour objective needs sub-day detection.
+    - cron: "17 */3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: Check Chromium and Vanadium upstream releases
+        run: |
+          python3 scripts/history.py update --alert-file "$RUNNER_TEMP/upstream-alert"
+          action=0
+          if [[ -s "$RUNNER_TEMP/upstream-alert" ]]; then
+            while IFS= read -r alert; do
+              case "$alert" in
+                ACTION:*)
+                  printf '::error title=Upstream action required::%s\n' "${alert#ACTION: }"
+                  action=1
+                  ;;
+                INFO:*)
+                  printf '::notice title=Upstream information::%s\n' "${alert#INFO: }"
+                  ;;
+                *)
+                  printf '::warning title=Unclassified upstream alert::%s\n' "$alert"
+                  ;;
+              esac
+            done < "$RUNNER_TEMP/upstream-alert"
+          fi
+          if (( action )); then
+            exit 1
+          fi
+          echo "No upstream action required."
+      - name: Upload refreshed history
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: upstream-history
+          path: |
+            data/security-updates.json
+            data/upstream-latest.json
+            SECURITY-UPDATE-HISTORY.md
+          if-no-files-found: ignore

@@ -30,6 +30,13 @@ CHROMIUM_DASH = (
     "https://chromiumdash.appspot.com/fetch_releases"
     "?channel=Stable&platform=Android&num=100"
 )
+CHROME_VERSION_HISTORY = (
+    "https://versionhistory.googleapis.com/v1/chrome/platforms/android/"
+    "channels/stable/versions/all/releases?filter=endtime=none"
+)
+GRAPHITE_RELEASES_API = (
+    "https://api.github.com/repos/DenDizirik/graphite-browser/releases?per_page=20"
+)
 VANADIUM_REPO = "https://github.com/GrapheneOS/Vanadium.git"
 UTC = dt.timezone.utc
 
@@ -69,8 +76,11 @@ def save_json(path: pathlib.Path, value) -> None:
         handle.write("\n")
 
 
-def fetch_url(url: str) -> bytes:
-    request = urllib.request.Request(url, headers={"User-Agent": "Graphite-release-monitor/1"})
+def fetch_url(url: str, headers: dict[str, str] | None = None) -> bytes:
+    request_headers = {"User-Agent": "Graphite-release-monitor/2"}
+    if headers:
+        request_headers.update(headers)
+    request = urllib.request.Request(url, headers=request_headers)
     with urllib.request.urlopen(request, timeout=60) as response:
         return response.read()
 
@@ -87,6 +97,219 @@ def fetch_chrome_releases() -> dict[str, dt.datetime]:
         if version not in releases or released < releases[version]:
             releases[version] = released
     return releases
+
+
+def fetch_chrome_channel_state() -> dict[str, dict]:
+    """Return currently serving Android Stable versions and rollout fractions.
+
+    Chrome's Early Stable rollout is served from the Stable channel with a small
+    fraction. A version with fraction >= 0.99 is treated as full Stable; a
+    version with 0 < fraction < 0.99 is Early Stable. This avoids treating a
+    small-percentage rollout as a required stable update.
+    """
+    payload = json.loads(fetch_url(CHROME_VERSION_HISTORY).decode("utf-8"))
+    state: dict[str, dict] = {}
+    for item in payload.get("releases", []):
+        version = item.get("version")
+        serving = item.get("serving") or {}
+        start = parse_iso(serving.get("startTime"))
+        try:
+            fraction = float(item.get("fraction", 0))
+        except (TypeError, ValueError):
+            fraction = 0
+        if not version or start is None or fraction <= 0:
+            continue
+        previous = state.get(version)
+        if previous is None or start > previous["start"]:
+            state[version] = {"start": start, "fraction": fraction}
+        else:
+            previous["fraction"] = max(previous["fraction"], fraction)
+    for record in state.values():
+        record["channel"] = "stable" if record["fraction"] >= 0.99 else "early"
+    return state
+
+
+def public_release_from_payload(payload: list[dict]) -> dict | None:
+    releases = []
+    for item in payload:
+        if item.get("draft") or item.get("prerelease"):
+            continue
+        tag = item.get("tag_name") or ""
+        match = re.fullmatch(r"v?(\d+\.\d+\.\d+\.\d+\.\d+)", tag)
+        if not match:
+            continue
+        graphite_version = match.group(1)
+        chrome_version = ".".join(graphite_version.split(".")[:4])
+        releases.append({
+            "graphite_version": graphite_version,
+            "chrome_version": chrome_version,
+            "released_utc": item.get("published_at"),
+            "html_url": item.get("html_url"),
+            "source": "github",
+        })
+    if not releases:
+        return None
+    return max(releases, key=lambda item: version_key(item["graphite_version"]))
+
+
+def fetch_public_graphite_release() -> dict:
+    payload = json.loads(
+        fetch_url(GRAPHITE_RELEASES_API, {"Accept": "application/vnd.github+json"}).decode(
+            "utf-8"
+        )
+    )
+    if not isinstance(payload, list):
+        raise ValueError("GitHub releases API did not return a list")
+    release = public_release_from_payload(payload)
+    if release is None:
+        raise ValueError("no published Graphite release found")
+    return release
+
+
+def local_public_release(releases: dict) -> dict | None:
+    candidates = [
+        item for item in releases.get("releases", []) if item.get("graphite_version")
+    ]
+    if not candidates:
+        return None
+    latest = max(candidates, key=lambda item: version_key(item["graphite_version"]))
+    return {
+        "graphite_version": latest["graphite_version"],
+        "chrome_version": latest.get("chrome_version")
+        or ".".join(latest["graphite_version"].split(".")[:4]),
+        "vanadium_tag": latest.get("vanadium_tag"),
+        "released_utc": latest.get("released_utc"),
+        "source": "local-data",
+    }
+
+
+def attach_public_release_metadata(public: dict | None, releases: dict) -> dict | None:
+    if public is None:
+        return None
+    result = dict(public)
+    if not result.get("vanadium_tag"):
+        for item in releases.get("releases", []):
+            if item.get("graphite_version") == result["graphite_version"]:
+                result["vanadium_tag"] = item.get("vanadium_tag")
+                break
+    return result
+
+
+def evaluate_update(
+    pin: dict,
+    chrome_state: dict[str, dict],
+    tags: dict[str, tuple[dt.datetime, str]],
+    public: dict | None,
+    local_releases: dict,
+) -> dict:
+    """Compare upstream state, the local pin and the actually published release."""
+    alerts: list[str] = []
+
+    def add(severity: str, message: str) -> None:
+        alerts.append(f"{severity.upper()}: {message}")
+
+    pinned_chrome = pin["chromium"]["tag"]
+    pinned_vanadium = pin["vanadium"]["tag"]
+    stable_versions = [
+        version for version, state in chrome_state.items() if state["channel"] == "stable"
+    ]
+    early_versions = [
+        version for version, state in chrome_state.items() if state["channel"] == "early"
+    ]
+    latest_stable = max(stable_versions, key=version_key) if stable_versions else None
+    latest_early = max(early_versions, key=version_key) if early_versions else None
+    latest_tag = max(tags, key=lambda name: tags[name][0]) if tags else None
+    public = attach_public_release_metadata(public, local_releases)
+
+    public_chrome = public.get("chrome_version") if public else None
+    public_vanadium = public.get("vanadium_tag") if public else None
+    public_version = public.get("graphite_version") if public else None
+
+    if public is None:
+        add("action", "No published Graphite release metadata; cannot compare upstream with delivery.")
+    if latest_stable is None:
+        add("action", "Cannot determine full Stable Chrome Android from the version history API.")
+
+    if public_chrome and latest_stable:
+        if version_key(public_chrome) < version_key(latest_stable):
+            add(
+                "action",
+                f"Public Graphite {public_version} uses Chrome {public_chrome}, "
+                f"behind full Stable {latest_stable}.",
+            )
+        elif version_key(public_chrome) == version_key(latest_stable):
+            add(
+                "info",
+                f"Public Graphite {public_version} matches full Stable Chrome {latest_stable}.",
+            )
+    if public_chrome and latest_early and version_key(latest_early) > version_key(public_chrome):
+        if latest_stable is None or version_key(latest_early) > version_key(latest_stable):
+            add(
+                "info",
+                f"Chrome Early Stable {latest_early} is newer than public Graphite "
+                f"{public_version}; not full Stable, no action required.",
+            )
+
+    if public_chrome and version_key(pinned_chrome) > version_key(public_chrome):
+        add(
+            "action",
+            f"Chromium pin {pinned_chrome} is newer than public Graphite "
+            f"{public_chrome}; pin updated but release not published.",
+        )
+    if public_chrome and version_key(pinned_chrome) < version_key(public_chrome):
+        add(
+            "action",
+            f"Chromium pin {pinned_chrome} is older than public Graphite {public_chrome}; update the pin.",
+        )
+    if public_vanadium and version_key(pinned_vanadium) > version_key(public_vanadium):
+        add(
+            "action",
+            f"Vanadium pin {pinned_vanadium} is newer than public Graphite "
+            f"{public_vanadium}; pin updated but release not published.",
+        )
+    if public_vanadium and version_key(pinned_vanadium) < version_key(public_vanadium):
+        add(
+            "action",
+            f"Vanadium pin {pinned_vanadium} is older than public Graphite "
+            f"{public_vanadium}; update the pin.",
+        )
+    if public and not public_vanadium:
+        add("info", f"Vanadium tag for public Graphite {public_version} is unknown; compare manually.")
+
+    if latest_stable and version_key(pinned_chrome) < version_key(latest_stable):
+        add(
+            "action",
+            f"Chromium pin {pinned_chrome} is behind full Stable {latest_stable}; prepare an update.",
+        )
+    if latest_early and version_key(pinned_chrome) < version_key(latest_early):
+        if latest_stable is None or version_key(latest_early) > version_key(latest_stable):
+            add(
+                "info",
+                f"Chromium Early Stable {latest_early} is newer than the pin "
+                f"{pinned_chrome}; not full Stable, no action required.",
+            )
+    if latest_tag and version_key(latest_tag) > version_key(pinned_vanadium):
+        add("action", f"Vanadium {latest_tag} is newer than the pinned {pinned_vanadium}; prepare an update.")
+    if public_vanadium and latest_tag and version_key(public_vanadium) < version_key(latest_tag):
+        add(
+            "action",
+            f"Public Graphite uses Vanadium {public_vanadium}; newest tag is {latest_tag}.",
+        )
+
+    pin_published = False
+    if public_chrome and version_key(public_chrome) >= version_key(pinned_chrome):
+        pin_published = True
+    if public_vanadium and version_key(public_vanadium) < version_key(pinned_vanadium):
+        pin_published = False
+
+    return {
+        "alerts": alerts,
+        "latest_stable": latest_stable,
+        "latest_early": latest_early,
+        "latest_vanadium_tag": latest_tag,
+        "public": public,
+        "pin_published": pin_published,
+    }
 
 
 def fetch_vanadium_tags() -> dict[str, tuple[dt.datetime, str]]:
@@ -135,9 +358,35 @@ def update(args: argparse.Namespace) -> int:
     data = load_json(HISTORY_JSON, {"schema_version": 1, "entries": []})
     releases = load_json(RELEASES_JSON, {"schema_version": 1, "releases": []})
     entries = {entry["chrome_version"]: entry for entry in data.get("entries", [])}
+    release_rows = {
+        entry["graphite_version"]: entry
+        for entry in data.get("entries", [])
+        if entry.get("graphite_version")
+    }
 
     chrome = fetch_chrome_releases()
     tags = fetch_vanadium_tags()
+    monitor_notes: list[str] = []
+
+    try:
+        channel_state = fetch_chrome_channel_state()
+    except Exception as error:  # noqa: BLE001 - network failures must be visible
+        channel_state = {}
+        monitor_notes.append(
+            f"INFO: Chrome Early Stable/Stable classification unavailable: {error}"
+        )
+
+    try:
+        public = fetch_public_graphite_release()
+    except Exception as error:  # noqa: BLE001 - fall back to the local release record
+        public = local_public_release(releases)
+        monitor_notes.append(
+            f"INFO: GitHub release lookup failed; using local release data: {error}"
+        )
+
+    # Include currently serving versions that may not be in the Dash window.
+    for version, state in channel_state.items():
+        chrome.setdefault(version, state["start"])
 
     for version, released in chrome.items():
         entry = entries.setdefault(version, {
@@ -152,6 +401,10 @@ def update(args: argparse.Namespace) -> int:
             "notes": "",
         })
         entry["chrome_released_utc"] = iso(released)
+        if version in channel_state:
+            entry["chrome_channel"] = channel_state[version]["channel"]
+        else:
+            entry.setdefault("chrome_channel", "unknown")
         tag = matching_vanadium_tag(version, tags)
         if tag:
             entry["vanadium_tag"] = tag
@@ -184,55 +437,90 @@ def update(args: argparse.Namespace) -> int:
         entry = entries.get(version)
         if not entry:
             continue
-        entry["graphite_version"] = release.get("graphite_version")
-        entry["graphite_released_utc"] = release.get("released_utc")
-        entry["build_status"] = release.get("build_status", "unknown")
-        entry["test_status"] = release.get("test_status", "unknown")
-        if release.get("notes"):
-            entry["notes"] = release["notes"]
+        graphite_version = release.get("graphite_version")
+        if not graphite_version:
+            continue
+        row = dict(entry, graphite_version=graphite_version)
+        row["graphite_released_utc"] = release.get("released_utc")
+        row["build_status"] = release.get("build_status", "unknown")
+        row["test_status"] = release.get("test_status", "unknown")
+        row["notes"] = release.get("notes", "")
+        if release.get("vanadium_tag"):
+            tag = release["vanadium_tag"]
+            row["vanadium_tag"] = tag
+            row["vanadium_released_utc"] = iso(tags[tag][0]) if tag in tags else None
+        release_rows[graphite_version] = row
 
     data["schema_version"] = 1
     data["generated_at_utc"] = iso(now())
     data["source"] = {
         "chrome": CHROMIUM_DASH,
+        "chrome_channels": CHROME_VERSION_HISTORY,
+        "graphite_releases": GRAPHITE_RELEASES_API,
         "vanadium": VANADIUM_REPO,
     }
-    data["entries"] = sorted(entries.values(), key=lambda item: version_key(item["chrome_version"]), reverse=True)
+    released_bases = {row["chrome_version"] for row in release_rows.values()}
+    pending = (entry for version, entry in entries.items() if version not in released_bases)
+    data["entries"] = sorted(
+        [*pending, *release_rows.values()],
+        key=lambda item: (version_key(item["chrome_version"]),
+                          version_key(item.get("graphite_version") or "")),
+        reverse=True,
+    )
     save_json(HISTORY_JSON, data)
 
     pin = load_pin()
     pinned = pin["vanadium"]["tag"]
-    latest_tag = max(tags, key=lambda name: tags[name][0]) if tags else None
-    latest_chrome = max(chrome, key=version_key) if chrome else None
+    result = evaluate_update(pin, channel_state, tags, public, releases)
+    alerts = monitor_notes + result["alerts"]
+    latest_stable = result["latest_stable"]
+    latest_early = result["latest_early"]
+    latest_tag = result["latest_vanadium_tag"]
+    public = result["public"]
+    stable_at = (
+        channel_state[latest_stable]["start"]
+        if latest_stable and latest_stable in channel_state
+        else None
+    )
+    early_at = (
+        channel_state[latest_early]["start"]
+        if latest_early and latest_early in channel_state
+        else None
+    )
+    stable_announced = chrome.get(latest_stable) if latest_stable else None
+    early_announced = chrome.get(latest_early) if latest_early else None
     save_json(LATEST_JSON, {
         "checked_at_utc": iso(now()),
+        "pinned_chromium_tag": pin["chromium"]["tag"],
         "pinned_vanadium_tag": pinned,
+        "latest_chromium_full_stable": latest_stable,
+        "latest_chromium_full_stable_at_utc": iso(stable_announced or stable_at),
+        "latest_chromium_full_stable_rollout_at_utc": iso(stable_at),
+        "latest_chromium_early_stable": latest_early,
+        "latest_chromium_early_stable_at_utc": iso(early_announced or early_at),
+        "latest_chromium_early_stable_rollout_at_utc": iso(early_at),
+        "latest_chrome_android_stable": latest_stable,
+        "latest_chrome_android_stable_at_utc": iso(stable_announced or stable_at),
+        "latest_chrome_android_early_stable": latest_early,
+        "latest_chrome_android_early_stable_at_utc": iso(early_announced or early_at),
         "latest_vanadium_tag": latest_tag,
         "latest_vanadium_tagged_at_utc": iso(tags[latest_tag][0]) if latest_tag else None,
-        "latest_chrome_android_stable": latest_chrome,
-        "latest_chrome_android_stable_at_utc": iso(chrome[latest_chrome]) if latest_chrome else None,
+        "latest_public_graphite_version": public.get("graphite_version") if public else None,
+        "latest_public_graphite_chrome_version": public.get("chrome_version") if public else None,
+        "latest_public_graphite_vanadium_tag": public.get("vanadium_tag") if public else None,
+        "latest_public_graphite_released_utc": public.get("released_utc") if public else None,
+        "latest_public_graphite_url": public.get("html_url") if public else None,
+        "public_release_source": public.get("source") if public else None,
+        "pin_published": result["pin_published"],
+        "alerts": alerts,
     })
-
-    alerts: list[str] = []
-    if latest_tag and version_key(latest_tag) > version_key(pinned):
-        alerts.append(
-            f"Vanadium {latest_tag} is newer than the pinned {pinned}; prepare an update."
-        )
-    if latest_chrome and latest_tag:
-        if version_key(latest_chrome.split(".")[0]) > version_key(latest_tag.split(".")[0]):
-            latest_date = chrome.get(latest_chrome)
-            if latest_date and (now() - latest_date) > dt.timedelta(hours=72):
-                alerts.append(
-                    f"Chrome Android {latest_chrome} has been stable since {iso(latest_date)} "
-                    f"while the newest Vanadium tag is {latest_tag}."
-                )
 
     render(data)
 
     if args.alert_file is not None:
         args.alert_file.write_text("\n".join(alerts) + ("\n" if alerts else ""), encoding="utf-8")
     for alert in alerts:
-        print(f"ALERT: {alert}", file=sys.stderr)
+        print(alert, file=sys.stderr)
 
     print(f"updated {HISTORY_JSON.relative_to(ROOT)} ({len(data['entries'])} entries)")
     return 0
@@ -387,9 +675,11 @@ def render(data: dict) -> None:
         "This file is generated by `scripts/history.py`. Do not edit the table by hand.",
         "",
         "Graphite tracks **Chrome for Android Stable** and **GrapheneOS Vanadium**.",
-        "Chrome dates come from the Chromium Dash release service; Vanadium dates",
-        "come from signed Vanadium tags. A missing value means the information was",
-        "not available, not that the release happened instantly.",
+        "Chrome dates come from the Chromium Dash release service; the Stable/Early",
+        "Stable split comes from the Chrome version-history rollout fraction. Vanadium",
+        "dates come from signed Vanadium tags. A missing value means the information",
+        "was not available, not that the release happened instantly. Early Stable is",
+        "informational; only full Stable is a required update target.",
         "",
         "Operational targets are best-effort: publish within 12 hours of a matching",
         "Vanadium release and within 24 hours of Chrome Android Stable. When Vanadium",
@@ -402,12 +692,20 @@ def render(data: dict) -> None:
 
     for entry in entries[:40]:
         notes = entry.get("notes") or ""
+        chrome_at = fmt_timestamp(entry.get("chrome_released_utc"))
+        if entry.get("chrome_channel") == "early":
+            chrome_at += " (early)"
+        elif entry.get("chrome_channel") == "unknown":
+            chrome_at += " (channel unknown)"
         lines.append(
             "| {chrome} | {chrome_at} | {vanadium} | {graphite} | {vs_chrome} | {vs_vanadium} | {build} | {tests} | {notes} |".format(
                 chrome=entry.get("chrome_version", "—"),
-                chrome_at=fmt_timestamp(entry.get("chrome_released_utc")),
+                chrome_at=chrome_at,
                 vanadium=(entry.get("vanadium_tag") or "pending upstream"),
-                graphite=fmt_timestamp(entry.get("graphite_released_utc")),
+                graphite=(
+                    f'{entry["graphite_version"]} · {fmt_timestamp(entry.get("graphite_released_utc"))}'
+                    if entry.get("graphite_version") else "—"
+                ),
                 vs_chrome=fmt_delta(entry.get("graphite_released_utc"), entry.get("chrome_released_utc")),
                 vs_vanadium=fmt_delta(entry.get("graphite_released_utc"), entry.get("vanadium_released_utc")),
                 build=entry.get("build_status", "unknown"),

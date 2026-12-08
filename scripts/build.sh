@@ -21,10 +21,29 @@ need gclient
 need gn
 need autoninja
 need file
+need git
 
 SOURCE_KEY=$(source_state key)
 source_state verify
 require_clean_tree "$CHROMIUM_DIR"
+if [[ ${GRAPHITE_ALLOW_DEV_KEY:-0} != 1 ]]; then
+    if repo_is_git; then
+        require_clean_tree "$ROOT"
+    else
+        # A verified source archive intentionally has no top-level .git.
+        # It carries SOURCE-IDENTITY.json, which binds the build to the commit.
+        [[ -f "$ROOT/SOURCE-IDENTITY.json" ]] \
+            || die "production builds require a git checkout or SOURCE-IDENTITY.json"
+        [[ -n $(python3 -c 'import json,sys; print(json.load(open(sys.argv[1])).get("repository_commit",""))' "$ROOT/SOURCE-IDENTITY.json") ]] \
+            || die "SOURCE-IDENTITY.json has no repository_commit"
+    fi
+fi
+REPO_COMMIT=$(repo_commit)
+if repo_is_git; then
+    REPO_DIRTY=$(git -C "$ROOT" status --porcelain --ignore-submodules=all | wc -l)
+else
+    REPO_DIRTY=0
+fi
 "$ROOT/scripts/verify-upstream.sh"
 
 [[ -f "$CHROMIUM_DIR/chrome/VERSION" ]] || die "Chromium VERSION file missing"
@@ -115,6 +134,11 @@ CERT_DIGEST=$(
 )
 [[ ${#CERT_DIGEST} -eq 64 ]] || die "failed to compute signing certificate digest"
 
+PINNED_CERT_DIGEST=$(json_get project.production_signing_cert_sha256)
+if [[ ${GRAPHITE_ALLOW_DEV_KEY:-0} != 1 && $CERT_DIGEST != "$PINNED_CERT_DIGEST" ]]; then
+    die "signing certificate $CERT_DIGEST does not match pinned production certificate $PINNED_CERT_DIGEST"
+fi
+
 BROWSER_PACKAGE=$(json_get project.browser_package)
 WEBVIEW_PACKAGE=$(json_get project.webview_package)
 
@@ -124,10 +148,28 @@ WEBVIEW_PACKAGE=$(json_get project.webview_package)
 mkdir -p "$OUT_DIR" "$RESULTS_DIR"
 ARGS_FILE="$OUT_DIR/args.gn"
 
-info "preparing verified Vanadium Config assets"
-CONFIG_ASSETS_DIR=$("$ROOT/scripts/fetch-vanadium-config.sh")
+info "compiling self-built Vanadium Config assets"
+CONFIG_REVISION=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["resource_revision"])' "$ROOT/config/filter-lists.lock.json")
+CONFIG_ASSETS_DIR=${GRAPHITE_CONFIG_ASSETS_DIR:-"$BUILD_DIR/graphite-config/$CONFIG_REVISION"}
+if [[ ${GRAPHITE_REBUILD_CONFIG:-0} == 1 || ! -f "$CONFIG_ASSETS_DIR/manifest.json" ]]; then
+    "$ROOT/scripts/build-config.sh" --output-dir "$CONFIG_ASSETS_DIR"
+fi
 CONFIG_MANIFEST="$CONFIG_ASSETS_DIR/manifest.json"
-[[ -f $CONFIG_MANIFEST ]] || die "Vanadium Config asset manifest missing"
+[[ -f $CONFIG_MANIFEST ]] || die "self-built Config asset manifest missing"
+python3 - "$CONFIG_MANIFEST" "$ROOT/config/filter-lists.lock.json" <<'PY'
+import hashlib, json, sys
+manifest = json.load(open(sys.argv[1], encoding="utf-8"))
+lock = json.load(open(sys.argv[2], encoding="utf-8"))
+if manifest.get("resource_revision") != lock.get("resource_revision"):
+    raise SystemExit("Config resource revision differs from the fixed source lock")
+if manifest.get("version_code") != lock.get("config_schema_version"):
+    raise SystemExit("Config schema version differs from the fixed source lock")
+actual_lock = hashlib.sha256(open(sys.argv[2], "rb").read()).hexdigest()
+if manifest.get("source_lock_sha256") != actual_lock:
+    raise SystemExit("Config was compiled from a different source lock")
+if len(manifest.get("assets", {})) != 22:
+    raise SystemExit("self-built Config manifest does not contain 22 assets")
+PY
 
 # A production version must identify exactly one set of Config bytes. A
 # deliberate Config change requires a new Android versionCode.
@@ -140,9 +182,13 @@ import sys
 previous = json.load(open(sys.argv[1], encoding="utf-8"))
 config = json.load(open(sys.argv[2], encoding="utf-8"))
 if previous.get("version_name") == sys.argv[3]:
-    if (previous.get("vanadium_config") or {}).get("sha256") != config["sha256"]:
+    previous_config = previous.get("vanadium_config") or {}
+    if (
+        previous_config.get("resource_revision") != config.get("resource_revision")
+        or previous_config.get("source_lock_sha256") != config.get("source_lock_sha256")
+    ):
         raise SystemExit(
-            "same Graphite version has different Vanadium Config bytes; "
+            "same Graphite version has different Config resources; "
             "bump GRAPHITE_EXT_VERSION"
         )
     if previous.get("source_key") and previous["source_key"] != sys.argv[4]:
@@ -197,7 +243,7 @@ PYTHON
 
 info "version $VERSION_NAME, browser versionCode $EXPECTED_VERSION_CODE"
 info "browser package $BROWSER_PACKAGE"
-info "Vanadium Config $(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["version_code"])' "$CONFIG_MANIFEST")"
+info "Vanadium Config schema $(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["version_code"])' "$CONFIG_MANIFEST") / resource revision $CONFIG_REVISION"
 
 cd "$CHROMIUM_DIR"
 JOBS=${GRAPHITE_JOBS:-12}
@@ -221,12 +267,17 @@ fi
 ELAPSED=$((SECONDS - BUILD_START))
 printf '%s\t%s\t%s\t%s\t%s\t%s\n' "$START" "$(json_get vanadium.tag)" \
     "$MODE" "$JOBS" "$ELAPSED" "$STATUS" >> "$BUILD_DIR/state/build-times.tsv"
+LOG_DIR="$RESULTS_DIR/build-logs"
+mkdir -p "$LOG_DIR"
+if [[ -f "$OUT_DIR/graphite-build.log" ]]; then
+    cp "$OUT_DIR/graphite-build.log" "$LOG_DIR/${START//[:]/}-$MODE.log"
+fi
 info "$MODE build finished in ${ELAPSED}s (exit $STATUS)"
 (( STATUS == 0 )) || exit "$STATUS"
 [[ $(source_state key) == "$SOURCE_KEY" ]] || die "pin or patch series changed during compilation"
 source_state verify
 
-# The official rulesets must be structurally readable by the RulesetIndexer
+# The self-built rulesets must be structurally readable by the RulesetIndexer
 # revision in this build. The converter uses the same unindexed-ruleset reader.
 RULESET_CONVERTER=""
 for candidate in "$OUT_DIR/clang_x64/ruleset_converter" "$OUT_DIR/ruleset_converter"; do
@@ -248,8 +299,8 @@ for name in sorted(assets):
         print(name)
 PY
 )
-[[ ${#RULESETS[@]} -gt 0 ]] || die "no official rulesets to validate"
-info "validating ${#RULESETS[@]} official rulesets with the current reader"
+[[ ${#RULESETS[@]} -gt 0 ]] || die "no self-built rulesets to validate"
+info "validating ${#RULESETS[@]} self-built rulesets with the current reader"
 for name in "${RULESETS[@]}"; do
     if ! "$RULESET_CONVERTER" \
         --input_format=unindexed-ruleset \
@@ -259,7 +310,7 @@ for name in "${RULESETS[@]}"; do
         >"$VALIDATION_DIR/$name.log" 2>&1; then
         cat "$VALIDATION_DIR/$name.log" >&2
         rm -rf "$VALIDATION_DIR"
-        die "official ruleset is incompatible with this Chromium revision: $name"
+        die "self-built ruleset is incompatible with this Chromium revision: $name"
     fi
 done
 rm -rf "$VALIDATION_DIR"
@@ -277,10 +328,10 @@ done
     --proto_path="$CHROMIUM_DIR/vanadium/android_config/proto" \
     "$CHROMIUM_DIR/vanadium/android_config/proto/config.proto" \
     < "$CONFIG_ASSETS_DIR/proto_config.pb2" >/dev/null \
-    || die "official proto_config.pb2 is incompatible with the current schema"
-info "validated official proto_config.pb2 against the current schema"
+    || die "self-built proto_config.pb2 is incompatible with the current schema"
+info "validated self-built proto_config.pb2 against the current schema"
 
-info "injecting verified official Vanadium Config assets"
+info "injecting self-built Vanadium Config assets"
 "$ROOT/scripts/inject-vanadium-config.sh" \
     "$OUT_DIR/apks/VanadiumBrowser.apk" "$CONFIG_ASSETS_DIR"
 
@@ -315,6 +366,8 @@ temporary.write_text(json.dumps({
     "cert_digest": "$CERT_DIGEST",
     "dev_key": bool(int("${GRAPHITE_ALLOW_DEV_KEY:-0}")),
     "browser_package": "$BROWSER_PACKAGE",
+    "repository_commit": "$REPO_COMMIT",
+    "repository_dirty": bool($REPO_DIRTY),
     "out_dir": "$OUT_DIR",
     "source_key": "$SOURCE_KEY",
     "build_mode": "$MODE",

@@ -10,7 +10,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "early"
     },
     {
       "chrome_version": "159.0.8154.33",
@@ -21,7 +22,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "159.0.8154.18",
@@ -32,7 +34,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "158.0.8127.108",
@@ -43,7 +46,20 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "early"
+    },
+    {
+      "chrome_version": "158.0.8127.107",
+      "chrome_released_utc": "2026-12-01T19:49:00Z",
+      "vanadium_tag": "158.0.8127.107.0",
+      "vanadium_released_utc": "2026-12-01T23:36:40Z",
+      "graphite_version": "158.0.8127.107.9",
+      "graphite_released_utc": "2026-12-08T07:13:17Z",
+      "build_status": "success",
+      "test_status": "partial",
+      "notes": "Published single-APK release with official Config 228 assets; later replaced by self-compiled Config in the unpublished .11 candidate.",
+      "chrome_channel": "stable"
     },
     {
       "chrome_version": "158.0.8127.107",
@@ -54,7 +70,8 @@
       "graphite_released_utc": "2026-12-07T12:16:37Z",
       "build_status": "success",
       "test_status": "partial",
-      "notes": "Single bundled-config APK; content blocking, MTE and full site isolation runtime-unverified."
+      "notes": "Single bundled-config APK; base subresource filtering and cross-site OOPIF verified in controlled local tests; regional lists, tracker coverage, JITless/Wasm, broader process swap and MTE remain unverified.",
+      "chrome_channel": "stable"
     },
     {
       "chrome_version": "158.0.8127.94",
@@ -65,7 +82,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "158.0.8127.93",
@@ -76,7 +94,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "158.0.8127.92",
@@ -87,7 +106,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "158.0.8127.44",
@@ -98,7 +118,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "158.0.8127.43",
@@ -109,7 +130,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "158.0.8127.42",
@@ -120,7 +142,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "158.0.8127.36",
@@ -131,7 +154,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "158.0.8127.22",
@@ -142,7 +166,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "157.0.8103.80",
@@ -153,7 +178,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "157.0.8103.79",
@@ -164,7 +190,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "157.0.8103.78",
@@ -175,7 +202,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "157.0.8103.51",
@@ -186,7 +214,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "157.0.8103.50",
@@ -197,7 +226,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "157.0.8103.48",
@@ -208,7 +238,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "157.0.8103.47",
@@ -219,7 +250,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "157.0.8103.46",
@@ -230,7 +262,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "157.0.8103.39",
@@ -241,7 +274,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "157.0.8103.38",
@@ -252,7 +286,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "157.0.8103.30",
@@ -263,7 +298,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "157.0.8103.14",
@@ -274,7 +310,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "156.0.8078.81",
@@ -285,7 +322,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "156.0.8078.80",
@@ -296,7 +334,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "156.0.8078.79",
@@ -307,7 +346,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "156.0.8078.75",
@@ -318,7 +358,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "156.0.8078.74",
@@ -329,7 +370,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "156.0.8078.73",
@@ -340,7 +382,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "156.0.8078.49",
@@ -351,7 +394,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "156.0.8078.48",
@@ -362,7 +406,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "156.0.8078.47",
@@ -373,7 +418,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "156.0.8078.39",
@@ -384,7 +430,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "156.0.8078.25",
@@ -395,7 +442,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "155.0.8059.88",
@@ -406,7 +454,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "155.0.8059.87",
@@ -417,7 +466,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "155.0.8059.86",
@@ -428,7 +478,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "155.0.8059.85",
@@ -439,7 +490,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "155.0.8059.84",
@@ -450,7 +502,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "155.0.8059.81",
@@ -461,7 +514,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "155.0.8059.80",
@@ -472,7 +526,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "155.0.8059.79",
@@ -483,7 +538,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "155.0.8059.41",
@@ -494,7 +550,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "155.0.8059.40",
@@ -505,7 +562,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "155.0.8059.39",
@@ -516,7 +574,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "155.0.8059.30",
@@ -527,7 +586,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "155.0.8059.16",
@@ -538,7 +598,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "154.0.8037.127",
@@ -549,7 +610,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "154.0.8037.126",
@@ -560,7 +622,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "154.0.8037.94",
@@ -571,7 +634,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "154.0.8037.93",
@@ -582,7 +646,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "154.0.8037.92",
@@ -593,7 +658,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "154.0.8037.59",
@@ -604,7 +670,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "154.0.8037.58",
@@ -615,7 +682,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "154.0.8037.57",
@@ -626,7 +694,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "154.0.8037.49",
@@ -637,7 +706,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "154.0.8037.21",
@@ -648,7 +718,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "153.0.8010.53",
@@ -659,7 +730,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "153.0.8010.52",
@@ -670,7 +742,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "153.0.8010.49",
@@ -681,7 +754,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "153.0.8010.48",
@@ -692,7 +766,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "153.0.8010.47",
@@ -703,7 +778,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "153.0.8010.37",
@@ -714,7 +790,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "153.0.8010.36",
@@ -725,7 +802,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "153.0.8010.27",
@@ -736,7 +814,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "153.0.8010.18",
@@ -747,7 +826,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "152.0.7977.84",
@@ -758,7 +838,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "152.0.7977.83",
@@ -769,7 +850,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "152.0.7977.82",
@@ -780,7 +862,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "152.0.7977.77",
@@ -791,7 +874,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "152.0.7977.76",
@@ -802,7 +886,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "152.0.7977.75",
@@ -813,7 +898,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "152.0.7977.65",
@@ -824,7 +910,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "152.0.7977.64",
@@ -835,7 +922,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "152.0.7977.54",
@@ -846,7 +934,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "152.0.7977.42",
@@ -857,7 +946,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "151.0.7922.175",
@@ -868,7 +958,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "151.0.7922.174",
@@ -879,7 +970,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "151.0.7922.173",
@@ -890,7 +982,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "151.0.7922.171",
@@ -901,7 +994,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "151.0.7922.170",
@@ -912,7 +1006,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "151.0.7922.169",
@@ -923,7 +1018,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "151.0.7922.139",
@@ -934,7 +1030,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "151.0.7922.138",
@@ -945,7 +1042,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "151.0.7922.137",
@@ -956,7 +1054,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "151.0.7922.109",
@@ -967,7 +1066,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "151.0.7922.108",
@@ -978,7 +1078,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "151.0.7922.83",
@@ -989,7 +1090,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "151.0.7922.71",
@@ -1000,7 +1102,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "151.0.7922.47",
@@ -1011,7 +1114,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "151.0.7922.29",
@@ -1033,7 +1137,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "150.0.7871.188",
@@ -1044,7 +1149,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "150.0.7871.187",
@@ -1055,7 +1161,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "150.0.7871.186",
@@ -1066,7 +1173,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "150.0.7871.183",
@@ -1077,7 +1185,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "150.0.7871.182",
@@ -1088,7 +1197,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "150.0.7871.181",
@@ -1099,7 +1209,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "150.0.7871.129",
@@ -1110,7 +1221,8 @@
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": ""
+      "notes": "",
+      "chrome_channel": "unknown"
     },
     {
       "chrome_version": "150.0.7871.124",
@@ -3709,9 +3821,11 @@
       "notes": "Chrome timestamp outside the fetched window."
     }
   ],
-  "generated_at_utc": "2026-12-07T00:21:23Z",
+  "generated_at_utc": "2026-12-08T19:50:25Z",
   "source": {
     "chrome": "https://chromiumdash.appspot.com/fetch_releases?channel=Stable&platform=Android&num=100",
+    "chrome_channels": "https://versionhistory.googleapis.com/v1/chrome/platforms/android/channels/stable/versions/all/releases?filter=endtime=none",
+    "graphite_releases": "https://api.github.com/repos/DenDizirik/graphite-browser/releases?per_page=20",
     "vanadium": "https://github.com/GrapheneOS/Vanadium.git"
   }
 }

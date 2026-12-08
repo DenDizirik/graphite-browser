@@ -20,7 +20,11 @@
     "size": 11622551,
     "cert_sha256": "c6adb8b83c6d4c17d292afde56fd488a51d316ff8f2c11c5410223bff8a7dbb3",
     "source": "GrapheneOS app repository",
-    "note": "Official data-only Config APK. Its versionCode identifies the upstream configuration artifact; it is not Graphite's Android package versionCode and must not be used for package or Spec version gating."
+    "source_revision": "158.0.8127.107.0",
+    "source_lists_count": 21,
+    "source_lists_sha256": "d48297be7e809a8945e2e8593322ccd8a2ca942a486f46872a65fcb9497aaee7",
+    "source_lists_note": "Upstream Vanadium downloads these lists from mutable URLs and gitignores them. Graphite now fixes the lists explicitly in config/filter-lists.lock.json and compiles them with the original Vanadium tools; see docs/CONFIG-BUILD.md.",
+    "note": "Official comparison artifact retained for provenance/diff review only. Graphite no longer embeds these bytes; the APK contains self-compiled resources from config/filter-lists.lock.json."
   },
   "chromium": {
     "tag": "158.0.8127.107",
@@ -42,8 +46,20 @@
     "name": "Graphite",
     "browser_package": "io.github.dendizirik.graphite",
     "webview_package": "io.github.dendizirik.graphite.webview",
+    "production_signing_cert_sha256": "78300c8b338df29a4f984d38af13fce1ca02bc8e3c57da633961b3a4c7253e1a",
     "target_cpu": "arm64",
     "minimum_android_sdk": 34,
     "minimum_android_note": "Confirmed from the built APK manifest: minSdkVersion 34 (Android 14). Installation was verified on Android 14 with the development-signed Graphite build (158.0.8127.107.4)."
+  },
+  "graphite_config": {
+    "resource_revision": "2026-12-08.2",
+    "config_schema_version": 228,
+    "source_lock": "config/filter-lists.lock.json",
+    "source_lock_sha256": "f6dc8ccd09bcb3d3d1ff1db783e2673c763b9b04ce3d546ea5e94a244dea4eb1",
+    "source_snapshot_dir": "config/filter-lists",
+    "assets_count": 22,
+    "compiler": "scripts/build-config.sh",
+    "reproducibility": "scripts/verify-config-reproducibility.sh",
+    "note": "Self-compiled with the upstream Vanadium ruleset_converter and Config generator from fixed local lists. The Bulgarian asset uses the AdGuard Bulgarian GPL-3.0 list; not a byte-for-byte copy of official Config 228. The upstream Config schema version remains 228; the Graphite resource revision is separate."
   }
 }

@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 """Bind a prepared checkout to its pin, patch series and patched subprojects."""
 
 import hashlib
@@ -163,6 +164,17 @@ def main(root, build, action):
             raise ValueError("source update is incomplete; rerun fetch-upstream.sh")
         if read(patches) != {"patched_head": recorded["patched_head"], "layer": "graphite"}:
             raise ValueError("patch state differs from the prepared source state")
+        all_patches = sorted((vanadium / "patches").glob("*.patch")) + series
+        if not tree_matches_patches(chromium, pin["chromium"]["commit"], all_patches):
+            raise ValueError("prepared Chromium tree differs from the pinned patch series")
+        if git(
+            chromium,
+            "status",
+            "--porcelain",
+            "--untracked-files=no",
+            "--ignore-submodules=all",
+        ):
+            raise ValueError("prepared Chromium tree has uncommitted changes")
         return
     if action not in {"adopt", "record"}:
         raise ValueError(f"unknown source-state action: {action}")
@@ -172,10 +184,11 @@ def main(root, build, action):
     if action == "adopt":
         base = pin["chromium"]["commit"]
         all_patches = sorted((vanadium / "patches").glob("*.patch")) + series
-        if (
-            git(chromium, "rev-parse", f"HEAD~{len(all_patches)}") != base
-            or not tree_matches_patches(chromium, base, all_patches)
-        ):
+        try:
+            git(chromium, "merge-base", "--is-ancestor", base, "HEAD")
+        except subprocess.CalledProcessError:
+            raise ValueError("pinned Chromium commit is not an ancestor of HEAD") from None
+        if not tree_matches_patches(chromium, base, all_patches):
             raise ValueError("existing Chromium tree differs from the pinned patch series")
     write(
         ready,

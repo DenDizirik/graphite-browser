@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Fetch and verify the official Vanadium Config APK, then extract its
-# content-blocking assets. The verified asset directory is printed on stdout.
+# COMPARISON ONLY: fetch and verify the official Vanadium Config APK and
+# extract its assets for diff review. Graphite's build no longer embeds these
+# bytes; scripts/build-config.sh compiles the fixed local lists instead.
 #
 # The APK is pinned by SHA-256, package, versionCode and signer certificate in
 # config/upstream.json. A cached copy is reused only after the same checks.

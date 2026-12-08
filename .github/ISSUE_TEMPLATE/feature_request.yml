@@ -1,0 +1,27 @@
+name: Feature request
+description: Suggest a browser feature or documentation improvement.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What user problem would this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: Keep the single-APK, no-telemetry and no-remote-Config constraints in mind.
+    validations:
+      required: true
+  - type: checkboxes
+    id: constraints
+    attributes:
+      label: Constraints
+      options:
+        - label: This does not add telemetry, advertising or a remote Config updater.
+          required: true
+        - label: This does not weaken Vanadium hardening.
+          required: true

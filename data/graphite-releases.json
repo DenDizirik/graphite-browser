@@ -8,11 +8,24 @@
       "released_utc": "2026-12-07T12:16:37Z",
       "build_status": "success",
       "test_status": "partial",
-      "notes": "Single bundled-config APK; content blocking, MTE and full site isolation runtime-unverified.",
+      "notes": "Single bundled-config APK; base subresource filtering and cross-site OOPIF verified in controlled local tests; regional lists, tracker coverage, JITless/Wasm, broader process swap and MTE remain unverified.",
       "browser_version_code": 812711404,
       "config_version_code": null,
       "browser_sha256": "db8e83bfb43d2eeb14b22509753d99be1c98c62cc3e894786d49dd52838bb0a0",
       "config_sha256": null
+    },
+    {
+      "graphite_version": "158.0.8127.107.9",
+      "chrome_version": "158.0.8127.107",
+      "vanadium_tag": "158.0.8127.107.0",
+      "released_utc": "2026-12-08T07:13:17Z",
+      "build_status": "success",
+      "test_status": "partial",
+      "notes": "Published single-APK release with official Config 228 assets; later replaced by self-compiled Config in the unpublished .11 candidate.",
+      "browser_version_code": 812711604,
+      "config_version_code": 228,
+      "browser_sha256": "2a1634d3adad6beabdce72e8808733ed411fed2492286d55c693f15d84d74e5d",
+      "config_sha256": "c2e3cf0c3c79bf12143111b4da83862da8f66f5eefb2231bed68da1dc85fc3b0"
     }
   ]
 }
