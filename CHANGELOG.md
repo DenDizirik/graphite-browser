@@ -1,5 +1,19 @@
 # Changelog
 
+## Unreleased
+
+- Add a Config manifest validator with positive and negative provenance tests;
+  production builds regenerate Config assets in a fresh directory and reject
+  caller-supplied assets or tools.
+- Document production signing, backup/recovery/compromise response, update
+  distribution, full-build reproducibility gaps and exact-APK runtime
+  verification.
+- Correct the About label and patch terminology from an "official Config
+  version" to the bundled Config schema version. The corrected label requires
+  a new browser build.
+- Remove the obsolete `GRAPHITE_VANADIUM_CONFIG_APK` reference from the build
+  path; the comparison-only fetch tool retains it explicitly.
+
 ## 158.0.8127.107.13 — published
 
 - Publish the production-signed release with self-compiled Config resource

@@ -184,8 +184,8 @@ PY
 fi
 
 if [[ -f $BUILD_RESULT ]]; then
-    python3 - "$BUILD_RESULT" "$ROOT/config/filter-lists.lock.json" "$UPSTREAM_CONFIG" <<'PY'
-import hashlib
+    CONFIG_MANIFEST_TMP=$(mktemp)
+    python3 - "$BUILD_RESULT" "$CONFIG_MANIFEST_TMP" <<'PY'
 import json
 import sys
 
@@ -193,21 +193,22 @@ state = json.load(open(sys.argv[1], encoding="utf-8"))
 config = state.get("vanadium_config")
 if not config:
     raise SystemExit("build metadata has no self-built Config manifest")
-lock_path = sys.argv[2]
-lock = json.load(open(lock_path, encoding="utf-8"))
-upstream = json.load(open(sys.argv[3], encoding="utf-8"))
-if config.get("resource_revision") != lock["resource_revision"]:
-    raise SystemExit("build Config resource revision differs from the fixed source lock")
-if config.get("version_code") != lock["config_schema_version"]:
-    raise SystemExit("build Config schema version differs from the fixed source lock")
-actual_lock = hashlib.sha256(open(lock_path, "rb").read()).hexdigest()
-if config.get("source_lock_sha256") != actual_lock:
-    raise SystemExit("build Config was compiled from a different source lock")
-if len(config.get("assets", {})) != 22:
-    raise SystemExit("build Config does not contain 22 assets")
+with open(sys.argv[2], "w", encoding="utf-8") as handle:
+    json.dump(config, handle, indent=2)
+    handle.write("\n")
+PY
+    python3 "$ROOT/scripts/verify-config-manifest.py" "$CONFIG_MANIFEST_TMP" \
+        --lock "$ROOT/config/filter-lists.lock.json"
+    python3 - "$CONFIG_MANIFEST_TMP" "$UPSTREAM_CONFIG" <<'PY'
+import json
+import sys
+
+config = json.load(open(sys.argv[1], encoding="utf-8"))
+upstream = json.load(open(sys.argv[2], encoding="utf-8"))
 if int(config["version_code"]) != int(upstream["vanadium_config"]["version_code"]):
     raise SystemExit("build Config schema version differs from config/upstream.json")
 PY
+    rm -f "$CONFIG_MANIFEST_TMP"
 fi
 
 # The self-built ruleset and proto config must be inside the browser APK with

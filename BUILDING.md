@@ -81,6 +81,13 @@ official Config 228.
 
 See `docs/config-versioning.md`.
 
+## Signing and reproducibility
+
+Production key storage, backup, recovery and compromise response are described
+in `docs/SIGNING.md`. The current reproducibility status, including the
+unfinished full-APK comparison, is in `docs/REPRODUCIBILITY.md`. Neither
+document claims that the current release is bit-for-bit reproducible.
+
 ## Release
 
 `scripts/package-release.sh` creates a local release directory containing the

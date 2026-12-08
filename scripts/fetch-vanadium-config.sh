@@ -63,6 +63,7 @@ verify_apk() {
 }
 
 APK=""
+# Comparison-only override. Production build.sh does not read this variable.
 if [[ -n ${GRAPHITE_VANADIUM_CONFIG_APK:-} ]]; then
     APK=$GRAPHITE_VANADIUM_CONFIG_APK
     verify_apk "$APK" \

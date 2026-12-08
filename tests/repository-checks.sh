@@ -39,6 +39,18 @@ else
     fail "monitor comparison cases"
 fi
 
+if python3 "$ROOT/tests/config-integrity-checks.py"; then
+    ok "Config manifest integrity cases"
+else
+    fail "Config manifest integrity cases"
+fi
+
+if python3 "$ROOT/tests/terminology-checks.py"; then
+    ok "terminology and Config failure-path cases"
+else
+    fail "terminology and Config failure-path cases"
+fi
+
 python3 - "$ROOT" <<'PY' || FAIL=1
 import hashlib
 import json
@@ -142,6 +154,10 @@ for required in (
     "docs/DEPENDENCIES.md",
     "docs/COMPONENTS.md",
     "docs/FINGERPRINTING.md",
+    "docs/SIGNING.md",
+    "docs/UPDATES.md",
+    "docs/REPRODUCIBILITY.md",
+    "docs/testing/PRODUCTION-RUNTIME.md",
     "LICENSES/THIRD_PARTY-NOTICES.md",
     "LICENSES/FILTER-LISTS.md",
     "LICENSES/ARTWORK.md",

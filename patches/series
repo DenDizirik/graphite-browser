@@ -1,5 +1,5 @@
 # Graphite patch series, applied after all Vanadium patches.
 # One filename per line. Comments and blank lines are ignored.
 0001-branding-graphite-identity-and-compatibility.patch
-0002-content-filter-single-apk-official-config.patch
+0002-content-filter-single-apk-self-compiled-config.patch
 0003-about-config-and-ruleset-versions.patch

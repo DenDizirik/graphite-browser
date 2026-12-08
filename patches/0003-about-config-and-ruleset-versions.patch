@@ -1,9 +1,9 @@
 From 8f4f7b73dde9037aa0de9c0bd77d039e79a522c5 Mon Sep 17 00:00:00 2001
 From: DenDizirik <dendizirik@users.noreply.github.com>
 Date: Tue, 8 Dec 2026 01:11:53 +0300
-Subject: [PATCH] about: separate official Config and ruleset versions
+Subject: [PATCH] about: separate Config schema and ruleset versions
 
-Display the bundled official Vanadium Config version independently from the Android/ruleset content version.
+Display the bundled Config schema version independently from the Android/ruleset content version.
 ---
  .../about_settings/AboutChromeSettings.java   | 21 ++++++++++-----
  .../vanadium/config/VanadiumConfParser.java   | 26 +++++++++++++++++++
@@ -57,13 +57,12 @@ index 72f69f5103..8182244205 100644
  import java.util.LinkedHashMap;
  import java.util.LinkedHashSet;
  import java.util.List;
-@@ -278,6 +279,31 @@ public final class VanadiumConfParser {
+@@ -278,6 +279,30 @@ public final class VanadiumConfParser {
          return configs.configVersionCode;
      }
  
-+    // Version of the official Vanadium Config artifact bundled into this APK.
-+    // This is intentionally separate from the Android package/ruleset version
-+    // returned by getConfigVersionCode().
++    // Bundled Config schema version (vanadium_config_version), not the
++    // Android package/ruleset version returned by getConfigVersionCode().
 +    public static long getBundledConfigVersion() {
 +        ParsedConfigs configs = getParsedConfigs();
 +        if (configs == null || configs.configFilePath.isEmpty()) {
@@ -99,8 +98,8 @@ index f10e4f3c65..1491d3d070 100644
    </message>
 -  <message name="IDS_VANADIUM_CONFIG_VERSION_TITLE" desc="Title of the Graphite config version menu item">
 -    Graphite Config version
-+  <message name="IDS_VANADIUM_CONFIG_VERSION_TITLE" desc="Title of the official Vanadium Config version menu item">
-+    Official Vanadium Config version
++  <message name="IDS_VANADIUM_CONFIG_VERSION_TITLE" desc="Title of the Config schema version menu item">
++    Config schema version
 +  </message>
 +  <message name="IDS_GRAPHITE_RULESET_VERSION_TITLE" desc="Title of the bundled content-filter ruleset version menu item">
 +    Content filter rules version

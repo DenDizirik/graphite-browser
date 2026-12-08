@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Render the signed Vanadium args.gn, build the Graphite browser APK, then
-# replace its content-blocking assets with the verified official Vanadium
-# Config bytes. The config APK is not built or shipped.
+# replace its content-blocking assets with self-compiled Vanadium Config
+# resources. No Config APK is built or shipped.
 #
 # Required environment for signing:
 #   GRAPHITE_KEYSTORE       path to a PKCS#12 keystore
@@ -11,7 +11,6 @@
 #   GRAPHITE_EXT_VERSION    sub-release counter 0..99 (default 0)
 #   GRAPHITE_JOBS           ninja parallelism (default: 12)
 #   GRAPHITE_ALLOW_DEV_KEY  must be 1 to build with the development key
-#   GRAPHITE_VANADIUM_CONFIG_APK  optional local copy of the pinned Config APK
 
 source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 
@@ -22,6 +21,9 @@ need gn
 need autoninja
 need file
 need git
+
+PRODUCTION=1
+[[ ${GRAPHITE_ALLOW_DEV_KEY:-0} == 1 ]] && PRODUCTION=0
 
 SOURCE_KEY=$(source_state key)
 source_state verify
@@ -150,26 +152,28 @@ ARGS_FILE="$OUT_DIR/args.gn"
 
 info "compiling self-built Vanadium Config assets"
 CONFIG_REVISION=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["resource_revision"])' "$ROOT/config/filter-lists.lock.json")
-CONFIG_ASSETS_DIR=${GRAPHITE_CONFIG_ASSETS_DIR:-"$BUILD_DIR/graphite-config/$CONFIG_REVISION"}
-if [[ ${GRAPHITE_REBUILD_CONFIG:-0} == 1 || ! -f "$CONFIG_ASSETS_DIR/manifest.json" ]]; then
+if (( PRODUCTION )); then
+    # Production releases must be generated from the fixed lists into a fresh
+    # directory. Do not allow cached assets or caller-supplied tools to enter
+    # the release provenance.
+    [[ -z ${GRAPHITE_CONFIG_ASSETS_DIR:-} ]] \
+        || die "production builds must generate Config assets; unset GRAPHITE_CONFIG_ASSETS_DIR"
+    for override in GRAPHITE_RULESET_CONVERTER GRAPHITE_CONFIG_GENERATOR GRAPHITE_PROTOC; do
+        [[ -z ${!override:-} ]] \
+            || die "production builds must use pinned Config tools; unset $override"
+    done
+    CONFIG_ASSETS_DIR=$(mktemp -d "$BUILD_DIR/graphite-config-prod.XXXXXXXX")
     "$ROOT/scripts/build-config.sh" --output-dir "$CONFIG_ASSETS_DIR"
+else
+    CONFIG_ASSETS_DIR=${GRAPHITE_CONFIG_ASSETS_DIR:-"$BUILD_DIR/graphite-config/$CONFIG_REVISION"}
+    if [[ ${GRAPHITE_REBUILD_CONFIG:-0} == 1 || ! -f "$CONFIG_ASSETS_DIR/manifest.json" ]]; then
+        "$ROOT/scripts/build-config.sh" --output-dir "$CONFIG_ASSETS_DIR"
+    fi
 fi
 CONFIG_MANIFEST="$CONFIG_ASSETS_DIR/manifest.json"
 [[ -f $CONFIG_MANIFEST ]] || die "self-built Config asset manifest missing"
-python3 - "$CONFIG_MANIFEST" "$ROOT/config/filter-lists.lock.json" <<'PY'
-import hashlib, json, sys
-manifest = json.load(open(sys.argv[1], encoding="utf-8"))
-lock = json.load(open(sys.argv[2], encoding="utf-8"))
-if manifest.get("resource_revision") != lock.get("resource_revision"):
-    raise SystemExit("Config resource revision differs from the fixed source lock")
-if manifest.get("version_code") != lock.get("config_schema_version"):
-    raise SystemExit("Config schema version differs from the fixed source lock")
-actual_lock = hashlib.sha256(open(sys.argv[2], "rb").read()).hexdigest()
-if manifest.get("source_lock_sha256") != actual_lock:
-    raise SystemExit("Config was compiled from a different source lock")
-if len(manifest.get("assets", {})) != 22:
-    raise SystemExit("self-built Config manifest does not contain 22 assets")
-PY
+python3 "$ROOT/scripts/verify-config-manifest.py" "$CONFIG_MANIFEST" \
+    --lock "$ROOT/config/filter-lists.lock.json" --dir "$CONFIG_ASSETS_DIR"
 
 # A production version must identify exactly one set of Config bytes. A
 # deliberate Config change requires a new Android versionCode.
@@ -218,8 +222,9 @@ import re
 import sys
 
 source, output = map(Path, sys.argv[1:3])
-# config_apk_* stay at the official Vanadium values. No config APK is built;
-# the only consumer is the unused ConfigInfo stub in this single-APK layout.
+# config_apk_* stay at the upstream Vanadium values. No Config APK is built;
+# the values are retained for schema/version compatibility in the single-APK
+# layout.
 keys = (
     "chrome_public_manifest_package",
     "system_webview_package_name",

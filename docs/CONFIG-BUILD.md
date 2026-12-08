@@ -96,6 +96,27 @@ scripts/verify-config-reproducibility.sh \
 The script compiles twice in independent empty directories and compares all 22
 assets and the manifest byte-for-byte. The current result is 22/22 identical.
 
+## Integrity and failure paths
+
+Production builds do not reuse a Config directory supplied by the caller. They
+compile the fixed lists into a fresh directory, reject Config tool overrides,
+and validate the result with `scripts/verify-config-manifest.py` before it is
+injected. The validator requires exactly 22 assets, the current source lock
+hash, the pinned schema/revision, and the recorded tool hashes/sizes.
+
+The APK injector then requires every expected asset exactly once, uncompressed,
+with a fixed timestamp and the manifest hash. `scripts/verify-release.sh` and
+`scripts/verify-published-release.sh` repeat the APK-level checks. Negative
+cases for missing, extra, stale and tampered manifests are in
+`tests/config-integrity-checks.py`.
+
+One runtime failure path remains inherited from upstream: if the bundled
+`proto_config.pb2` is missing or malformed, `VanadiumConfParser` can return
+`ParsedConfigs.EMPTY`. That is a fail-open parser path. The release pipeline
+prevents such an APK from being built or published, and the signature covers
+the bundled bytes, but a corrupted runtime installation is not separately
+made fatal. Do not claim that this path has been eliminated.
+
 ## Licensing
 
 Every list's upstream URL, license and attribution are in the lock manifest.
@@ -107,6 +128,10 @@ GPL-3.0-only). The original `stanev.org` list was removed because no explicit
 redistribution license could be established. AdGuard-specific syntax unsupported
 by Chromium's `ruleset_converter` is dropped, so Bulgarian coverage is narrower
 than the original list. `LICENSES/FILTER-LISTS.md` records the full table.
+
+`scripts/fetch-vanadium-config.sh` accepts `GRAPHITE_VANADIUM_CONFIG_APK` only
+to compare a local copy of the official artifact. Production `build.sh` does
+not read that variable and rejects Config tool overrides.
 
 ## Relationship to official Config 228
 

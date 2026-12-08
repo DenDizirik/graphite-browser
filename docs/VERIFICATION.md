@@ -48,7 +48,33 @@
   and
   [release checks](https://github.com/DenDizirik/graphite-browser/actions/workflows/release-checks.yml)
   workflows run for the current release commit.
-- Runtime: not repeated for `.13`; see historical evidence below.
+- Runtime: not repeated for `.13`; the exact-APK procedure is in
+  `docs/testing/PRODUCTION-RUNTIME.md`, and the historical evidence below is
+  not relabeled as `.13`.
+- Reproducibility: Config is 22/22 reproducible; a full browser APK has not
+  been proven bit-for-bit reproducible. See `docs/REPRODUCIBILITY.md`.
+- Signing: key custody and independent authenticity checks are described in
+  `docs/SIGNING.md`.
+
+## Automated release verification
+
+- `scripts/publish-release.sh` stages the exact upload set, runs
+  `scripts/verify-release.sh` on that directory, checks `SHA256SUMS`, and
+  refuses publication unless the signed APK hash, signer, tag commit and
+  release metadata agree.
+- `.github/workflows/release-checks.yml` downloads every published asset and
+  the release body, checks that the body names the manifest APK hash and the
+  VirusTotal report, then runs `scripts/verify-published-release.sh` against
+  the downloaded files.
+- The tested APK is the distributed APK: the verifier hashes the downloaded
+  APK and compares it with `release-manifest.json`, the body metadata and the
+  tag commit. A local build or a copy elsewhere is not accepted as evidence.
+- Provenance is recorded in `release-manifest.json` and the hidden
+  `GRAPHITE-RELEASE-METADATA` block: build commit, source-lock hash, Config
+  schema/revision, APK/source hashes and signer.
+- No separate Sigstore or GitHub artifact attestation is published. The
+  release manifest and Git tag are the current provenance record; adding a
+  second attestation service is not claimed.
 
 ## Evidence levels
 

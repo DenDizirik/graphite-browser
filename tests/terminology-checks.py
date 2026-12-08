@@ -1,0 +1,47 @@
+#!/usr/bin/env python3
+"""Static terminology and configuration-failure regression checks."""
+from __future__ import annotations
+
+import pathlib
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+checks = 0
+failures = 0
+
+
+def check(name: str, condition: bool, detail: str = "") -> None:
+    global checks, failures
+    checks += 1
+    if condition:
+        print(f"ok: {name}")
+    else:
+        failures += 1
+        print(f"FAIL: {name}{': ' + detail if detail else ''}", file=sys.stderr)
+
+
+patch2 = (ROOT / "patches/0002-content-filter-single-apk-self-compiled-config.patch").read_text(encoding="utf-8")
+patch3 = (ROOT / "patches/0003-about-config-and-ruleset-versions.patch").read_text(encoding="utf-8")
+build = (ROOT / "scripts/build.sh").read_text(encoding="utf-8")
+versioning = (ROOT / "docs/config-versioning.md").read_text(encoding="utf-8")
+config_build = (ROOT / "docs/CONFIG-BUILD.md").read_text(encoding="utf-8")
+
+check("patch 0002 describes self-compiled Config", "self-compiled Config" in patch2)
+check("patch 0002 has no official-Config subject", "bundle official Config" not in patch2)
+check("patch 0003 labels the Config schema version", "Config schema version" in patch3)
+check("patch 0003 has no official-Config label", "Official Vanadium Config version" not in patch3)
+check("build.sh does not mention the obsolete Config APK override", "GRAPHITE_VANADIUM_CONFIG_APK" not in build)
+check("build.sh describes self-compiled resources", "self-compiled Vanadium Config" in build)
+check("build.sh rejects prebuilt Config assets in production", "unset GRAPHITE_CONFIG_ASSETS_DIR" in build)
+check("build.sh rejects Config tool overrides in production", "unset $override" in build)
+check("build.sh regenerates Config in a fresh directory", "mktemp -d \"$BUILD_DIR/graphite-config-prod" in build)
+check("build.sh validates the generated Config manifest", "verify-config-manifest.py" in build)
+check("versioning docs use Config schema version", "Config schema version" in versioning)
+check("versioning docs do not claim an official Config version", "official Vanadium Config version" not in versioning)
+check("Config-BUILD documents ParsedConfigs.EMPTY", "ParsedConfigs.EMPTY" in config_build)
+check("Config-BUILD calls the parser path fail-open", "fail-open" in config_build)
+
+if failures:
+    print(f"{failures} terminology check(s) failed", file=sys.stderr)
+    raise SystemExit(1)
+print(f"{checks} terminology checks passed")

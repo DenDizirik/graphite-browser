@@ -26,3 +26,12 @@ not claim GrapheneOS-equivalent protection on standard Android.
    [GrapheneOS features](https://grapheneos.org/features#vanadium)
 6. **Regional ruleset switching** can use the previous ruleset for the first
    start after a language change while the asynchronous update completes.
+7. **Exact production-APK runtime verification** is pending. Earlier runtime
+   evidence comes from previous builds and the instrumented test package; see
+   `docs/testing/PRODUCTION-RUNTIME.md`.
+8. **Update discovery is manual.** Graphite has no self-updater or in-app
+   update check; Obtainium or GitHub Releases must be checked by the user. See
+   `docs/UPDATES.md`.
+9. **Signing-key custody** is an operational control. The repository can pin
+   the certificate and verify signatures, but cannot prove how backups are
+   stored or who can access the signing host. See `docs/SIGNING.md`.

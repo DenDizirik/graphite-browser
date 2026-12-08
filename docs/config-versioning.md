@@ -47,7 +47,8 @@ compiled Config manifest.
 
 It is not Graphite's Android versionCode. It is not used for package download
 or `Spec` version gating. The APK carries `vanadium_config_version=228` for
-compatibility with the upstream parser/About page.
+compatibility with the upstream parser. The About page labels this value
+**Config schema version**; it is not an official Config APK version.
 
 ## Graphite Config resource revision
 

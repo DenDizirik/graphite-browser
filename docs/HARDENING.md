@@ -2,7 +2,8 @@
 > current release or the pinned source tree. Runtime evidence below comes from
 > earlier builds and a dev-signed instrumented test package; the exact `.13`
 > APK has not been installed or runtime-tested in this cycle. Historical
-> results are not relabeled as `.13` evidence.
+> results are not relabeled as `.13` evidence. The exact-APK procedure is in
+> `docs/testing/PRODUCTION-RUNTIME.md`.
 
 # Hardening verification
 

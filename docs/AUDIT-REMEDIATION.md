@@ -2,7 +2,9 @@
 
 > Historical `.9` remediation record. The current closure matrix is
 > `docs/audit/G-01-G-23-CLOSURE.md`; this file is retained for the `.9` audit
-> trail and is not a current status claim. The `.13` release publishes the APK,
+> trail and is not a current status claim. Rows that mention official Config
+> assets describe the historical `.9` build; current releases compile their own
+> Config resources from fixed local lists. The `.13` release publishes the APK,
 > source archive, release manifest, release notes and `SHA256SUMS`; GitHub also
 > generates Source code archives from the tag. See `docs/VERIFICATION.md`.
 
@@ -49,7 +51,7 @@ Status vocabulary:
 | ID | Finding | Status | Fix and evidence | Remaining limitation |
 | --- | --- | --- | --- | --- |
 | P2-1 | The Graphite patchset was fragmented. | Fixed | The 13 Graphite patches were consolidated to three logical patches: identity/branding/compatibility, single-APK content filtering, and About-page versions. `scripts/source-state.py` re-applies the series to the pinned base and compares trees. | The patch set will need re-basing for each Chromium/Vanadium update. |
-| P2-2 | About showed the Config version instead of the application version and conflated Config/ruleset values. | Fixed | The APK carries `vanadium_config_version` (verified `228`); the parser exposes it separately; the About page shows application version, official Vanadium Config version and content-filter rules version. Runtime check on `.9` confirmed `228` and `812711604`. | The page still uses inherited Chromium legal text. |
+| P2-2 | About showed the Config version instead of the application version and conflated Config/ruleset values. | Fixed | The APK carries `vanadium_config_version` (verified `228`); the parser exposes it separately; the About page shows application version, Config schema version and content-filter rules version. Runtime check on `.9` confirmed `228` and `812711604`; the label was corrected for future builds. | The page still uses inherited Chromium legal text. |
 | P2-3 | Stale Erbium/GraphiteConfig text and patch counts remained. | Fixed | Erbium/GraphiteConfig no longer occur in the final Chromium tree or the Graphite patch series. Documentation states 306 Vanadium + 3 Graphite patches. | Some inherited component strings still use the upstream Vanadium name; a full product-name sweep was not attempted. |
 | P2-4 | Security, build, architecture and verification documentation was missing. | Fixed | Added `BUILDING.md`, `docs/ARCHITECTURE.md`, `docs/HARDENING.md`, `docs/VERIFICATION.md`, `docs/DEPENDENCIES.md`, `docs/COMPONENTS.md`, `docs/FINGERPRINTING.md` and `LICENSES/FILTER-LISTS.md`. | Documentation must be updated with each release. |
 | P2-5 | Release monitoring and lightweight CI were absent. | Fixed | Added `.github/workflows/repository-checks.yml`, `.github/workflows/upstream-monitor.yml` and `tests/repository-checks.sh`. The monitor runs every three hours, separates full Stable from Early Stable using Chrome rollout fractions, compares the upstream state with the actually published GitHub release, and treats a pin updated without a public release as an action. | The GitHub workflows have not yet run on GitHub because the local commits are not pushed; the monitor depends on external services. A 24-hour target still needs a real post-launch upstream cycle to measure. |
@@ -63,9 +65,9 @@ Status vocabulary:
 | Static hardening checks (`tests/static-checks.sh`) | Passed: generated CFI/LTO/stack flags, no CFI override, 15,195 typeids, V8 sandbox/CFI/DrumBrake defines, seccomp source |
 | APK signature | Production certificate pinned in `config/upstream.json`; `.9` matches |
 | APK identity | `158.0.8127.107.9`, versionCode `812711604`, arm64-v8a, minSdk 34 |
-| Config assets | 22 assets; official Config 228; per-asset SHA-256 verified; metadata version `228` |
+| Config assets | 22 assets; historical `.9` used official Config 228; current releases self-compile from fixed lists; per-asset SHA-256 verified; schema version `228` |
 | Install | `.9` installed over `.8`; `firstInstallTime` preserved |
-| About page | Application `158.0.8127.107.9`, official Config `228`, rules version `812711604` |
+| About page | Historical `.9`: application `158.0.8127.107.9`, Config schema `228`, rules version `812711604` |
 | Renderer sandbox | Isolated UIDs, `NoNewPrivs: 1`, `Seccomp: 2`, four filters; three cross-site OOPIF targets on the fresh profile, same-site control stayed in the main renderer |
 | Components | 15 components; CRLSet 10973 → 10974; Origin Trials 0.0.0 → 1.0.0.20; 15 CRX `OK_FULL` signature logs with matching key hashes in the instrumented test build |
 | Content blocking | Base `/ads/cbr.js` block verified in a controlled loopback test with two controls, including on a fresh profile; four tracker scripts blocked with `subresource-filter`; full tracker coverage **not verified** |

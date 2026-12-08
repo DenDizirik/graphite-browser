@@ -39,6 +39,8 @@ the production package.
 - If the user uninstalls to install a differently signed APK, app data is lost.
   Graphite does not ask users to do that.
 - Graphite has no self-updater; Obtainium only downloads/serves the release APK.
+The update-distribution trade-offs and the decision not to add a custom updater
+are in `docs/UPDATES.md`.
 
 ## Android compatibility
 
