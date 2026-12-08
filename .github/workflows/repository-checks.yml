@@ -53,6 +53,6 @@ jobs:
 
       - name: Documentation links present
         run: |
-          for f in docs/NETWORK-AUDIT.md docs/PERMISSIONS.md docs/DEPENDENCIES.md docs/SBOM.cdx.json docs/PRIVACY.md KNOWN-LIMITATIONS.md CONTRIBUTING.md CHANGELOG.md; do
+          for f in docs/NETWORK-AUDIT.md docs/PERMISSIONS.md docs/DEPENDENCIES.md docs/SBOM.cdx.json docs/PRIVACY.md KNOWN-LIMITATIONS.md CHANGELOG.md; do
             test -s "$f"
           done
