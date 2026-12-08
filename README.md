@@ -6,7 +6,7 @@
 
 <p align="center">
   A security-first browser for Android with built-in privacy protections.<br>
-  Based on GrapheneOS Vanadium and distributed as a single APK.
+  Based on GrapheneOS Vanadium.
 </p>
 
 <p align="center">
@@ -32,15 +32,9 @@
 
 Graphite is [Vanadium](https://github.com/GrapheneOS/Vanadium) adapted to run
 on regular Android phones. It brings over Vanadium's browser hardening and
-ships built-in ad and tracker blocking in a single APK.
+built-in ad and tracker blocking.
 
 ## Security and privacy
-
-Graphite blocks ads and trackers using the same built-in Chromium Subresource
-Filter as Vanadium. It adds no separate filtering engine, browser extension,
-or filter update service. Graphite uses Vanadium’s tools to compile EasyList,
-EasyPrivacy, Anti-Adblock and 20 regional rulesets, then ships the rules in the
-signed browser APK.
 
 **Planned:** Memory Tagging Extension (MTE) on compatible Android devices.
 Runtime verification is pending.
