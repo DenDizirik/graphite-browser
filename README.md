@@ -135,18 +135,11 @@ SHA-256, license and attribution. See [docs/CONFIG-BUILD.md](docs/CONFIG-BUILD.m
 
 ## Known limitations
 
-- **Independent clean Chromium build** is not claimed.
-- **Safe Browsing is disabled by default**; this is a deliberate privacy
-  trade-off, not a claim that Safe Browsing is unnecessary.
 - **Component updates:** Graphite contacts Chromium’s HTTPS update service
   directly for signed security components. Google can see the client IP.
   See the [network audit](docs/NETWORK-AUDIT.md).
 - **Fingerprinting and some upstream permissions/dependencies** are inherited
   from Chromium/Vanadium and are not fully eliminated.
-- **Bulgarian coverage is narrower than the original list.** The unlicensed
-  `stanev.org` list was replaced with the GPL-3.0-only AdGuard Bulgarian filter;
-  AdGuard-specific syntax unsupported by Chromium's converter is dropped. See
-  [LICENSES/FILTER-LISTS.md](LICENSES/FILTER-LISTS.md).
 
 ## Credits
 
