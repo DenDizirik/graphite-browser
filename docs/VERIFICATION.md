@@ -30,8 +30,9 @@
   APK-only metadata paths, including missing metadata, wrong APK hash,
   versionCode, Config asset hash, Config revision, minSdk, missing asset and
   tag mismatch.
-- GitHub Actions: repository checks and release checks are reported in the
-  workflow runs for this commit. Links are added after the final run.
+- GitHub Actions: [repository checks](https://github.com/DenDizirik/graphite-browser/actions/runs/48167480480)
+  and [release checks](https://github.com/DenDizirik/graphite-browser/actions/runs/48167496762)
+  completed successfully for commit `4a06664`.
 - Runtime: not repeated for `.13`; see historical evidence below.
 
 ## Evidence levels
