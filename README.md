@@ -109,25 +109,6 @@ Two independent builds produce **22/22 byte-identical** resources and an
 identical manifest. The source lock records every URL, retrieval date, version,
 SHA-256, license and attribution. See [docs/CONFIG-BUILD.md](docs/CONFIG-BUILD.md).
 
-## Documentation
-
-- [Architecture](docs/ARCHITECTURE.md)
-- [Hardening](docs/HARDENING.md)
-- [Privacy and network audit](docs/NETWORK-AUDIT.md)
-- [Components](docs/COMPONENTS.md)
-- [Permissions](docs/PERMISSIONS.md)
-- [Dependencies and SBOM](docs/DEPENDENCIES.md)
-- [Tests and results](docs/testing/README.md)
-- [Verification](docs/VERIFICATION.md)
-- [Config build](docs/CONFIG-BUILD.md)
-- [Config versioning](docs/config-versioning.md)
-- [Obtainium setup](docs/OBTAINIUM.md)
-- [Fingerprinting](docs/FINGERPRINTING.md)
-- [Known limitations](KNOWN-LIMITATIONS.md)
-- [Building](BUILDING.md)
-- [Contributing](CONTRIBUTING.md)
-- [Changelog](CHANGELOG.md)
-
 ## Known limitations
 
 - **Component updates:** Graphite contacts Chromium’s HTTPS update service
