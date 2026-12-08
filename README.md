@@ -23,7 +23,6 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/DenDizirik/graphite-browser/releases/download/v158.0.8127.107.9/Graphite-158.0.8127.107.9-arm64-v8a.apk"><img src="branding/github-web/download-apk.svg" width="176" alt="Download the APK (ARM64)"></a>
   <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium%3A%2F%2Fapp%2F%257B%2522id%2522%253A%2522io.github.dendizirik.graphite%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fgithub.com%252FDenDizirik%252Fgraphite-browser%2522%252C%2522author%2522%253A%2522DenDizirik%2522%252C%2522name%2522%253A%2522Graphite%2522%257D"><img src="https://raw.githubusercontent.com/ImranR98/Obtainium/c570dccb097e7d5593234c369a359b730a128d5a/assets/graphics/badge_obtainium.png" width="176" alt="Get Graphite on Obtainium"></a>
 </p>
 
