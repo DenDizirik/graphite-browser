@@ -46,13 +46,12 @@ cp -a "$ROOT"/scripts "$SOURCE_STAGE/scripts"
 cp -a "$ROOT"/tests "$SOURCE_STAGE/tests"
 cp -a "$ROOT"/config "$SOURCE_STAGE/config"
 cp -a "$ROOT"/data "$SOURCE_STAGE/data"
-cp -a "$ROOT"/branding "$SOURCE_STAGE/branding"
 for dir in docs .github; do
     [[ -d "$ROOT/$dir" ]] || die "required source directory missing: $dir"
     cp -a "$ROOT/$dir" "$SOURCE_STAGE/$dir"
 done
 for file in \
-    README.md BUILDING.md LICENSE NOTICE \
+    README.md BUILDING.md LICENSE NOTICE icon.png \
     tests/static-checks.sh tests/repository-checks.sh \
     docs/ARCHITECTURE.md docs/HARDENING.md docs/VERIFICATION.md \
     docs/COMPONENTS.md docs/SAFE-BROWSING.md \
@@ -63,7 +62,7 @@ done
 for dir in tests docs; do
     [[ -d "$ROOT/$dir" ]] || die "required source directory missing: $dir"
 done
-for file in README.md BUILDING.md LICENSE NOTICE; do
+for file in README.md BUILDING.md LICENSE NOTICE icon.png; do
     cp "$ROOT/$file" "$SOURCE_STAGE/"
 done
 cp -a "$ROOT"/LICENSES "$SOURCE_STAGE/"

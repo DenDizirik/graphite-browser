@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="branding/github-web/logo-1024.png" width="132" alt="Graphite logo">
+  <img src="icon.png" width="132" alt="Graphite logo">
 </p>
 
 <h1 align="center">Graphite</h1>
