@@ -114,8 +114,8 @@ SHA-256, license and attribution. See [docs/CONFIG-BUILD.md](docs/CONFIG-BUILD.m
 - **Component updates:** Graphite contacts Chromium’s HTTPS update service
   directly for signed security components. Google can see the client IP.
   See the [network audit](docs/NETWORK-AUDIT.md).
-- **Fingerprinting and some upstream permissions/dependencies** are inherited
-  from Chromium/Vanadium and are not fully eliminated.
+- **Fingerprinting:** Improved fingerprinting protection is currently being tested.
+- **Permissions and dependencies:** Some are inherited from Chromium and Vanadium.
 
 ## Credits
 
