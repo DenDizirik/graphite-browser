@@ -115,9 +115,11 @@ SHA-256, license and attribution. See [docs/CONFIG-BUILD.md](docs/CONFIG-BUILD.m
   directly for signed security components. Google can see the client IP.
   See the [network audit](docs/NETWORK-AUDIT.md).
 - **Fingerprinting:** The protection strategy is being evaluated for the wider
-  range of Android devices supported by Graphite. GrapheneOS notes that
-  hardware-based fingerprinting will become more relevant as Vanadium becomes
-  available outside GrapheneOS. [GrapheneOS Features](https://grapheneos.org/features#vanadium)
+  range of Android devices supported by Graphite. A
+  [GrapheneOS forum discussion](https://discuss.grapheneos.org/d/11183-vanadium-on-other-os-planned/5)
+  notes that matching fingerprints on Android depends on the device model,
+  browser and settings. GrapheneOS also discusses hardware-based fingerprinting
+  in its [features documentation](https://grapheneos.org/features#vanadium).
 - **Permissions and dependencies:** Some are inherited from Chromium and Vanadium.
 
 ## Credits
