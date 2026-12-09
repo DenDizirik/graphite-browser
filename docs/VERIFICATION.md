@@ -73,9 +73,9 @@
   set, unexpected files, missing metadata, wrong APK hash, versionCode, Config
   asset hash, Config revision, minSdk, missing asset and tag mismatch.
 - GitHub Actions: the
-  [repository checks](https://github.com/DenDizirik/graphite-browser/actions/workflows/repository-checks.yml)
+  [repository checks](https://github.com/DenDizirik/graphite-browser-android/actions/workflows/repository-checks.yml)
   and
-  [release checks](https://github.com/DenDizirik/graphite-browser/actions/workflows/release-checks.yml)
+  [release checks](https://github.com/DenDizirik/graphite-browser-android/actions/workflows/release-checks.yml)
   workflows run for the current release commit.
 - Runtime: exact `.13` checks passed for controlled content filtering, OOPIF,
   Wasm instantiation and renderer seccomp on the TECNO LH7n secondary profile;

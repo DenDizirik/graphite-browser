@@ -3837,7 +3837,7 @@
   "source": {
     "chrome": "https://chromiumdash.appspot.com/fetch_releases?channel=Stable&platform=Android&num=100",
     "chrome_channels": "https://versionhistory.googleapis.com/v1/chrome/platforms/android/channels/stable/versions/all/releases?filter=endtime=none",
-    "graphite_releases": "https://api.github.com/repos/DenDizirik/graphite-browser/releases?per_page=20",
+    "graphite_releases": "https://api.github.com/repos/DenDizirik/graphite-browser-android/releases?per_page=20",
     "vanadium": "https://github.com/GrapheneOS/Vanadium.git"
   }
 }

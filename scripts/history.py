@@ -35,7 +35,7 @@ CHROME_VERSION_HISTORY = (
     "channels/stable/versions/all/releases?filter=endtime=none"
 )
 GRAPHITE_RELEASES_API = (
-    "https://api.github.com/repos/DenDizirik/graphite-browser/releases?per_page=20"
+    "https://api.github.com/repos/DenDizirik/graphite-browser-android/releases?per_page=20"
 )
 CHROME_RELEASES_FEED = (
     "https://chromereleases.googleblog.com/feeds/posts/default?alt=json&max-results=100"

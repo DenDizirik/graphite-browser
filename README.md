@@ -10,20 +10,20 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/DenDizirik/graphite-browser/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/DenDizirik/graphite-browser?display_name=tag&sort=semver"></a>
+  <a href="https://github.com/DenDizirik/graphite-browser-android/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/DenDizirik/graphite-browser-android?display_name=tag&sort=semver"></a>
   <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-GPL--2.0--only-blue"></a>
   <a href="BUILDING.md"><img alt="Android" src="https://img.shields.io/badge/Android-14%2B-green"></a>
-  <a href="https://github.com/DenDizirik/graphite-browser/actions/workflows/repository-checks.yml"><img alt="CI" src="https://github.com/DenDizirik/graphite-browser/actions/workflows/repository-checks.yml/badge.svg"></a>
+  <a href="https://github.com/DenDizirik/graphite-browser-android/actions/workflows/repository-checks.yml"><img alt="CI" src="https://github.com/DenDizirik/graphite-browser-android/actions/workflows/repository-checks.yml/badge.svg"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/DenDizirik/graphite-browser/releases">GitHub Releases</a> ·
+  <a href="https://github.com/DenDizirik/graphite-browser-android/releases">GitHub Releases</a> ·
   <a href="docs/ARCHITECTURE.md">Architecture</a> ·
   <a href="docs/HARDENING.md">Hardening</a>
 </p>
 
 <p align="center">
-  <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium%3A%2F%2Fapp%2F%257B%2522id%2522%253A%2522app.graphitebrowser.android%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fgithub.com%252FDenDizirik%252Fgraphite-browser%2522%252C%2522author%2522%253A%2522DenDizirik%2522%252C%2522name%2522%253A%2522Graphite%2522%257D"><img src="https://raw.githubusercontent.com/ImranR98/Obtainium/c570dccb097e7d5593234c369a359b730a128d5a/assets/graphics/badge_obtainium.png" width="176" alt="Get Graphite on Obtainium"></a>
+  <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium%3A%2F%2Fapp%2F%257B%2522id%2522%253A%2522app.graphitebrowser.android%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fgithub.com%252FDenDizirik%252Fgraphite-browser-android%2522%252C%2522author%2522%253A%2522DenDizirik%2522%252C%2522name%2522%253A%2522Graphite%2522%257D"><img src="https://raw.githubusercontent.com/ImranR98/Obtainium/c570dccb097e7d5593234c369a359b730a128d5a/assets/graphics/badge_obtainium.png" width="176" alt="Get Graphite on Obtainium"></a>
 </p>
 
 ---
@@ -71,8 +71,8 @@ Runtime verification is pending.
 
 | Public release | Chrome for Android | Delay after Chrome | Vanadium | Delay after Vanadium |
 | --- | --- | --- | --- | --- |
-| [159.0.8154.58.14](https://github.com/DenDizirik/graphite-browser/releases/tag/v159.0.8154.58.14) | 159.0.8154.58 | 12h 41m | 159.0.8154.58.0 | 9h 53m |
-| [158.0.8127.107.13](https://github.com/DenDizirik/graphite-browser/releases/tag/v158.0.8127.107.13) · **Initial release** | 158.0.8127.107 | 7d 0h 44m | 158.0.8127.107.0 | 6d 21h 23m |
+| [159.0.8154.58.14](https://github.com/DenDizirik/graphite-browser-android/releases/tag/v159.0.8154.58.14) | 159.0.8154.58 | 12h 41m | 159.0.8154.58.0 | 9h 53m |
+| [158.0.8127.107.13](https://github.com/DenDizirik/graphite-browser-android/releases/tag/v158.0.8127.107.13) · **Initial release** | 158.0.8127.107 | 7d 0h 44m | 158.0.8127.107.0 | 6d 21h 23m |
 
 The table keeps historical rows. Older release assets are no longer published;
 their links point to the corresponding Git tags. The
@@ -81,7 +81,7 @@ their links point to the corresponding Git tags. The
 ## Verify with AppVerifier
 
 1. Install [AppVerifier from Accrescent](https://accrescent.app/app/dev.soupslurpr.appverifier).
-2. Open the [latest release notes](https://github.com/DenDizirik/graphite-browser/releases/latest).
+2. Open the [latest release notes](https://github.com/DenDizirik/graphite-browser-android/releases/latest).
    The notes contain Graphite's package name, the release signing certificate
    SHA-256 fingerprint in a code block with a copy button, and a short
    AppVerifier instruction.

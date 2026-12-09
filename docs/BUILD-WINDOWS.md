@@ -35,8 +35,8 @@ git clone https://chromium.googlesource.com/chromium/tools/depot_tools.git \
   "$HOME/depot_tools"
 export PATH="$HOME/depot_tools:$PATH"
 
-git clone https://github.com/DenDizirik/graphite-browser.git graphite-browser
-cd graphite-browser
+git clone https://github.com/DenDizirik/graphite-browser-android.git graphite-browser-android
+cd graphite-browser-android
 git checkout <release-tag-or-commit>
 
 export GRAPHITE_BUILD_DIR="$HOME/graphite-build"

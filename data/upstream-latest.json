@@ -18,7 +18,7 @@
   "latest_public_graphite_chrome_version": "159.0.8154.58",
   "latest_public_graphite_vanadium_tag": "159.0.8154.58.0",
   "latest_public_graphite_released_utc": "2026-12-09T14:26:36Z",
-  "latest_public_graphite_url": "https://github.com/DenDizirik/graphite-browser/releases/tag/v159.0.8154.58.14",
+  "latest_public_graphite_url": "https://github.com/DenDizirik/graphite-browser-android/releases/tag/v159.0.8154.58.14",
   "public_release_source": "github",
   "pin_published": true,
   "alerts": [],

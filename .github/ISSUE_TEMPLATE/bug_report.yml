@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Report vulnerabilities through [GitHub private vulnerability reporting](https://github.com/DenDizirik/graphite-browser/security/advisories/new).
+        Report vulnerabilities through [GitHub private vulnerability reporting](https://github.com/DenDizirik/graphite-browser-android/security/advisories/new).
         Remove cookies, tokens, account identifiers and
         device serial numbers from logs.
   - type: input
