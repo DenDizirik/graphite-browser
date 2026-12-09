@@ -78,10 +78,10 @@ update operation.
 
 ## Relationship to official Config 229
 
-The official Config 229 APK remains a comparison artifact. Against the earlier
-228 artifact, reproduction from the fixed lists matched 11 of 21 rulesets
-exactly and differed for 10; the differences reflect list updates. A 229
-comparison has not yet been re-measured. Graphite identifies its resources by
-their own hashes and resource revision and does not call them an official
-Config copy.
+The official Config 229 APK remains a comparison artifact. In the pre-rebuild
+comparison, `proto_config.pb2` matched exactly, 10 of 21 self-compiled rulesets
+matched, and 11 differed; the differences reflect list updates. The earlier
+228 comparison matched 11 of 21 before the Bulgarian list replacement. Graphite
+identifies its resources by their own hashes and resource revision and does not
+call them an official Config copy.
 

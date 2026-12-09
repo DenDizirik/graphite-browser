@@ -16,7 +16,7 @@ and bundles them into the browser APK. The official Config APK is not embedded.
 
 The Graphite patches cover application identity, branding and Android
 compatibility; single-APK content-filter delivery; About-page version display; and
-fail-closed Config failure handling (`0004`). See `patches/series`.
+fail-closed Config failure handling (`0002`/`0004`). See `patches/series`.
 
 ## Single APK
 

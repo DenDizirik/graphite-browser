@@ -141,8 +141,8 @@ not read that variable and rejects Config tool overrides.
 
 ## Relationship to official Config 229
 
-The official Config 229 APK remains available as a comparison artifact. Of the
-21 rulesets, 11 compiled exactly from the current fixed lists and 10 differ;
-the differences reflect list updates and are expected. Graphite's resources are
-identified by their own hashes and resource revision, not as a copy of Config
-229.
+The official Config 229 APK remains available as a comparison artifact. In the
+pre-rebuild comparison, `proto_config.pb2` matched exactly, 10 of 21 self-compiled
+rulesets matched, and 11 differed; the differences reflect list updates and are
+expected. Graphite's resources are identified by their own hashes and resource
+revision, not as a copy of Config 229.

@@ -15,7 +15,8 @@ relabeled as `.13` evidence.
 
 ## Source-build fail-closed check
 
-A local development build from patch
+A local development build from patches
+`0002-content-filter-single-apk-self-compiled-config.patch` and
 `0004-content-filter-fail-closed-config.patch` was tested on the TECNO LH7n.
 Removing `proto_config.pb2` from a test APK and re-signing it caused a fatal
 `IllegalStateException: missing bundled proto_config.pb2` during application
