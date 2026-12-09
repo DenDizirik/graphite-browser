@@ -6,22 +6,24 @@ check is not a runtime guarantee.
 
 ## Current status
 
-The exact `158.0.8127.107.13` APK was installed in the secondary user `10` of
+The exact `159.0.8154.58.14` APK was installed in the secondary user `10` of
 the TECNO LH7n (Android 14) on 2026-12-09. The pulled-back installed APK hash
 matched the published APK. Controlled content filtering, OOPIF, Wasm and
 renderer seccomp passed. Regional selection, the full tracker matrix, network
 capture and MTE were not repeated. Runtime results from earlier builds are not
-relabeled as `.13` evidence.
+relabeled as `.14` evidence.
 
 ## Source-build fail-closed check
 
-A local development build from patches
+Development-signed variants from patches
 `0002-content-filter-single-apk-self-compiled-config.patch` and
-`0004-content-filter-fail-closed-config.patch` was tested on the TECNO LH7n.
-Removing `proto_config.pb2` from a test APK and re-signing it caused a fatal
-`IllegalStateException: missing bundled proto_config.pb2` during application
-startup. This verifies the source-level fail-closed behavior; it is not the
-published `.13` APK and is not a release result.
+`0004-content-filter-fail-closed-config.patch` were tested on the TECNO LH7n
+for the 159 source. Removing, emptying or corrupting `proto_config.pb2` caused
+a fatal `IllegalStateException` during application startup. A missing locale
+ruleset did not affect startup because that locale was not selected; a missing
+base ruleset did not reach the page-level trigger because the freshly installed
+app was on its first-run screen. Those ruleset cases are reported as not run,
+not as a pass. These variants are not the published `.14` APK.
 
 ## Preconditions
 

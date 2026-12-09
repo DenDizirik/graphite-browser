@@ -1,9 +1,9 @@
-> Current public release: `.13`. Source/build/binary checks refer to the
-> current release or the pinned source tree. The exact `.13` APK was installed
+> Current public release: `.14`. Source/build/binary checks refer to the
+> current release or the pinned source tree. The exact `.14` APK was installed
 > in the secondary TECNO profile and passed controlled content-filter, OOPIF,
 > Wasm and seccomp checks on 2026-12-09. Other runtime evidence below comes from
-> earlier builds and a dev-signed instrumented test package; historical results
-> are not relabeled as `.13` evidence. The exact-APK procedure is in
+> earlier builds and dev-signed test packages; historical results are not
+> relabeled as `.14` evidence. The exact-APK procedure is in
 > `docs/testing/PRODUCTION-RUNTIME.md`.
 
 # Hardening verification
@@ -12,7 +12,7 @@ This document separates source/build evidence from binary and runtime evidence.
 
 ## Compiler and linker flags
 
-The `.13` build GN args retain `is_official_build=true`, `is_cfi=true`,
+The `.14` build GN args retain `is_official_build=true`, `is_cfi=true`,
 `use_cfi_cast=true`, LTO and the Vanadium compiler configuration.
 
 The generated Ninja toolchain contains:
@@ -38,15 +38,15 @@ __typeid__ZTSN..._global_addr
 __typeid__ZTSN..._byte_array
 ```
 
-The `.13` build contains 15,195 `__typeid` symbols. The stripped APK library
+The `.14` build contains 15,261 `__typeid` symbols. The stripped APK library
 retains the CFI-instrumented code but not the symbol names. The presence of the
 CFI typeid metadata plus the active compile flags is binary evidence that CFI
 instrumentation was emitted; it is not a runtime exploit test.
 
-The joint audit also reported BTI, GNU_RELRO with BIND_NOW, a non-executable
-stack and no writable+executable LOAD segments in the shipped `libchrome.so`.
-Its build ID `9d225be40f8cfa3df063815e4316b58e7e9cb780` matches the unstripped
-library containing the typeid symbols. Android build flags
+The 159 binary shows BTI, GNU_RELRO with BIND_NOW, a non-executable stack and
+no writable+executable LOAD segments in the shipped `libchrome.so`. Its build
+ID `206182be6a84d58a10da549248fc318aec6b4c54` matches the unstripped library
+containing the typeid symbols. Android build flags
 `ENABLE_EXTENSIONS` and `ENABLE_EXTENSIONS_CORE` are both zero.
 
 ## LTO
@@ -113,10 +113,10 @@ On the Android 14 arm64 review device:
   `ads2native.com`/`hdvmyo.com` while a control loaded.
 
 These runtime results are historical evidence from earlier builds/test
-packages. On the exact `.13` APK, controlled content filtering, OOPIF, Wasm
+packages. On the exact `.14` APK, controlled content filtering, OOPIF, Wasm
 instantiation and renderer seccomp were repeated and passed. The full tracker
 matrix, BFCache, regional selection, JIT tier labels and MTE were not repeated
-on `.13`; those remain historical or unverified. See `docs/VERIFICATION.md`.
+on `.14`; those remain historical or unverified. See `docs/VERIFICATION.md`.
 
 ## Rebuilding the evidence
 

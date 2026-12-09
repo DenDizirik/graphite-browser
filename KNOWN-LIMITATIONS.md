@@ -26,7 +26,7 @@ not claim GrapheneOS-equivalent protection on standard Android.
    [GrapheneOS features](https://grapheneos.org/features#vanadium)
 6. **Regional ruleset switching** can use the previous ruleset for the first
    start after a language change while the asynchronous update completes.
-7. **Exact production-APK runtime verification** is partial. The exact `.13`
+7. **Exact production-APK runtime verification** is partial. The exact `.14`
    APK passed controlled content filtering, OOPIF, Wasm and seccomp checks in
    the secondary TECNO profile; regional selection, the full tracker matrix,
    network capture and MTE were not repeated. See
