@@ -1,13 +1,35 @@
 # Verification methodology and current results
 
-> Current public release: `158.0.8127.107.13`, published 2026-12-08. The exact
-> `.13` APK was installed in the secondary profile of the TECNO LH7n and
+> Current public release: `159.0.8154.58.14`, published 2026-12-09. The exact
+> signed APK was installed in the secondary profile of the TECNO LH7n and
 > runtime-tested for content filtering, OOPIF, Wasm and process sandboxing on
-> 2026-12-09. Other runtime sections below are historical evidence from earlier
-> builds and the dev-signed test package; they are not relabeled as `.13`
-> results.
+> 2026-12-09. The `.13` section below is retained as historical evidence and
+> is not relabeled as a 159 result.
 
-## Current `.13` public release
+## Current `159.0.8154.58.14` public release
+
+- APK SHA-256:
+  `3186990794f520cf4d3aaffcb09373210c89c80302fc34e28ec311bffa0d5229`
+- APK size: `356790453` bytes
+- Package: `app.graphitebrowser.android`
+- versionName/versionCode: `159.0.8154.58.14` / `815407204`
+- minSdk/targetSdk: `34` / `37`; ABI: `arm64-v8a`
+- Production signer SHA-256:
+  `78300c8b338df29a4f984d38af13fce1ca02bc8e3c57da633961b3a4c7253e1a`
+- Config: schema `229`, resource revision `2026-12-09.1`, 22 assets
+- Build commit/tag, source archive hash and manifest hash are recorded in
+  `release-manifest.json`, `SHA256SUMS` and the Git tag; they are not copied
+  here where they could drift.
+- Runtime: exact APK hash matched after pull-back; controlled content filter,
+  OOPIF, Wasm and renderer seccomp passed on the TECNO LH7n secondary user.
+- Fail-closed development-signed variants: missing, empty and corrupt
+  `proto_config.pb2` aborted startup with `IllegalStateException`; missing
+  locale/base rulesets did not produce a page-level failure in the reachable
+  first-run state and are reported as not run, not as a pass.
+- Reproducibility: Config is 22/22 byte-identical in independent directories;
+  a full browser APK has not been proven bit-for-bit reproducible.
+
+## Previous `.13` release (historical)
 
 - APK SHA-256: `2c611876b671ca6cd7cb4996611e6c1c459d2fb208703a6ac6188704e70cbdac`
 - APK size: `355478110` bytes
@@ -84,9 +106,8 @@ removing `proto_config.pb2` from a test APK produced a fatal
 About resource string was `Config schema version`. That build is not the
 published `.13` APK and is not a release artifact.
 
-The `159.0.8154.58.14` build is being prepared with Config schema `229` and
-resource revision `2026-12-09.1`; it is not yet published and is not described
-by the `.13` identity above.
+The 159 runtime checks above cover the exact signed APK; regional ruleset
+selection, the full tracker matrix, network capture and MTE were not repeated.
 
 ## Automated release verification
 

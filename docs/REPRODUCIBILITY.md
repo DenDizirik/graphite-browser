@@ -13,7 +13,10 @@ preparing future evidence, not a mandatory release gate.
 - Config resources: **22/22 byte-identical** across two independent
   compilations in empty directories.
 - Full browser APK: **not demonstrated** as bit-for-bit reproducible.
-- Independent clean Chromium build: **not performed** in this cycle.
+- Single clean browser build: **performed** for 159 on 2026-12-09 after the
+  bundled toolchain change forced a fresh output directory; build time
+  15,397 s.
+- Second independent clean Chromium build: **not performed** in this cycle.
 
 The project does not claim binary reproducibility from the current evidence.
 Config reproducibility and release provenance have different scopes.

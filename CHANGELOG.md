@@ -1,7 +1,19 @@
 # Changelog
 
-## Unreleased
+## 159.0.8154.58.14 — published
 
+- Publish the production-signed 159 release for Chromium `159.0.8154.58`
+  and Vanadium `159.0.8154.58.0`; APK SHA-256
+  `3186990794f520cf4d3aaffcb09373210c89c80302fc34e28ec311bffa0d5229`,
+  versionCode `815407204`.
+- Bundle self-compiled Config schema `229`, resource revision
+  `2026-12-09.1`; Config compilation is 22/22 byte-identical across two
+  independent directories.
+- Verify the exact signed APK on the TECNO LH7n secondary user: pulled-back
+  hash matched, controlled content filtering, OOPIF, Wasm and renderer
+  seccomp passed.
+- Fail-closed development variants: missing, empty and corrupt
+  `proto_config.pb2` abort startup instead of loading an empty Config.
 - Runtime-test the exact `.13` production APK in the secondary TECNO profile:
   controlled content filtering, OOPIF, Wasm and renderer seccomp passed. The
   pulled-back installed APK hash matched the published APK.
