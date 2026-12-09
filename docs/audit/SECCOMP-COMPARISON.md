@@ -1,3 +1,9 @@
+> Current source pin: Chromium `159.0.8154.58`, Vanadium `159.0.8154.58.0`
+> with 313 Vanadium patches. The patch numbers, hashes and sample results below
+> were captured for the earlier 158 comparison and must be re-resolved before
+> being cited as current evidence; this file is retained as historical review
+> material.
+
 # Seccomp policy comparison and runtime coverage
 
 Status: **source-equivalent to the Vanadium policy set; runtime coverage is
