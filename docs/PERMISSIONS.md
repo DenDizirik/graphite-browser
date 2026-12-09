@@ -1,14 +1,14 @@
 # Android permissions and components
 
-This audit is based on the **production `.13` APK manifest**, not only the source
-manifest. The full exported-component list is inherited from the earlier audit
-because the manifest is unchanged.
+This audit is based on the **production `.14` APK manifest identity**, not only
+the source manifest. The permission and exported-component rows are inherited
+from the `.13` audit and were not re-diffed for `.14`.
 
 ## Identity and SDK
 
 - Package: `app.graphitebrowser.android`
-- versionName/versionCode: `158.0.8127.107.13` / `812712004`
-- minSdk 34, targetSdk 36, compileSdk 37
+- versionName/versionCode: `159.0.8154.58.14` / `815407204`
+- minSdk 34, targetSdk 37, compileSdk 37
 - `allowBackup=false`
 - `debuggable` absent; `testOnly` absent
 - `networkSecurityConfig`: cleartext permitted (upstream Chromium), trust anchors

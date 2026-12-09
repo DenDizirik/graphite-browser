@@ -8,8 +8,9 @@
 > source archive, release manifest, release notes and `SHA256SUMS`; GitHub also
 > generates Source code archives from the tag. See `docs/VERIFICATION.md`.
 
-Review candidate: **158.0.8127.107.9** (versionCode `812711604`). It is not
-published. The latest public release remains `158.0.8127.107.7`.
+Review candidate: **158.0.8127.107.9** (versionCode `812711604`). At the time
+of this audit it was unpublished and the latest public release was
+`158.0.8127.107.7`; later releases are recorded in `CHANGELOG.md`.
 
 Status vocabulary:
 

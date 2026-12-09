@@ -309,7 +309,7 @@ Not verified for `.9`:
 - MTE on MTE-capable hardware;
 - a broader navigation/process-swap matrix beyond the recorded cases;
 - complete seccomp policy coverage for process types not present in the build;
-- from-scratch build reproducibility (deferred by the owner);
+- a second independent clean build and bit-for-bit build reproducibility (one clean 159 build was performed);
 - component payload file hashes (the public-key signature was verified; the
   unpacked payload hashes remain in app-private storage).
 

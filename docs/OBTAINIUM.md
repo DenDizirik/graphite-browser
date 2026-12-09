@@ -44,8 +44,7 @@ are in `docs/UPDATES.md`.
 
 ## Android compatibility
 
-Android 14 installation was exercised with earlier builds. The exact `.13` APK
-was installed through `adb` in the secondary TECNO profile and passed basic
-runtime checks; no Obtainium-driven install or update is claimed. Android 15,
+Android 14 installation was exercised with earlier builds. The exact `.14` APK was installed through `adb` in the secondary TECNO profile
+and passed controlled runtime checks; no Obtainium-driven install or update is claimed. Android 15,
 16 and 17, GrapheneOS-specific behavior and Pixel 9a installation are **not**
-claimed as tested. The APK declares minSdk 34 and targetSdk 36.
+claimed as tested. The APK declares minSdk 34 and targetSdk 37.

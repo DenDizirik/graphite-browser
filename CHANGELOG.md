@@ -20,10 +20,10 @@
 - Add a fail-closed Config parser patch: missing, unreadable or unparsable
   bundled Config resources now raise instead of returning an empty
   configuration. A local development build was verified to crash closed when
-  `proto_config.pb2` was removed. The published `.13` APK still has the old
-  behavior; the fix requires a new release build.
-- The local development build also exposes the corrected About label
-  `Config schema version`; the published `.13` APK keeps the old label.
+  `proto_config.pb2` was removed. The published `.13` APK had the old behavior;
+  the 159 release includes the fix.
+- The local development build also exposed the corrected About label
+  `Config schema version`; the 159 release includes it.
 - Add `scripts/verify-build-reproducibility.sh` and its positive/negative
   checker tests. The tool compares native libraries and unsigned APKs; no two
   clean browser builds have been compared yet.

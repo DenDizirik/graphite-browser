@@ -58,7 +58,7 @@
       "graphite_released_utc": "2026-12-08T20:59:58Z",
       "build_status": "success",
       "test_status": "partial",
-      "notes": "First release with package ID app.graphitebrowser.android; self-compiled Config assets; build/verify passed; runtime device test for this exact APK not run.",
+      "notes": "First release with package ID app.graphitebrowser.android; self-compiled Config assets; build/verify passed; the exact .13 APK was later runtime-tested in the secondary TECNO profile for content filtering, OOPIF, Wasm and seccomp.",
       "chrome_channel": "stable"
     },
     {

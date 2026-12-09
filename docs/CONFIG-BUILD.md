@@ -117,8 +117,8 @@ unreadable or unparsable bundled Config/parser/ruleset failures into
 `IllegalStateException`; parser/executor failures are rethrown instead of
 returning an empty configuration. `ParsedConfigs.EMPTY` remains an upstream
 class/default, but the Graphite parser no longer returns it on these failure
-paths. The fix is source-level and requires a new APK; the published `.13`
-APK still has the old fail-open behavior. A local development build from this
+paths. The `.13` APK had the old fail-open behavior; the 159 release includes
+the fix. A local development build from this
 source was tested on the TECNO LH7n: removing `proto_config.pb2` from a test APK
 caused a fatal `IllegalStateException: missing bundled proto_config.pb2`
 instead of an empty configuration. The same local build exposes the About label

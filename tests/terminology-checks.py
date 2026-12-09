@@ -43,7 +43,7 @@ check("build.sh validates the generated Config manifest", "verify-config-manifes
 check("versioning docs use Config schema version", "Config schema version" in versioning)
 check("versioning docs do not claim an official Config version", "official Vanadium Config version" not in versioning)
 check("Config-BUILD documents the fail-closed patch", "0004-content-filter-fail-closed-config.patch" in config_build)
-check("Config-BUILD says .13 still has the old behavior", "published `.13`" in config_build and "old fail-open behavior" in config_build)
+check("Config-BUILD records the 159 fail-closed fix", "old fail-open behavior" in config_build and "159 release includes" in config_build)
 
 if failures:
     print(f"{failures} terminology check(s) failed", file=sys.stderr)
