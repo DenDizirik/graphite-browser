@@ -1,4 +1,4 @@
-From 697bf9296e854ea547594e5765868ed661d76dd7 Mon Sep 17 00:00:00 2001
+From 6bde2beb04380376712336069dbd069b41741c33 Mon Sep 17 00:00:00 2001
 From: DenDizirik <dendizirik@users.noreply.github.com>
 Date: Wed, 9 Dec 2026 09:53:15 +0300
 Subject: [PATCH] Graphite branding and identity
@@ -7,8 +7,8 @@ Subject: [PATCH] Graphite branding and identity
  chrome/android/BUILD.gn                       |   84 +-
  .../strings/android_chrome_tab_ui_strings.grd |   10 +-
  chrome/android/java/AndroidManifest.xml       |   10 +-
- .../drawable/ic_launcher.xml                  |   12 +
- .../drawable/ic_launcher_round.xml            |   12 +
+ .../drawable/ic_launcher.xml                  |    8 +-
+ .../drawable/ic_launcher_round.xml            |    6 +-
  .../drawable/themed_app_icon.xml              |    5 +
  .../mipmap-hdpi/app_icon.png                  |  Bin 0 -> 5000 bytes
  .../mipmap-hdpi/layered_app_icon.png          |  Bin 0 -> 8267 bytes
@@ -44,9 +44,9 @@ Subject: [PATCH] Graphite branding and identity
  .../android_config/AndroidManifest_config.xml |    2 +-
  vanadium/android_config/BUILD.gn              |    4 +-
  .../strings/android_chrome_ext_strings.grdp   |    4 +-
- 40 files changed, 1350 insertions(+), 1294 deletions(-)
- create mode 100644 chrome/android/java/res_graphite_base/drawable/ic_launcher.xml
- create mode 100644 chrome/android/java/res_graphite_base/drawable/ic_launcher_round.xml
+ 40 files changed, 1333 insertions(+), 1301 deletions(-)
+ rename chrome/android/java/{res_base => res_graphite_base}/drawable/ic_launcher.xml (59%)
+ rename chrome/android/java/{res_base => res_graphite_base}/drawable/ic_launcher_round.xml (75%)
  create mode 100644 chrome/android/java/res_graphite_base/drawable/themed_app_icon.xml
  create mode 100644 chrome/android/java/res_graphite_base/mipmap-hdpi/app_icon.png
  create mode 100644 chrome/android/java/res_graphite_base/mipmap-hdpi/layered_app_icon.png
@@ -242,42 +242,52 @@ index b02890c6d7..b1b7b599d9 100644
          android:networkSecurityConfig="@xml/network_security_config"
          android:appComponentFactory="org.chromium.chrome.browser.base.SplitCompatAppComponentFactory"
          android:enableOnBackInvokedCallback="false"
-diff --git a/chrome/android/java/res_graphite_base/drawable/ic_launcher.xml b/chrome/android/java/res_graphite_base/drawable/ic_launcher.xml
-new file mode 100644
-index 0000000000..7bf1301285
---- /dev/null
+diff --git a/chrome/android/java/res_base/drawable/ic_launcher.xml b/chrome/android/java/res_graphite_base/drawable/ic_launcher.xml
+similarity index 59%
+rename from chrome/android/java/res_base/drawable/ic_launcher.xml
+rename to chrome/android/java/res_graphite_base/drawable/ic_launcher.xml
+index e5a868e458..7bf1301285 100644
+--- a/chrome/android/java/res_base/drawable/ic_launcher.xml
 +++ b/chrome/android/java/res_graphite_base/drawable/ic_launcher.xml
-@@ -0,0 +1,12 @@
-+<?xml version="1.0" encoding="utf-8"?>
-+<!--
+@@ -1,12 +1,12 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <!--
+-Copyright 2022 The Chromium Authors
+-Use of this source code is governed by a BSD-style license that can be
 +Copyright 2026 Graphite contributors
 +Use of this source code is governed by a GPL-2.0-only license that can be
-+found in the LICENSE file.
-+-->
-+
+ found in the LICENSE file.
+ -->
+ 
+-<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android" >
+-    <background android:drawable="@android:color/white"/>
 +<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
 +    <background android:drawable="@mipmap/layered_app_icon_background"/>
-+    <foreground android:drawable="@mipmap/layered_app_icon"/>
-+    <monochrome android:drawable="@drawable/themed_app_icon"/>
-+</adaptive-icon>
-diff --git a/chrome/android/java/res_graphite_base/drawable/ic_launcher_round.xml b/chrome/android/java/res_graphite_base/drawable/ic_launcher_round.xml
-new file mode 100644
-index 0000000000..1069451891
---- /dev/null
+     <foreground android:drawable="@mipmap/layered_app_icon"/>
+     <monochrome android:drawable="@drawable/themed_app_icon"/>
+ </adaptive-icon>
+diff --git a/chrome/android/java/res_base/drawable/ic_launcher_round.xml b/chrome/android/java/res_graphite_base/drawable/ic_launcher_round.xml
+similarity index 75%
+rename from chrome/android/java/res_base/drawable/ic_launcher_round.xml
+rename to chrome/android/java/res_graphite_base/drawable/ic_launcher_round.xml
+index 2159da0bd9..1069451891 100644
+--- a/chrome/android/java/res_base/drawable/ic_launcher_round.xml
 +++ b/chrome/android/java/res_graphite_base/drawable/ic_launcher_round.xml
-@@ -0,0 +1,12 @@
-+<?xml version="1.0" encoding="utf-8"?>
-+<!--
+@@ -1,11 +1,11 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <!--
+-Copyright 2022 The Chromium Authors
+-Use of this source code is governed by a BSD-style license that can be
 +Copyright 2026 Graphite contributors
 +Use of this source code is governed by a GPL-2.0-only license that can be
-+found in the LICENSE file.
-+-->
-+
+ found in the LICENSE file.
+ -->
+ 
+-<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android" >
 +<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
-+    <background android:drawable="@mipmap/layered_app_icon_background"/>
-+    <foreground android:drawable="@mipmap/layered_app_icon_foreground"/>
-+    <monochrome android:drawable="@drawable/themed_app_icon"/>
-+</adaptive-icon>
+     <background android:drawable="@mipmap/layered_app_icon_background"/>
+     <foreground android:drawable="@mipmap/layered_app_icon_foreground"/>
+     <monochrome android:drawable="@drawable/themed_app_icon"/>
 diff --git a/chrome/android/java/res_graphite_base/drawable/themed_app_icon.xml b/chrome/android/java/res_graphite_base/drawable/themed_app_icon.xml
 new file mode 100644
 index 0000000000..2fdf1afa59
