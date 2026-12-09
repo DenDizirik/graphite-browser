@@ -35,3 +35,7 @@ __pycache__/
 
 # Release staging
 /dist/
+
+# Local build scratch
+/.tmp-build/
+/.tmp-archive/
