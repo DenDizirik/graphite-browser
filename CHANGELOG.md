@@ -12,6 +12,9 @@
   behavior; the fix requires a new release build.
 - The local development build also exposes the corrected About label
   `Config schema version`; the published `.13` APK keeps the old label.
+- Add `scripts/verify-build-reproducibility.sh` and its positive/negative
+  checker tests. The tool compares native libraries and unsigned APKs; no two
+  clean browser builds have been compared yet.
 - Add a Config manifest validator with positive and negative provenance tests;
   production builds regenerate Config assets in a fresh directory and reject
   caller-supplied assets or tools.
