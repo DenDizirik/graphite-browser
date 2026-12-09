@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- Runtime-test the exact `.13` production APK in the secondary TECNO profile:
+  controlled content filtering, OOPIF, Wasm and renderer seccomp passed. The
+  pulled-back installed APK hash matched the published APK.
+- Add a fail-closed Config parser patch: missing, unreadable or unparsable
+  bundled Config resources now raise instead of returning an empty
+  configuration. A local development build was verified to crash closed when
+  `proto_config.pb2` was removed. The published `.13` APK still has the old
+  behavior; the fix requires a new release build.
+- The local development build also exposes the corrected About label
+  `Config schema version`; the published `.13` APK keeps the old label.
 - Add a Config manifest validator with positive and negative provenance tests;
   production builds regenerate Config assets in a fresh directory and reject
   caller-supplied assets or tools.

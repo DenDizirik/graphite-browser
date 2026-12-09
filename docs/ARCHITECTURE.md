@@ -12,7 +12,7 @@ and bundles them into the browser APK. The official Config APK is not embedded.
 - Vanadium `158.0.8127.107.0`
   (tag object `43c64cfb8220ddbb6f2d4a96283dfa6b3d4a8f9e`,
   commit `5e0db42336624b5bd95c3f1985c9dc722c528543`)
-- 306 Vanadium patches + 3 Graphite patches
+- 306 Vanadium patches + 4 Graphite patches
 
 The Graphite patches cover application identity, branding and Android
 compatibility; single-APK content-filter delivery; and About-page version

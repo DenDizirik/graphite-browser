@@ -3,3 +3,4 @@
 0001-branding-graphite-identity-and-compatibility.patch
 0002-content-filter-single-apk-self-compiled-config.patch
 0003-about-config-and-ruleset-versions.patch
+0004-content-filter-fail-closed-config.patch

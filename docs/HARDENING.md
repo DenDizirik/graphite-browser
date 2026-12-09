@@ -1,8 +1,9 @@
 > Current public release: `.13`. Source/build/binary checks refer to the
-> current release or the pinned source tree. Runtime evidence below comes from
-> earlier builds and a dev-signed instrumented test package; the exact `.13`
-> APK has not been installed or runtime-tested in this cycle. Historical
-> results are not relabeled as `.13` evidence. The exact-APK procedure is in
+> current release or the pinned source tree. The exact `.13` APK was installed
+> in the secondary TECNO profile and passed controlled content-filter, OOPIF,
+> Wasm and seccomp checks on 2026-12-09. Other runtime evidence below comes from
+> earlier builds and a dev-signed instrumented test package; historical results
+> are not relabeled as `.13` evidence. The exact-APK procedure is in
 > `docs/testing/PRODUCTION-RUNTIME.md`.
 
 # Hardening verification
@@ -112,11 +113,10 @@ On the Android 14 arm64 review device:
   `ads2native.com`/`hdvmyo.com` while a control loaded.
 
 These runtime results are historical evidence from earlier builds/test
-packages. JITless/DrumBrake and Wasm bounds checks, per-site JIT exceptions,
-site isolation/OOPIF, BFCache, seccomp and regional filtering each have separate
-runtime evidence in `docs/VERIFICATION.md` and the audit pages. That evidence
-was not repeated on the `.13` APK. MTE remains deferred. See
-`docs/VERIFICATION.md`.
+packages. On the exact `.13` APK, controlled content filtering, OOPIF, Wasm
+instantiation and renderer seccomp were repeated and passed. The full tracker
+matrix, BFCache, regional selection, JIT tier labels and MTE were not repeated
+on `.13`; those remain historical or unverified. See `docs/VERIFICATION.md`.
 
 ## Rebuilding the evidence
 

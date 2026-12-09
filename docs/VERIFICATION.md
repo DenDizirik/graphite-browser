@@ -1,9 +1,11 @@
 # Verification methodology and current results
 
 > Current public release: `158.0.8127.107.13`, published 2026-12-08. The exact
-> `.13` APK was not installed or runtime-tested in this cycle. Runtime sections
-> below are historical evidence from earlier builds and the dev-signed test
-> package; they are not relabeled as `.13` runtime results.
+> `.13` APK was installed in the secondary profile of the TECNO LH7n and
+> runtime-tested for content filtering, OOPIF, Wasm and process sandboxing on
+> 2026-12-09. Other runtime sections below are historical evidence from earlier
+> builds and the dev-signed test package; they are not relabeled as `.13`
+> results.
 
 ## Current `.13` public release
 
@@ -48,13 +50,38 @@
   and
   [release checks](https://github.com/DenDizirik/graphite-browser/actions/workflows/release-checks.yml)
   workflows run for the current release commit.
-- Runtime: not repeated for `.13`; the exact-APK procedure is in
-  `docs/testing/PRODUCTION-RUNTIME.md`, and the historical evidence below is
-  not relabeled as `.13`.
+- Runtime: exact `.13` checks passed for controlled content filtering, OOPIF,
+  Wasm instantiation and renderer seccomp on the TECNO LH7n secondary profile;
+  regional selection, tracker-matrix, network capture and MTE were not
+  repeated. See the section below and
+  `docs/testing/PRODUCTION-RUNTIME.md`.
 - Reproducibility: Config is 22/22 reproducible; a full browser APK has not
   been proven bit-for-bit reproducible. See `docs/REPRODUCIBILITY.md`.
 - Signing: key custody and independent authenticity checks are described in
   `docs/SIGNING.md`.
+
+### Exact `.13` runtime check (2026-12-09)
+
+Device: TECNO LH7n, Android 14 (API 34), secondary user `10`. The installed APK
+was pulled back and its SHA-256 matched the published APK exactly
+(`2c611876...`); the signer matched the production certificate.
+
+- Controlled content filter: both control scripts executed, `/ads/cbr.js` did
+  not execute, and CDP reported `blockedReason=subresource-filter`.
+- OOPIF: the same-site iframe stayed in the main frame tree; `localhost`,
+  `lvh.me` and `localtest.me` cross-site iframes were separate targets.
+- Wasm: a minimal module instantiated successfully under the default policy.
+- Sandbox: renderer UIDs were distinct (`1090300`–`1090306`), with
+  `NoNewPrivs: 1` and `Seccomp: 2`.
+
+Not repeated: regional ruleset selection, the full tracker matrix, JIT tier
+labels, network capture and MTE. These are not claimed as `.13` results.
+
+A separate local development build from the fail-closed patch was also tested:
+removing `proto_config.pb2` from a test APK produced a fatal
+`IllegalStateException: missing bundled proto_config.pb2` at startup, and the
+About resource string was `Config schema version`. That build is not the
+published `.13` APK and is not a release artifact.
 
 ## Automated release verification
 

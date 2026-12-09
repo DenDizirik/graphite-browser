@@ -110,12 +110,17 @@ with a fixed timestamp and the manifest hash. `scripts/verify-release.sh` and
 cases for missing, extra, stale and tampered manifests are in
 `tests/config-integrity-checks.py`.
 
-One runtime failure path remains inherited from upstream: if the bundled
-`proto_config.pb2` is missing or malformed, `VanadiumConfParser` can return
-`ParsedConfigs.EMPTY`. That is a fail-open parser path. The release pipeline
-prevents such an APK from being built or published, and the signature covers
-the bundled bytes, but a corrupted runtime installation is not separately
-made fatal. Do not claim that this path has been eliminated.
+Graphite patch `0004-content-filter-fail-closed-config.patch` converts missing,
+unreadable or unparsable bundled Config resources into an
+`IllegalStateException`; parser/executor failures are rethrown instead of
+returning an empty configuration. `ParsedConfigs.EMPTY` remains an upstream
+class/default, but the Graphite parser no longer returns it on these failure
+paths. The fix is source-level and requires a new APK; the published `.13`
+APK still has the old fail-open behavior. A local development build from this
+source was tested on the TECNO LH7n: removing `proto_config.pb2` from a test APK
+caused a fatal `IllegalStateException: missing bundled proto_config.pb2`
+instead of an empty configuration. The same local build exposes the About label
+`Config schema version`. Neither artifact is published.
 
 ## Licensing
 

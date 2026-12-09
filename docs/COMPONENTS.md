@@ -11,8 +11,9 @@ registered on Android. Content-filter rules are compiled into the signed APK.
 An earlier production build's `chrome://components` page lists 15 registered components.
 The public-key hashes below were read from the pinned Chromium source and also
 matched the runtime `expected_key_sha256 == actual_key_sha256` log for all 15
-CRX verifications in an earlier instrumented build. The `.13` APK was not
-runtime-tested in this cycle.
+CRX verifications in an earlier instrumented build. The `.13` APK was launched
+for controlled content-filter/OOPIF checks, but the component-updater rows below
+were not re-observed on `.13`.
 
 | Component | App ID | Purpose | Public key SHA-256 (source + runtime) |
 | --- | --- | --- | --- |

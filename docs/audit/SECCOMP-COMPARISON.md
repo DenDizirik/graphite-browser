@@ -7,7 +7,7 @@ partial for process types not created on Android.** No exploit PoC was used.
 
 The build uses Chromium `158.0.8127.107` at
 `03768130ff041b65ae5b9ec12e4f1902756ffb44`, the 306-patch Vanadium series at
-`5e0db42336624b5bd95c3f1985c9dc722c528543`, and three Graphite patches.
+`5e0db42336624b5bd95c3f1985c9dc722c528543`, and four Graphite patches.
 
 Graphite's three patches do not touch `sandbox/`, `seccomp/` or the sandbox
 policy. Verified by the diff file list:

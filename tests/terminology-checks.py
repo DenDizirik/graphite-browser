@@ -22,6 +22,7 @@ def check(name: str, condition: bool, detail: str = "") -> None:
 
 patch2 = (ROOT / "patches/0002-content-filter-single-apk-self-compiled-config.patch").read_text(encoding="utf-8")
 patch3 = (ROOT / "patches/0003-about-config-and-ruleset-versions.patch").read_text(encoding="utf-8")
+patch4 = (ROOT / "patches/0004-content-filter-fail-closed-config.patch").read_text(encoding="utf-8")
 build = (ROOT / "scripts/build.sh").read_text(encoding="utf-8")
 versioning = (ROOT / "docs/config-versioning.md").read_text(encoding="utf-8")
 config_build = (ROOT / "docs/CONFIG-BUILD.md").read_text(encoding="utf-8")
@@ -30,6 +31,8 @@ check("patch 0002 describes self-compiled Config", "self-compiled Config" in pat
 check("patch 0002 has no official-Config subject", "bundle official Config" not in patch2)
 check("patch 0003 labels the Config schema version", "Config schema version" in patch3)
 check("patch 0003 has no official-Config label", "Official Vanadium Config version" not in patch3)
+check("patch 0004 makes bundled Config failures fatal", "IllegalStateException" in patch4 and "refusing to run without it" in patch4)
+check("patch 0004 adds no ParsedConfigs.EMPTY fallback", not any(line.lstrip().startswith("+") and "return ParsedConfigs.EMPTY" in line for line in patch4.splitlines()))
 check("build.sh does not mention the obsolete Config APK override", "GRAPHITE_VANADIUM_CONFIG_APK" not in build)
 check("build.sh describes self-compiled resources", "self-compiled Vanadium Config" in build)
 check("build.sh rejects prebuilt Config assets in production", "unset GRAPHITE_CONFIG_ASSETS_DIR" in build)
@@ -38,8 +41,8 @@ check("build.sh regenerates Config in a fresh directory", "mktemp -d \"$BUILD_DI
 check("build.sh validates the generated Config manifest", "verify-config-manifest.py" in build)
 check("versioning docs use Config schema version", "Config schema version" in versioning)
 check("versioning docs do not claim an official Config version", "official Vanadium Config version" not in versioning)
-check("Config-BUILD documents ParsedConfigs.EMPTY", "ParsedConfigs.EMPTY" in config_build)
-check("Config-BUILD calls the parser path fail-open", "fail-open" in config_build)
+check("Config-BUILD documents the fail-closed patch", "0004-content-filter-fail-closed-config.patch" in config_build)
+check("Config-BUILD says .13 still has the old behavior", "published `.13`" in config_build and "old fail-open behavior" in config_build)
 
 if failures:
     print(f"{failures} terminology check(s) failed", file=sys.stderr)

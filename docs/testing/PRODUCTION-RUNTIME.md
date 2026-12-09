@@ -6,9 +6,21 @@ check is not a runtime guarantee.
 
 ## Current status
 
-The exact `158.0.8127.107.13` APK was not installed or runtime-tested in the
-current cycle. Runtime results below refer to earlier builds and the
-dev-signed instrumented test package. They are not relabeled as `.13` evidence.
+The exact `158.0.8127.107.13` APK was installed in the secondary user `10` of
+the TECNO LH7n (Android 14) on 2026-12-09. The pulled-back installed APK hash
+matched the published APK. Controlled content filtering, OOPIF, Wasm and
+renderer seccomp passed. Regional selection, the full tracker matrix, network
+capture and MTE were not repeated. Runtime results from earlier builds are not
+relabeled as `.13` evidence.
+
+## Source-build fail-closed check
+
+A local development build from patch
+`0004-content-filter-fail-closed-config.patch` was tested on the TECNO LH7n.
+Removing `proto_config.pb2` from a test APK and re-signing it caused a fatal
+`IllegalStateException: missing bundled proto_config.pb2` during application
+startup. This verifies the source-level fail-closed behavior; it is not the
+published `.13` APK and is not a release result.
 
 ## Preconditions
 

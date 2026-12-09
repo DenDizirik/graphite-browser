@@ -26,8 +26,10 @@ not claim GrapheneOS-equivalent protection on standard Android.
    [GrapheneOS features](https://grapheneos.org/features#vanadium)
 6. **Regional ruleset switching** can use the previous ruleset for the first
    start after a language change while the asynchronous update completes.
-7. **Exact production-APK runtime verification** is pending. Earlier runtime
-   evidence comes from previous builds and the instrumented test package; see
+7. **Exact production-APK runtime verification** is partial. The exact `.13`
+   APK passed controlled content filtering, OOPIF, Wasm and seccomp checks in
+   the secondary TECNO profile; regional selection, the full tracker matrix,
+   network capture and MTE were not repeated. See
    `docs/testing/PRODUCTION-RUNTIME.md`.
 8. **Update discovery is manual.** Graphite has no self-updater or in-app
    update check; Obtainium or GitHub Releases must be checked by the user. See

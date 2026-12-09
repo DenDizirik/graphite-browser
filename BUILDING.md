@@ -11,7 +11,7 @@ repository.
 - Vanadium `158.0.8127.107.0`
   (tag object `43c64cfb8220ddbb6f2d4a96283dfa6b3d4a8f9e`,
   commit `5e0db42336624b5bd95c3f1985c9dc722c528543`)
-- 306 Vanadium patches followed by 3 Graphite patches
+- 306 Vanadium patches followed by 4 Graphite patches
 - Upstream Config schema version 228 (`proto_config`/Vanadium Config)
 - Graphite Config resource revision `2026-12-08.2`, fixed in
   `config/filter-lists.lock.json`
