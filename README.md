@@ -71,9 +71,8 @@ Runtime verification is pending.
 
 | Public release | Chrome for Android | Delay after Chrome | Vanadium | Delay after Vanadium |
 | --- | --- | --- | --- | --- |
-| [158.0.8127.107.7](https://github.com/DenDizirik/graphite-browser/tree/v158.0.8127.107.7) · **First release** | 158.0.8127.107 | 5d 16h 28m | 158.0.8127.107.0 | 5d 12h 40m |
-| [158.0.8127.107.9](https://github.com/DenDizirik/graphite-browser/tree/v158.0.8127.107.9) | 158.0.8127.107 | 6d 11h 24m | 158.0.8127.107.0 | 6d 7h 37m |
-| [158.0.8127.107.13](https://github.com/DenDizirik/graphite-browser/releases/tag/v158.0.8127.107.13) | 158.0.8127.107 | 7d 1h 10m | 158.0.8127.107.0 | 6d 21h 23m |
+| [159.0.8154.58.14](https://github.com/DenDizirik/graphite-browser/releases/tag/v159.0.8154.58.14) | 159.0.8154.58 | 12h 41m | 159.0.8154.58.0 | 9h 53m |
+| [158.0.8127.107.13](https://github.com/DenDizirik/graphite-browser/releases/tag/v158.0.8127.107.13) · **Initial release** | 158.0.8127.107 | 7d 0h 44m | 158.0.8127.107.0 | 6d 21h 23m |
 
 The table keeps historical rows. Older release assets are no longer published;
 their links point to the corresponding Git tags. The

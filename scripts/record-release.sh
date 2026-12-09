@@ -28,7 +28,7 @@ ARGS=(--version "$VERSION" --build-status "$BUILD_STATUS" --test-status "$TEST_S
 [[ -n $CHROME_VERSION ]] && ARGS+=(--chrome-version "$CHROME_VERSION")
 [[ -n $VANADIUM_TAG ]] && ARGS+=(--vanadium-tag "$VANADIUM_TAG")
 [[ -n $NOTES ]] && ARGS+=(--notes "$NOTES")
-[[ -f "$ROOT/dist/release-manifest.json" ]] && ARGS+=(--manifest "$ROOT/dist/release-manifest.json")
+[[ -f "$DIST_DIR/release-manifest.json" ]] && ARGS+=(--manifest "$DIST_DIR/release-manifest.json")
 
 python3 "$ROOT/scripts/history.py" record "${ARGS[@]}"
 

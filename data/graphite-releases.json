@@ -2,19 +2,6 @@
   "schema_version": 1,
   "releases": [
     {
-      "graphite_version": "158.0.8127.107.13",
-      "chrome_version": "158.0.8127.107",
-      "vanadium_tag": "158.0.8127.107.0",
-      "released_utc": "2026-12-08T20:59:58Z",
-      "build_status": "success",
-      "test_status": "partial",
-      "notes": "First release with package ID app.graphitebrowser.android; self-compiled Config assets; build/verify passed; runtime device test for this exact APK not run.",
-      "browser_version_code": 812712004,
-      "browser_sha256": "2c611876b671ca6cd7cb4996611e6c1c459d2fb208703a6ac6188704e70cbdac",
-      "vanadium_config_version": 228,
-      "vanadium_config_sha256": null
-    },
-    {
       "graphite_version": "158.0.8127.107.7",
       "chrome_version": "158.0.8127.107",
       "vanadium_tag": "158.0.8127.107.0",
@@ -39,6 +26,32 @@
       "config_version_code": 228,
       "browser_sha256": "2a1634d3adad6beabdce72e8808733ed411fed2492286d55c693f15d84d74e5d",
       "config_sha256": "c2e3cf0c3c79bf12143111b4da83862da8f66f5eefb2231bed68da1dc85fc3b0"
+    },
+    {
+      "graphite_version": "158.0.8127.107.13",
+      "chrome_version": "158.0.8127.107",
+      "vanadium_tag": "158.0.8127.107.0",
+      "released_utc": "2026-12-08T20:59:58Z",
+      "build_status": "success",
+      "test_status": "partial",
+      "notes": "First release with package ID app.graphitebrowser.android; self-compiled Config assets; build/verify passed; runtime device test for this exact APK not run.",
+      "browser_version_code": 812712004,
+      "browser_sha256": "2c611876b671ca6cd7cb4996611e6c1c459d2fb208703a6ac6188704e70cbdac",
+      "vanadium_config_version": 228,
+      "vanadium_config_sha256": null
+    },
+    {
+      "graphite_version": "159.0.8154.58.14",
+      "chrome_version": "159.0.8154.58",
+      "vanadium_tag": "159.0.8154.58.0",
+      "released_utc": "2026-12-09T14:26:36Z",
+      "build_status": "success",
+      "test_status": "partial",
+      "notes": "Chromium 159.0.8154.58; Vanadium 159.0.8154.58.0; self-compiled Config schema 229 revision 2026-12-09.1; exact signed APK runtime checks passed for content filter, OOPIF, Wasm and renderer seccomp; full tracker/network/MTE not run.",
+      "browser_version_code": 815407204,
+      "browser_sha256": "3186990794f520cf4d3aaffcb09373210c89c80302fc34e28ec311bffa0d5229",
+      "vanadium_config_version": 229,
+      "vanadium_config_sha256": null
     }
   ]
 }

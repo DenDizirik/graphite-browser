@@ -97,7 +97,7 @@ The build records `signing_pending: true` in
 ```bash
 scripts/prepare-signing-transfer.sh /workspace/transfer
 rsync -a --delete /workspace/transfer/ \
-  <signing-user>@<signing-host>:/var/home/anon/Erbium-pkg/incoming/transfer/
+  <signing-user>@<signing-host>:/srv/graphite/incoming/transfer/
 ```
 
 On the signing host:
