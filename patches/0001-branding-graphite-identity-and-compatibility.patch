@@ -1,10 +1,10 @@
-From bba56f6e5269ca1316d17a45065292308c192e94 Mon Sep 17 00:00:00 2001
+From b8c504c923b5483cb59e602c58e218835943777d Mon Sep 17 00:00:00 2001
 From: DenDizirik <dendizirik@users.noreply.github.com>
 Date: Wed, 9 Dec 2026 09:53:15 +0300
 Subject: [PATCH] Graphite branding and identity
 
 ---
- chrome/android/BUILD.gn                       |   80 +-
+ chrome/android/BUILD.gn                       |   82 +-
  .../strings/android_chrome_tab_ui_strings.grd |   10 +-
  chrome/android/java/AndroidManifest.xml       |   10 +-
  .../drawable/ic_launcher.xml                  |   12 +
@@ -44,7 +44,7 @@ Subject: [PATCH] Graphite branding and identity
  .../android_config/AndroidManifest_config.xml |    2 +-
  vanadium/android_config/BUILD.gn              |    4 +-
  .../strings/android_chrome_ext_strings.grdp   |    4 +-
- 40 files changed, 1348 insertions(+), 1292 deletions(-)
+ 40 files changed, 1350 insertions(+), 1292 deletions(-)
  create mode 100644 chrome/android/java/res_graphite_base/drawable/ic_launcher.xml
  create mode 100644 chrome/android/java/res_graphite_base/drawable/ic_launcher_round.xml
  create mode 100644 chrome/android/java/res_graphite_base/drawable/themed_app_icon.xml
@@ -70,10 +70,10 @@ Subject: [PATCH] Graphite branding and identity
  create mode 100644 chrome/android/java/res_graphite_base/values/channel_constants.xml
 
 diff --git a/chrome/android/BUILD.gn b/chrome/android/BUILD.gn
-index 0d19b6d330..29440397f1 100644
+index 0d19b6d330..223c903ea8 100644
 --- a/chrome/android/BUILD.gn
 +++ b/chrome/android/BUILD.gn
-@@ -119,24 +119,27 @@ if (_is_default_toolchain) {
+@@ -119,24 +119,29 @@ if (_is_default_toolchain) {
        "java/res_base/font/chrome_google_sans_text_medium.xml",
        "java/res_base/values/values.xml",
        "java/res_base/xml/network_security_config.xml",
@@ -95,6 +95,8 @@ index 0d19b6d330..29440397f1 100644
 -      "java/res_vanadium_base/mipmap-xxxhdpi/layered_app_icon.png",
 -      "java/res_vanadium_base/mipmap-xxxhdpi/layered_app_icon_background.png",
 -      "java/res_vanadium_base/values/channel_constants.xml",
++      "java/res_graphite_base/drawable/ic_launcher.xml",
++      "java/res_graphite_base/drawable/ic_launcher_round.xml",
 +      "java/res_graphite_base/drawable/themed_app_icon.xml",
 +      "java/res_graphite_base/mipmap-ldpi/app_icon.png",
 +      "java/res_graphite_base/mipmap-ldpi/layered_app_icon.png",
@@ -119,7 +121,7 @@ index 0d19b6d330..29440397f1 100644
      ]
    }
  
-@@ -1830,24 +1833,29 @@ if (_is_default_toolchain) {
+@@ -1830,24 +1835,29 @@ if (_is_default_toolchain) {
    android_resources("chrome_public_apk_base_module_resources") {
      resource_overlay = true
      sources = [
