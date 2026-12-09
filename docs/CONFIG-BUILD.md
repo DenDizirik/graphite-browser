@@ -78,7 +78,8 @@ full browser build:
 ```bash
 # one-time or when the host tools are missing
 gn gen out/Graphite
-autoninja -C out/Graphite ruleset_converter protoc proto_config_generator_java
+autoninja -C out/Graphite clang_x64/ruleset_converter clang_x64/protoc \
+    proto_config_generator_java
 
 scripts/build-config.sh --output-dir build/graphite-config/2026-12-09.1
 ```
