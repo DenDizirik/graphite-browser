@@ -1,12 +1,20 @@
 # Building Graphite on CachyOS
 
-## Why a container
+## Container or native build
 
 Chromium 159's `build/install-build-deps.py` supports **Debian/Ubuntu only**
-(`supported_ids = ["Debian"]`). CachyOS is Arch-based, so the supported,
-reproducible path is an **Ubuntu 24.04 container** (Podman or Docker) on the
-CachyOS host. A native CachyOS build would require maintaining the Chromium
-host dependency set manually and is not the supported procedure.
+(`supported_ids = ["Debian"]`). That script is a convenience installer, not a
+statement that Chromium can only be built on Debian: the current release host
+is **secureblue 45 (Fedora Atomic)**, and it builds this tree successfully with
+the host dependencies maintained manually.
+
+For CachyOS there are therefore two options:
+
+- **Ubuntu 24.04 container (recommended)** — uses Chromium's supported
+  dependency installer and keeps rolling-Arch libraries out of the build.
+- **Native CachyOS (advanced)** — possible with manually maintained Arch
+  dependencies, the same model used on the secureblue host. It is not covered
+  by Chromium's installer and must be revalidated after Arch updates.
 
 The build PC is on the local network. It builds **unsigned** APKs; the
 production key stays on the Linux signing host. See

@@ -85,8 +85,9 @@ See `docs/config-versioning.md`.
 
 ## Signing and reproducibility
 
-The designated CachyOS build-host procedure (Ubuntu 24.04 container) is in
-`docs/BUILD-CACHYOS.md`. The Windows 11/WSL2 alternative is in
+The designated CachyOS build-host procedure (Ubuntu 24.04 container
+recommended; native Arch is possible with manually maintained dependencies) is
+in `docs/BUILD-CACHYOS.md`. The Windows 11/WSL2 alternative is in
 `docs/BUILD-WINDOWS.md`.
 
 Production key storage, backup, recovery and compromise response are described
