@@ -51,6 +51,12 @@ else
     fail "terminology and Config failure-path cases"
 fi
 
+if bash "$ROOT/tests/reproducibility-checks.sh"; then
+    ok "build reproducibility checker cases"
+else
+    fail "build reproducibility checker cases"
+fi
+
 python3 - "$ROOT" <<'PY' || FAIL=1
 import hashlib
 import json

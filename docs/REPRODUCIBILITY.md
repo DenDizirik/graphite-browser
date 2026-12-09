@@ -40,9 +40,20 @@ sha256sum out1/lib.unstripped/libmonochrome.so out2/lib.unstripped/libmonochrome
 sha256sum the-unsigned-apk-from-build-1 the-unsigned-apk-from-build-2
 ```
 
-Also compare the embedded assets and `vanadium_config_version` /
-`graphite_config_revision` entries. A matching APK hash is required before
-claiming binary reproducibility. A matching source tree alone is not enough.
+The repository provides a checker for native libraries and the unsigned APK:
+
+```sh
+scripts/verify-build-reproducibility.sh out1 out2
+```
+
+It compares `lib.unstripped/libchrome.so`,
+`lib.unstripped/libchromium_android_linker.so` and the unsigned
+`apks/VanadiumBrowser.apk`. Also compare the embedded assets and
+`vanadium_config_version` / `graphite_config_revision` entries. A matching APK
+hash is required before claiming binary reproducibility. A matching source
+tree alone is not enough. The checker itself is covered by
+`tests/reproducibility-checks.sh`; no two clean browser builds have been
+compared yet.
 
 ## Required work before a reproducibility claim
 
