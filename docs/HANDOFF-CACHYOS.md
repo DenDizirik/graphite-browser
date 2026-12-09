@@ -9,8 +9,8 @@ Prepare the CachyOS PC as the large-build host and produce one unsigned
 bring-up build of:
 
 - repository: `https://github.com/DenDizirik/graphite-browser.git`
-- commit: `6a1e79f` (current `main`; use the exact commit/tag supplied with a
-  future release instead)
+- commit: current `main` HEAD (report the exact `git rev-parse HEAD`); use the
+  exact commit/tag supplied with a future release instead
 - version: `159.0.8154.58.15` (`GRAPHITE_EXT_VERSION=15`; 14 is already
   published, so 15 is only a bring-up build)
 - build mode: unsigned, no production key
@@ -26,7 +26,7 @@ The build is not a release and must not be tagged, signed or published.
    ```bash
    git clone https://github.com/DenDizirik/graphite-browser.git
    cd graphite-browser
-   git checkout 6a1e79f
+   git checkout main   # or the supplied release tag/commit
    ```
 
 3. Set a persistent build directory on the CachyOS filesystem:
@@ -72,7 +72,7 @@ podman=...
 nproc=...
 ram_gb=...
 free_gb=...
-repo_commit=6a1e79f (or supplied commit)
+repo_commit=<git rev-parse HEAD>
 version=159.0.8154.58.15
 version_code=...
 config_revision=2026-12-09.1
