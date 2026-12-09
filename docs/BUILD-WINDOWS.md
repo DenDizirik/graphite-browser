@@ -22,6 +22,34 @@ reproducibility. See `docs/REPRODUCIBILITY.md`.
 Do not copy the production signing keystore into Windows or WSL2 unless the
 signing host itself is the approved offline signing environment.
 
+## Bootstrap a fresh WSL2 host
+
+The checkout must be at the exact release commit or tag; do not build from an
+arbitrary `main`. `scripts/build.sh` verifies the pin and refuses a dirty tree.
+
+```bash
+sudo apt update
+sudo apt install -y git python3 curl xz-utils
+
+git clone https://chromium.googlesource.com/chromium/tools/depot_tools.git \
+  "$HOME/depot_tools"
+export PATH="$HOME/depot_tools:$PATH"
+
+git clone https://github.com/DenDizirik/graphite-browser.git graphite-browser
+cd graphite-browser
+git checkout <release-tag-or-commit>
+
+export GRAPHITE_BUILD_DIR="$HOME/graphite-build"
+export GRAPHITE_JOBS=12
+
+scripts/fetch-upstream.sh
+sudo "$GRAPHITE_BUILD_DIR/vanadium/src/build/install-build-deps.sh" --android
+```
+
+Chromium's `install-build-deps.sh` is required on a clean Ubuntu image; it
+installs the compilers, libraries and Android host tools that the hooks and the
+Ninja build expect. Run it after `fetch-upstream.sh` has created the checkout.
+
 ## Build unsigned
 
 From the repository root in WSL2:
