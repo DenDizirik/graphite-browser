@@ -52,7 +52,7 @@ returns the same 32 bytes used by the component updater.
 ### Signature handling
 
 Graphite does not modify `components/crx_file`, `components/update_client` or
-the component installer signature logic. The 306 Vanadium patches change
+the component installer signature logic. The 313 Vanadium patches change
 component endpoints, disable pings, require HTTPS and configure the Config
 source; no Graphite patch touches CRX verification.
 

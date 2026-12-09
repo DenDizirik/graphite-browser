@@ -11,6 +11,11 @@ B=${2:-}
     || die "usage: $0 <build-output-a> <build-output-b>"
 
 need sha256sum
+need realpath
+A_REAL=$(realpath "$A")
+B_REAL=$(realpath "$B")
+[[ $A_REAL != "$B_REAL" ]] \
+    || die "build-output paths resolve to the same directory; use two independent builds"
 
 FILES=(
     "lib.unstripped/libchrome.so"

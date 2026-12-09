@@ -8,9 +8,15 @@ lock_build
 BUILD_RESULT="$RESULTS_DIR/last-build.json"
 [[ -f $BUILD_RESULT ]] || die "no completed build found"
 source_state verify
-[[ $(state_value "$BUILD_RESULT" source_key) == "$(source_state key)" &&
-   $(state_value "$BUILD_RESULT" out_dir) == "$OUT_DIR" ]] \
-    || die "build result does not match the current sources and output directory"
+TRANSFER=${GRAPHITE_SIGN_TRANSFER:-0}
+if [[ $TRANSFER == 1 ]]; then
+    [[ $(state_value "$BUILD_RESULT" source_key) == "$(source_state key)" ]] \
+        || die "transferred build result does not match the current sources"
+else
+    [[ $(state_value "$BUILD_RESULT" source_key) == "$(source_state key)" &&
+       $(state_value "$BUILD_RESULT" out_dir) == "$OUT_DIR" ]] \
+        || die "build result does not match the current sources and output directory"
+fi
 KEYSTORE=${GRAPHITE_KEYSTORE:-}
 KEY_ALIAS=${GRAPHITE_KEY_ALIAS:-}
 KEY_PASS_FILE=${GRAPHITE_KEY_PASS_FILE:-}
@@ -37,17 +43,28 @@ DIST="$DIST_DIR"
 mkdir -p "$DIST"
 
 VERSION=$(state_value "$BUILD_RESULT" version_name)
-EXPECTED_DIGEST=$(state_value "$BUILD_RESULT" cert_digest)
 PINNED_DIGEST=$(json_get project.production_signing_cert_sha256)
-BUILD_DEV_KEY=$(python3 - "$BUILD_RESULT" <<'PY'
+mapfile -t BUILD_FLAGS < <(python3 - "$BUILD_RESULT" <<'PY'
 import json
 import sys
 
 with open(sys.argv[1], encoding="utf-8") as handle:
-    print("true" if json.load(handle).get("dev_key") is True else "false")
+    state = json.load(handle)
+print("true" if state.get("dev_key") is True else "false")
+print("true" if state.get("signing_pending") is True else "false")
+print(state.get("cert_digest") or "")
 PY
 )
-if [[ $BUILD_DEV_KEY == true ]]; then
+BUILD_DEV_KEY=${BUILD_FLAGS[0]}
+SIGNING_PENDING=${BUILD_FLAGS[1]}
+EXPECTED_DIGEST=${BUILD_FLAGS[2]}
+if [[ $SIGNING_PENDING == true ]]; then
+    [[ $BUILD_DEV_KEY != true ]] \
+        || die "unsigned transferred build unexpectedly has dev_key=true"
+    [[ ${GRAPHITE_ALLOW_DEV_KEY:-0} != 1 ]] \
+        || die "a transferred unsigned build must be production-signed"
+    EXPECTED_DIGEST=$PINNED_DIGEST
+elif [[ $BUILD_DEV_KEY == true ]]; then
     [[ ${GRAPHITE_ALLOW_DEV_KEY:-0} == 1 ]] \
         || die "development-key build; set GRAPHITE_ALLOW_DEV_KEY=1 for explicit local test signing"
 else
@@ -86,7 +103,8 @@ sign_one "$BROWSER_IN" "$BROWSER_OUT" "$TMP-browser.apk"
 
 BROWSER_SHA=$(sha256_file "$BROWSER_OUT")
 BROWSER_SIZE=$(stat -c '%s' "$BROWSER_OUT")
-python3 - "$BUILD_RESULT" "$BROWSER_OUT" "$BROWSER_SHA" "$BROWSER_SIZE" <<'PY'
+python3 - "$BUILD_RESULT" "$BROWSER_OUT" "$BROWSER_SHA" "$BROWSER_SIZE" \
+    "$EXPECTED_DIGEST" <<'PY'
 import json
 import pathlib
 import sys
@@ -98,6 +116,9 @@ state["signed_browser_file"] = sys.argv[2]
 state["signed_browser_sha256"] = sys.argv[3]
 state["signed_browser_size"] = int(sys.argv[4])
 state["signed_at_unix"] = int(time.time())
+if state.get("signing_pending"):
+    state["cert_digest"] = sys.argv[5]
+    state["signing_pending"] = False
 temporary = path.with_suffix(".tmp")
 temporary.write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")
 temporary.replace(path)

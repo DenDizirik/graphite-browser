@@ -19,7 +19,7 @@ because the manifest is unchanged.
 
 The APK requests 60 `uses-permission`/`uses-permission-sdk-23` entries plus five
 app-defined permissions. They are inherited from Chromium/Vanadium; Graphite
-does not add a permission in its three patches. The complete generated list is
+does not add a permission in its four patches. The complete generated list is
 in the review archive.
 
 | Permission group | Examples | Why it exists | Runtime? |

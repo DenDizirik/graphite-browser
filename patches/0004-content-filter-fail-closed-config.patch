@@ -1,84 +1,122 @@
-From f9778dc6a477b33617743db496849757c1200c4d Mon Sep 17 00:00:00 2001
+From 8362403d04db5115c8153e699a4ef3a49b98dad9 Mon Sep 17 00:00:00 2001
 From: DenDizirik <dendizirik@users.noreply.github.com>
-Date: Tue, 9 Dec 2026 03:00:00 +0300
-Subject: [PATCH] content-filter: fail closed when bundled Config is unavailable
+Date: Wed, 9 Dec 2026 09:53:43 +0300
+Subject: [PATCH] content-filter: fail closed on missing ruleset
 
-Treat missing, unreadable or unparsable bundled Config resources as fatal instead of silently returning an empty configuration. Remove the now-unused EMPTY fallback.
 ---
-diff --git a/vanadium/android_config/parser/java/src/app/vanadium/config/VanadiumConfParser.java b/vanadium/android_config/parser/java/src/app/vanadium/config/VanadiumConfParser.java
-index 7828505c74..83e196a3fd 100644
---- a/vanadium/android_config/parser/java/src/app/vanadium/config/VanadiumConfParser.java
-+++ b/vanadium/android_config/parser/java/src/app/vanadium/config/VanadiumConfParser.java
-@@ -78,8 +78,6 @@ public final class VanadiumConfParser {
-             return components.get(componentType.getNumber(), ParsedComponent.EMPTY);
-         }
- 
--        private static final ParsedConfigs EMPTY = new ParsedConfigs(
--                new SparseArray<>(0), new SparseArray<>(0), -1L, "");
+ .../SubresourceFilterRulesetFile.java         |  9 ++++----
+ .../subresource_filter/RulesetUpdater.java    | 16 ++++++++++----
+ .../SubresourceFilterFetching.java            | 21 ++++++++++++++-----
+ 3 files changed, 32 insertions(+), 14 deletions(-)
+
+diff --git a/vanadium/android_config/components/subresource_filter/java/src/app/vanadium/config/components/subresourcefilter/SubresourceFilterRulesetFile.java b/vanadium/android_config/components/subresource_filter/java/src/app/vanadium/config/components/subresourcefilter/SubresourceFilterRulesetFile.java
+index 1f35e2017d..6f4a2d425e 100644
+--- a/vanadium/android_config/components/subresource_filter/java/src/app/vanadium/config/components/subresourcefilter/SubresourceFilterRulesetFile.java
++++ b/vanadium/android_config/components/subresource_filter/java/src/app/vanadium/config/components/subresourcefilter/SubresourceFilterRulesetFile.java
+@@ -31,14 +31,13 @@ public final class SubresourceFilterRulesetFile {
+         this.atomicFile = new AtomicFile2(appContext, UNINDEXED_RULESET_FILE_NAME);
      }
  
-     private static final class ParsedComponent {
-@@ -338,9 +336,12 @@ public final class VanadiumConfParser {
-             parsedConfigs = curFutureParsedConfigs.get();
-             futureParsedConfigs = null;
-         } catch (ExecutionException e) {
--            Log.e(TAG, "Config app failed to be parsed", e);
-+            Log.wtf(TAG, "bundled Config failed to parse; refusing to run without it", e);
-+            throw new IllegalStateException("bundled Config failed to parse", e);
-         } catch (InterruptedException e) {
--            Log.e(TAG, "Thread has been interrupted for config parsing", e);
-+            Thread.currentThread().interrupt();
-+            Log.wtf(TAG, "bundled Config parsing was interrupted; refusing to run without it", e);
-+            throw new IllegalStateException("bundled Config parsing was interrupted", e);
+-    /** Returns false, after logging, if the write failed. */
+-    public boolean write(byte[] payload) {
++    /** Throws if the write failed. */
++    public void write(byte[] payload) {
+         try {
+             atomicFile.write(payload);
+-            return true;
+         } catch (ErrnoException | InterruptedIOException e) {
+-            Log.e(TAG, "unable to write the unindexed ruleset", e);
+-            return false;
++            Log.wtf(TAG, "unable to write the unindexed ruleset", e);
++            throw new IllegalStateException("unable to write the unindexed ruleset", e);
          }
+     }
  
-         return parsedConfigs;
-@@ -375,8 +376,10 @@ public final class VanadiumConfParser {
-             default -> throw new IllegalArgumentException();
-         };
-         if (browserOrWebViewPkgInfo == null) {
--            Log.wtf(TAG, "", new IllegalStateException("must be able to find own package"));
--            return ParsedConfigs.EMPTY;
+diff --git a/vanadium/chromium_src/chrome/browser/subresource_filter/ext/android/java/src/org/chromium/chrome/browser/subresource_filter/RulesetUpdater.java b/vanadium/chromium_src/chrome/browser/subresource_filter/ext/android/java/src/org/chromium/chrome/browser/subresource_filter/RulesetUpdater.java
+index 19c0e21974..f04da3afa2 100644
+--- a/vanadium/chromium_src/chrome/browser/subresource_filter/ext/android/java/src/org/chromium/chrome/browser/subresource_filter/RulesetUpdater.java
++++ b/vanadium/chromium_src/chrome/browser/subresource_filter/ext/android/java/src/org/chromium/chrome/browser/subresource_filter/RulesetUpdater.java
+@@ -21,8 +21,10 @@ public class RulesetUpdater {
+ 
+     public static void init() {
+         if (!VanadiumConfParser.isInitialized()) {
+-            Log.w(TAG, "config not initialized");
+-            return;
 +            IllegalStateException failure =
-+                    new IllegalStateException("must be able to find own package");
-+            Log.wtf(TAG, "cannot locate package for bundled Config", failure);
++                    new IllegalStateException("bundled Config is not parsed");
++            Log.wtf(TAG, "bundled Config is not parsed", failure);
 +            throw failure;
          }
  
-         final long configVersionCode = browserOrWebViewPkgInfo.getLongVersionCode();
-@@ -390,8 +393,10 @@ public final class VanadiumConfParser {
- 
-         ApplicationInfo appInfo = browserOrWebViewPkgInfo.applicationInfo;
-         if (appInfo == null) {
--            Log.e(TAG, "own application info not found", new IllegalStateException());
--            return ParsedConfigs.EMPTY;
-+            IllegalStateException failure =
-+                    new IllegalStateException("own application info not found");
-+            Log.wtf(TAG, "cannot locate application info for bundled Config", failure);
-+            throw failure;
-         }
- 
-         // The ruleset and proto config are bundled in the browser/WebView APK.
-@@ -405,15 +410,17 @@ public final class VanadiumConfParser {
-         try (ZipFile f = new ZipFile(configFilePath)) {
-             ZipEntry e = findEntry(f, "proto_config.pb2");
-             if (e == null) {
--                Log.e(TAG, "missing bundled proto_config.pb2");
--                return ParsedConfigs.EMPTY;
+         update(/* ignoreVersionCheck */ false);
+@@ -34,7 +36,10 @@ public class RulesetUpdater {
+             Log.d(TAG, "Will update subresource filter from config apk regardless of previous version");
+         } else {
+             if (unindexedContentVersionCode < 0) {
+-                return;
 +                IllegalStateException failure =
-+                        new IllegalStateException("missing bundled proto_config.pb2");
-+                Log.wtf(TAG, "bundled Config is unavailable; refusing to run without it", failure);
++                        new IllegalStateException("bundled Config version is unavailable");
++                Log.wtf(TAG, "bundled Config version is unavailable", failure);
 +                throw failure;
              }
-             try (InputStream inputStream = f.getInputStream(e)) {
-                 configs = Configs.parseFrom(inputStream);
-             }
--        } catch (IOException ignored) {
--            Log.e(TAG, "unable to read bundled config");
--            return ParsedConfigs.EMPTY;
-+        } catch (IOException e) {
-+            Log.wtf(TAG, "bundled Config is unreadable; refusing to run without it", e);
-+            throw new IllegalStateException("bundled Config is unreadable", e);
+ 
+             long previousVersion;
+@@ -53,7 +58,10 @@ public class RulesetUpdater {
+ 
+         String unindexedContentFilePath = SubresourceFilterFetching.writeUnindexedRuleset();
+         if (unindexedContentFilePath == null) {
+-            return;
++            IllegalStateException failure =
++                    new IllegalStateException("bundled content-filter ruleset was not written");
++            Log.wtf(TAG, "bundled content-filter ruleset was not written", failure);
++            throw failure;
          }
  
-         SystemFeatureInfoMapCache.init(ctx);
+         RulesetUpdaterJni.get().update(Long.toString(unindexedContentVersionCode), unindexedContentFilePath);
+diff --git a/vanadium/chromium_src/components/subresource_filter/ext/android/java/src/org/chromium/components/subresource_filter/SubresourceFilterFetching.java b/vanadium/chromium_src/components/subresource_filter/ext/android/java/src/org/chromium/components/subresource_filter/SubresourceFilterFetching.java
+index 46fecb1e33..83300c0575 100644
+--- a/vanadium/chromium_src/components/subresource_filter/ext/android/java/src/org/chromium/components/subresource_filter/SubresourceFilterFetching.java
++++ b/vanadium/chromium_src/components/subresource_filter/ext/android/java/src/org/chromium/components/subresource_filter/SubresourceFilterFetching.java
+@@ -39,7 +39,12 @@ public class SubresourceFilterFetching {
+ 
+     @CalledByNative
+     public static boolean isInitialized() {
+-        return VanadiumConfParser.isInitialized();
++        try {
++            return VanadiumConfParser.isInitialized();
++        } catch (IllegalStateException e) {
++            Log.wtf(TAG, "bundled Config is invalid", e);
++            return false;
++        }
+     }
+ 
+     /**
+@@ -48,15 +53,21 @@ public class SubresourceFilterFetching {
+      * Returns null if the config has no ruleset to write (the parser logs why), or if there is no
+      * ruleset file object (getRulesetFile() logs it).
+      */
+-    public static @Nullable String writeUnindexedRuleset() {
++    public static String writeUnindexedRuleset() {
+         byte[] data =
+                 VanadiumConfParser.getByteArrayForComponent(ComponentType.SUBRESOURCE_FILTER_TOOLS);
+-        if (data == null) {
+-            return null;
++        if (data == null || data.length == 0) {
++            IllegalStateException failure =
++                    new IllegalStateException("bundled content-filter ruleset is unavailable");
++            Log.wtf(TAG, "bundled content-filter ruleset is unavailable", failure);
++            throw failure;
+         }
+         SubresourceFilterRulesetFile file = getRulesetFile();
+         if (file == null) {
+-            return null;
++            IllegalStateException failure =
++                    new IllegalStateException("bundled Config is not parsed");
++            Log.wtf(TAG, "bundled Config is not parsed", failure);
++            throw failure;
+         }
+         file.write(data);
+         return file.path();
+-- 
+2.56.1
+

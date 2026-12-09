@@ -24,7 +24,7 @@ Graphite's downstream patches are also GPL-2.0-only.
 
 Graphite compiles the 22 `proto_config.pb2` / `unindexed_ruleset*` resources
 itself with the original Vanadium tools from the fixed lists under
-`config/filter-lists/`. It does **not** embed the official Vanadium Config 228
+`config/filter-lists/`. It does **not** embed the official Vanadium Config 229
 APK, and the resources are not called a byte-for-byte copy of it.
 
 Every source list is recorded in `config/filter-lists.lock.json` with its

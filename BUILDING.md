@@ -6,18 +6,18 @@ repository.
 
 ## Pinned inputs
 
-- Chromium `158.0.8127.107`
-  (`03768130ff041b65ae5b9ec12e4f1902756ffb44`)
-- Vanadium `158.0.8127.107.0`
-  (tag object `43c64cfb8220ddbb6f2d4a96283dfa6b3d4a8f9e`,
-  commit `5e0db42336624b5bd95c3f1985c9dc722c528543`)
-- 306 Vanadium patches followed by 4 Graphite patches
-- Upstream Config schema version 228 (`proto_config`/Vanadium Config)
-- Graphite Config resource revision `2026-12-08.2`, fixed in
+- Chromium `159.0.8154.58`
+  (`dddaafb376caed960222ec039fe068737c3bb2db`)
+- Vanadium `159.0.8154.58.0`
+  (tag object `5351876bf5400a189c6a862cae2c4022aa52f6b2`,
+  commit `f776abbd70ba23ec3f1b4943254455f288e70e02`)
+- 313 Vanadium patches followed by 4 Graphite patches
+- Upstream Config schema version 229 (`proto_config`/Vanadium Config)
+- Graphite Config resource revision `2026-12-09.1`, fixed in
   `config/filter-lists.lock.json`
 
 `config/upstream.json` is the authoritative upstream source pin. The official
-Config 228 APK hash is retained only for comparison; Graphite does not embed
+Config 229 APK hash is retained only for comparison; Graphite does not embed
 that APK. The 21 fixed filter-list files and their metadata are under
 `config/filter-lists/` and `config/filter-lists.lock.json`.
 
@@ -27,7 +27,9 @@ that APK. The 21 fixed filter-list files and their metadata are under
 - `depot_tools`, GN, Ninja or Siso, the bundled JDK and Android SDK.
 - Network access to `chromium.googlesource.com` and
   `github.com/GrapheneOS/Vanadium` for the pinned source checkout.
-- A signing keystore supplied outside the repository.
+- A signing keystore supplied outside the repository, unless the build is
+  explicitly unsigned for transfer to a separate signing host
+  (`GRAPHITE_BUILD_UNSIGNED=1`; see `docs/BUILD-WINDOWS.md`).
 - No network access is needed to compile Config once the lists and host tools
   are present; `scripts/update-filter-lists.sh --fetch` is the explicit list
   update operation.
@@ -42,7 +44,7 @@ scripts/verify-upstream.sh
 scripts/build-config.sh
 scripts/verify-config-reproducibility.sh
 
-GRAPHITE_EXT_VERSION=13 \
+GRAPHITE_EXT_VERSION=14 \
 GRAPHITE_KEYSTORE=/path/to/keystore \
 GRAPHITE_KEY_ALIAS=graphite-release \
 GRAPHITE_KEY_PASS_FILE=/path/to/passfile \
@@ -64,7 +66,7 @@ the fixed local lists with the upstream Vanadium generator and
 `scripts/build.sh` validates the generated assets against the current
 Chromium schema/reader, injects them into the unsigned APK, then signs through
 `scripts/sign-apks.sh`. The result is a self-compiled Config, not a byte copy of
-official Config 228.
+official Config 229.
 
 ## Versioning
 
@@ -72,8 +74,8 @@ official Config 228.
   `GRAPHITE_EXT_VERSION` (0..99).
 - The same numeric value is the ruleset content version, so a new APK triggers
   a ruleset reindex.
-- The upstream Config schema version is 228; the Graphite resource revision is
-  separate (`2026-12-08.2` in this cycle).
+- The upstream Config schema version is 229; the Graphite resource revision is
+  separate (`2026-12-09.1` in this cycle).
 - The browser versionCode is also the ruleset content version used by upstream
   `RulesetUpdater`.
 - Production builds must advance the versionCode and must not reuse a version
@@ -82,6 +84,8 @@ official Config 228.
 See `docs/config-versioning.md`.
 
 ## Signing and reproducibility
+
+The Windows 11/WSL2 one-clean-build procedure is in `docs/BUILD-WINDOWS.md`.
 
 Production key storage, backup, recovery and compromise response are described
 in `docs/SIGNING.md`. The current reproducibility status, including the

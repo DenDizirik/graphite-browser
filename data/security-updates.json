@@ -4,14 +4,14 @@
     {
       "chrome_version": "159.0.8154.58",
       "chrome_released_utc": "2026-12-02T19:16:50Z",
-      "vanadium_tag": null,
-      "vanadium_released_utc": null,
+      "vanadium_tag": "159.0.8154.58.0",
+      "vanadium_released_utc": "2026-12-09T04:32:48Z",
       "graphite_version": null,
       "graphite_released_utc": null,
       "build_status": "not-built",
       "test_status": "untested",
-      "notes": "",
-      "chrome_channel": "early"
+      "notes": "159 update in progress; not yet built or published.",
+      "chrome_channel": "stable"
     },
     {
       "chrome_version": "159.0.8154.33",
@@ -3832,7 +3832,7 @@
       "notes": "Chrome timestamp outside the fetched window."
     }
   ],
-  "generated_at_utc": "2026-12-08T19:50:25Z",
+  "generated_at_utc": "2026-12-09T06:49:13Z",
   "source": {
     "chrome": "https://chromiumdash.appspot.com/fetch_releases?channel=Stable&platform=Android&num=100",
     "chrome_channels": "https://versionhistory.googleapis.com/v1/chrome/platforms/android/channels/stable/versions/all/releases?filter=endtime=none",

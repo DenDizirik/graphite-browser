@@ -2,14 +2,14 @@
 
 Graphite compiles the 22 content-blocking resources itself with the original
 Vanadium tools from the fixed lists in `config/filter-lists/`. These are **not**
-a byte-for-byte copy of the official Vanadium Config 228 APK.
+a byte-for-byte copy of the official Vanadium Config 229 APK.
 
 ## Resource identity
 
-- Graphite resource revision: `2026-12-08.2`
-- Upstream Config schema version: `228`
-- Upstream Vanadium tag: `158.0.8127.107.0`
-- Upstream Vanadium commit: `5e0db42336624b5bd95c3f1985c9dc722c528543`
+- Graphite resource revision: `2026-12-09.1`
+- Upstream Config schema version: `229`
+- Upstream Vanadium tag: `159.0.8154.58.0`
+- Upstream Vanadium commit: `f776abbd70ba23ec3f1b4943254455f288e70e02`
 - Source lock: `config/filter-lists.lock.json`
 - Compile: `scripts/build-config.sh`
 - Reproducibility: `scripts/verify-config-reproducibility.sh` (22/22 byte-identical)
@@ -76,11 +76,12 @@ generator hashes are recorded in the compiled manifest. Normal builds do not
 fetch list URLs; `scripts/update-filter-lists.sh --fetch` is the only explicit
 update operation.
 
-## Relationship to official Config 228
+## Relationship to official Config 229
 
-The official Config 228 APK remains a comparison artifact. Reproduction from
-the fixed lists matches 11 of 21 rulesets exactly and differs for 10; the
-differences reflect list updates. Graphite identifies its resources by their
-own hashes and resource revision and does not call them an official Config
-copy.
+The official Config 229 APK remains a comparison artifact. Against the earlier
+228 artifact, reproduction from the fixed lists matched 11 of 21 rulesets
+exactly and differed for 10; the differences reflect list updates. A 229
+comparison has not yet been re-measured. Graphite identifies its resources by
+their own hashes and resource revision and does not call them an official
+Config copy.
 

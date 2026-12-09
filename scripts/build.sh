@@ -11,6 +11,8 @@
 #   GRAPHITE_EXT_VERSION    sub-release counter 0..99 (default 0)
 #   GRAPHITE_JOBS           ninja parallelism (default: 12)
 #   GRAPHITE_ALLOW_DEV_KEY  must be 1 to build with the development key
+#   GRAPHITE_BUILD_UNSIGNED must be 1 for an unsigned production build that is
+#                            transferred to a separate signing host
 
 source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 
@@ -24,6 +26,13 @@ need git
 
 PRODUCTION=1
 [[ ${GRAPHITE_ALLOW_DEV_KEY:-0} == 1 ]] && PRODUCTION=0
+UNSIGNED_BUILD=${GRAPHITE_BUILD_UNSIGNED:-0}
+SIGNING_PENDING=0
+if [[ $UNSIGNED_BUILD == 1 ]]; then
+    [[ ${GRAPHITE_ALLOW_DEV_KEY:-0} != 1 ]] \
+        || die "GRAPHITE_BUILD_UNSIGNED=1 cannot be combined with GRAPHITE_ALLOW_DEV_KEY=1"
+    SIGNING_PENDING=1
+fi
 
 SOURCE_KEY=$(source_state key)
 source_state verify
@@ -104,41 +113,46 @@ PY
     fi
 fi
 
-KEYSTORE=${GRAPHITE_KEYSTORE:-}
-KEY_ALIAS=${GRAPHITE_KEY_ALIAS:-}
-KEY_PASS_FILE=${GRAPHITE_KEY_PASS_FILE:-}
-[[ -n $KEYSTORE && -f $KEYSTORE ]] || die "GRAPHITE_KEYSTORE is not set or does not exist"
-[[ -n $KEY_ALIAS ]] || die "GRAPHITE_KEY_ALIAS is not set"
-[[ -n $KEY_PASS_FILE && -f $KEY_PASS_FILE ]] || die "GRAPHITE_KEY_PASS_FILE is not set or does not exist"
+CERT_DIGEST=""
+if (( UNSIGNED_BUILD )); then
+    info "unsigned build requested; no signing key is read on this host"
+else
+    KEYSTORE=${GRAPHITE_KEYSTORE:-}
+    KEY_ALIAS=${GRAPHITE_KEY_ALIAS:-}
+    KEY_PASS_FILE=${GRAPHITE_KEY_PASS_FILE:-}
+    [[ -n $KEYSTORE && -f $KEYSTORE ]] || die "GRAPHITE_KEYSTORE is not set or does not exist"
+    [[ -n $KEY_ALIAS ]] || die "GRAPHITE_KEY_ALIAS is not set"
+    [[ -n $KEY_PASS_FILE && -f $KEY_PASS_FILE ]] || die "GRAPHITE_KEY_PASS_FILE is not set or does not exist"
 
-if [[ ${GRAPHITE_ALLOW_DEV_KEY:-0} != 1 && $KEYSTORE == "$ROOT"/keys/dev.keystore ]]; then
-    die "refusing to build with the development key; set GRAPHITE_ALLOW_DEV_KEY=1 for a non-release build"
-fi
-
-KEYTOOL=""
-for candidate in "$CHROMIUM_DIR/third_party/jdk/current/bin/keytool"; do
-    if [[ -x $candidate ]]; then
-        KEYTOOL=$candidate
-        break
+    if [[ ${GRAPHITE_ALLOW_DEV_KEY:-0} != 1 && $KEYSTORE == "$ROOT"/keys/dev.keystore ]]; then
+        die "refusing to build with the development key; set GRAPHITE_ALLOW_DEV_KEY=1 for a non-release build"
     fi
-done
-if [[ -z $KEYTOOL ]]; then
-    KEYTOOL=$(command -v keytool || true)
-fi
-[[ -n $KEYTOOL ]] || die "keytool not found"
 
-CERT_DIGEST=$(
-    "$KEYTOOL" -exportcert \
-        -keystore "$KEYSTORE" \
-        -alias "$KEY_ALIAS" \
-        -storepass:file "$KEY_PASS_FILE" 2>/dev/null \
-        | sha256sum | cut -d' ' -f1
-)
-[[ ${#CERT_DIGEST} -eq 64 ]] || die "failed to compute signing certificate digest"
+    KEYTOOL=""
+    for candidate in "$CHROMIUM_DIR/third_party/jdk/current/bin/keytool"; do
+        if [[ -x $candidate ]]; then
+            KEYTOOL=$candidate
+            break
+        fi
+    done
+    if [[ -z $KEYTOOL ]]; then
+        KEYTOOL=$(command -v keytool || true)
+    fi
+    [[ -n $KEYTOOL ]] || die "keytool not found"
 
-PINNED_CERT_DIGEST=$(json_get project.production_signing_cert_sha256)
-if [[ ${GRAPHITE_ALLOW_DEV_KEY:-0} != 1 && $CERT_DIGEST != "$PINNED_CERT_DIGEST" ]]; then
-    die "signing certificate $CERT_DIGEST does not match pinned production certificate $PINNED_CERT_DIGEST"
+    CERT_DIGEST=$(
+        "$KEYTOOL" -exportcert \
+            -keystore "$KEYSTORE" \
+            -alias "$KEY_ALIAS" \
+            -storepass:file "$KEY_PASS_FILE" 2>/dev/null \
+            | sha256sum | cut -d' ' -f1
+    )
+    [[ ${#CERT_DIGEST} -eq 64 ]] || die "failed to compute signing certificate digest"
+
+    PINNED_CERT_DIGEST=$(json_get project.production_signing_cert_sha256)
+    if [[ ${GRAPHITE_ALLOW_DEV_KEY:-0} != 1 && $CERT_DIGEST != "$PINNED_CERT_DIGEST" ]]; then
+        die "signing certificate $CERT_DIGEST does not match pinned production certificate $PINNED_CERT_DIGEST"
+    fi
 fi
 
 BROWSER_PACKAGE=$(json_get project.browser_package)
@@ -370,6 +384,7 @@ temporary.write_text(json.dumps({
     "expected_browser_version_code": int(sys.argv[4]),
     "cert_digest": "$CERT_DIGEST",
     "dev_key": bool(int("${GRAPHITE_ALLOW_DEV_KEY:-0}")),
+    "signing_pending": bool(int("$SIGNING_PENDING")),
     "browser_package": "$BROWSER_PACKAGE",
     "repository_commit": "$REPO_COMMIT",
     "repository_dirty": bool($REPO_DIRTY),
@@ -383,4 +398,8 @@ temporary.write_text(json.dumps({
 temporary.replace(output)
 PY
 
-info "build finished; APKs are under $OUT_DIR/apks"
+if (( SIGNING_PENDING )); then
+    info "unsigned build finished; transfer the APK/state to the signing host"
+else
+    info "build finished; APKs are under $OUT_DIR/apks"
+fi

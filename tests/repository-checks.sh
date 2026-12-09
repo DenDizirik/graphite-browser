@@ -163,6 +163,7 @@ for required in (
     "docs/SIGNING.md",
     "docs/UPDATES.md",
     "docs/REPRODUCIBILITY.md",
+    "docs/BUILD-WINDOWS.md",
     "docs/testing/PRODUCTION-RUNTIME.md",
     "LICENSES/THIRD_PARTY-NOTICES.md",
     "LICENSES/FILTER-LISTS.md",

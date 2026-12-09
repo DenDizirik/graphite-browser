@@ -19,6 +19,12 @@ done
 grep -q 'byte-identical' "$TMP/ok.log" \
     || die "identical output did not report success"
 
+if "$ROOT/scripts/verify-build-reproducibility.sh" "$A" "$A" >"$TMP/same.log" 2>&1; then
+    die "same canonical build path was accepted"
+fi
+grep -q 'same directory' "$TMP/same.log" \
+    || die "same canonical build path was not identified"
+
 printf 'different\n' > "$B/lib.unstripped/libchrome.so"
 if "$ROOT/scripts/verify-build-reproducibility.sh" "$A" "$B" >"$TMP/fail.log" 2>&1; then
     die "different native library was accepted"

@@ -40,20 +40,20 @@ the upstream Config schema version or the Graphite resource revision.
 
 ## Upstream Config schema version
 
-The upstream Vanadium schema/configuration version is **228** for this cycle.
+The upstream Vanadium schema/configuration version is **229** for this cycle.
 It comes from the pinned Vanadium `args.gn` (`config_apk_version_code`) and the
 `config.proto` schema. It is recorded in `config/upstream.json` and in the
 compiled Config manifest.
 
 It is not Graphite's Android versionCode. It is not used for package download
-or `Spec` version gating. The APK carries `vanadium_config_version=228` for
+or `Spec` version gating. The APK carries `vanadium_config_version=229` for
 compatibility with the upstream parser. The About page labels this value
 **Config schema version**; it is not an official Config APK version.
 
 ## Graphite Config resource revision
 
 `config/filter-lists.lock.json` identifies the fixed list snapshot with a
-separate `resource_revision` (for this cycle `2026-12-08.2`). The compiled
+separate `resource_revision` (for this cycle `2026-12-09.1`). The compiled
 manifest, the APK entry `graphite_config_revision`, the release manifest and
 the review archive record the same revision. A list update creates a new
 revision and requires a new browser versionCode; it does not rewrite the
@@ -76,7 +76,7 @@ The inputs are the fixed text files under `config/filter-lists/`. Normal builds
 do not download lists and do not use the official Config APK. See
 `docs/CONFIG-BUILD.md`.
 
-The official Config 228 APK in `config/upstream.json` is retained only as a
+The official Config 229 APK in `config/upstream.json` is retained only as a
 comparison artifact. Graphite does not claim its bytes are embedded.
 
 ## Feature-flag conditions

@@ -140,7 +140,7 @@ byte-for-byte copy of the official Vanadium Config APK. The source lock
 config/filter-lists.lock.json records every list URL, snapshot date, version,
 SHA-256, license and attribution. The Bulgarian asset is the GPL-3.0-only
 AdGuard Bulgarian filter; the unlicensed stanev.org list was removed. The
-official Config 228 APK is retained only as a comparison artifact and is not
+official Config 229 APK is retained only as a comparison artifact and is not
 required to build Graphite.
 
 To rebuild:

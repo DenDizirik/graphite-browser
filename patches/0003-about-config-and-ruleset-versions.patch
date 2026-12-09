@@ -1,14 +1,13 @@
-From 8f4f7b73dde9037aa0de9c0bd77d039e79a522c5 Mon Sep 17 00:00:00 2001
+From 0403cbaa4b99803cbf5faf1bcadcb18e5c0a6a48 Mon Sep 17 00:00:00 2001
 From: DenDizirik <dendizirik@users.noreply.github.com>
-Date: Tue, 8 Dec 2026 01:11:53 +0300
-Subject: [PATCH] about: separate Config schema and ruleset versions
+Date: Wed, 9 Dec 2026 09:53:35 +0300
+Subject: [PATCH] about: separate config schema and ruleset versions
 
-Display the bundled Config schema version independently from the Android/ruleset content version.
 ---
- .../about_settings/AboutChromeSettings.java   | 21 ++++++++++-----
- .../vanadium/config/VanadiumConfParser.java   | 26 +++++++++++++++++++
- .../strings/android_chrome_ext_strings.grdp   |  7 +++--
- 3 files changed, 46 insertions(+), 8 deletions(-)
+ .../about_settings/AboutChromeSettings.java   | 21 +++++++++++-----
+ .../vanadium/config/VanadiumConfParser.java   | 25 +++++++++++++++++++
+ .../strings/android_chrome_ext_strings.grdp   |  7 ++++--
+ 3 files changed, 45 insertions(+), 8 deletions(-)
 
 diff --git a/chrome/android/java/src/org/chromium/chrome/browser/about_settings/AboutChromeSettings.java b/chrome/android/java/src/org/chromium/chrome/browser/about_settings/AboutChromeSettings.java
 index b939d7228e..a27b128d96 100644
@@ -46,10 +45,10 @@ index b939d7228e..a27b128d96 100644
          p = findPreference(PREF_LEGAL_INFORMATION);
          assumeNonNull(p);
 diff --git a/vanadium/android_config/parser/java/src/app/vanadium/config/VanadiumConfParser.java b/vanadium/android_config/parser/java/src/app/vanadium/config/VanadiumConfParser.java
-index 72f69f5103..8182244205 100644
+index a91fb356ca..570ecdc138 100644
 --- a/vanadium/android_config/parser/java/src/app/vanadium/config/VanadiumConfParser.java
 +++ b/vanadium/android_config/parser/java/src/app/vanadium/config/VanadiumConfParser.java
-@@ -31,6 +31,7 @@ import app.vanadium.ext.utils.SystemFeatureInfoMapCache;
+@@ -29,6 +29,7 @@ import app.vanadium.ext.utils.SystemFeatureInfoMapCache;
  import java.io.IOException;
  import java.io.InputStream;
  import java.lang.reflect.Method;
@@ -57,7 +56,7 @@ index 72f69f5103..8182244205 100644
  import java.util.LinkedHashMap;
  import java.util.LinkedHashSet;
  import java.util.List;
-@@ -278,6 +279,30 @@ public final class VanadiumConfParser {
+@@ -111,6 +112,30 @@ public final class VanadiumConfParser {
          return configs.configVersionCode;
      }
  
@@ -89,7 +88,7 @@ index 72f69f5103..8182244205 100644
          init(ctx, SpecType.BROWSER);
      }
 diff --git a/vanadium/chromium_src/chrome/browser/ui/android/strings/android_chrome_ext_strings.grdp b/vanadium/chromium_src/chrome/browser/ui/android/strings/android_chrome_ext_strings.grdp
-index f10e4f3c65..1491d3d070 100644
+index 39d9d11e8c..5c4de861b6 100644
 --- a/vanadium/chromium_src/chrome/browser/ui/android/strings/android_chrome_ext_strings.grdp
 +++ b/vanadium/chromium_src/chrome/browser/ui/android/strings/android_chrome_ext_strings.grdp
 @@ -28,8 +28,11 @@

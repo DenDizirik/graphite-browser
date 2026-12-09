@@ -1,5 +1,13 @@
 # Reproducibility status
 
+## Release policy: one clean build
+
+The Graphite release process uses exactly **one clean browser build** per
+release. Two independent full Chromium builds are not performed. This means the
+project does not claim byte-for-byte APK reproducibility, even when the
+checker tooling is available. The checker is for optional review and for
+preparing future evidence, not a mandatory release gate.
+
 ## Current result
 
 - Config resources: **22/22 byte-identical** across two independent
@@ -36,7 +44,7 @@ host toolchain, locale and timezone. Compare at least:
 
 ```sh
 sha256sum out1/lib.unstripped/libchrome.so out2/lib.unstripped/libchrome.so
-sha256sum out1/lib.unstripped/libmonochrome.so out2/lib.unstripped/libmonochrome.so
+sha256sum out1/lib.unstripped/libchromium_android_linker.so out2/lib.unstripped/libchromium_android_linker.so
 sha256sum the-unsigned-apk-from-build-1 the-unsigned-apk-from-build-2
 ```
 

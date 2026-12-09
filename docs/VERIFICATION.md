@@ -16,7 +16,8 @@
 - minSdk/targetSdk: `34` / `36`; ABI: `arm64-v8a`
 - Production signer SHA-256:
   `78300c8b338df29a4f984d38af13fce1ca02bc8e3c57da633961b3a4c7253e1a`
-- Config: schema `228`, resource revision `2026-12-08.2`, 22 assets
+- Config: schema `228`, resource revision `2026-12-08.2`, 22 assets (published `.13`)
+
 - Build commit/tag: `e04907925e42de3e31bf8dbacd3e73cc1657fbd9` /
   `v158.0.8127.107.13`
 - Source archive SHA-256:
@@ -82,6 +83,10 @@ removing `proto_config.pb2` from a test APK produced a fatal
 `IllegalStateException: missing bundled proto_config.pb2` at startup, and the
 About resource string was `Config schema version`. That build is not the
 published `.13` APK and is not a release artifact.
+
+The `159.0.8154.58.14` build is being prepared with Config schema `229` and
+resource revision `2026-12-09.1`; it is not yet published and is not described
+by the `.13` identity above.
 
 ## Automated release verification
 

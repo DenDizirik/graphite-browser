@@ -10,8 +10,9 @@ split so that upstream notices are preserved:
   verbatim.
 - **Chromium and third-party components**: their own licenses. They are not
   relicensed by Graphite. See [`THIRD_PARTY-NOTICES.md`](THIRD_PARTY-NOTICES.md).
-- **Filter lists**: compiled official Vanadium Config data embedded in the APK;
-  provenance and the unresolved source-correspondence point are recorded in
+- **Filter lists**: compiled locally from fixed lists under
+  `config/filter-lists/`, not embedded official Config bytes; provenance and
+  the unresolved source-correspondence point are recorded in
   [`FILTER-LISTS.md`](FILTER-LISTS.md).
 - **Launcher artwork**: original project artwork created by the project owner;
   details are recorded in [`ARTWORK.md`](ARTWORK.md).

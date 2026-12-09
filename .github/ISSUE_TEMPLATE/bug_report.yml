@@ -12,7 +12,7 @@ body:
     id: version
     attributes:
       label: Graphite version
-      placeholder: 158.0.8127.107.11
+      placeholder: 159.0.8154.58.14
     validations:
       required: true
   - type: input

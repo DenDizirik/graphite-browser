@@ -2,7 +2,7 @@
 
 Graphite compiles the 22 content-blocking assets itself with the original
 Vanadium/Chromium tools. It does **not** embed the official Vanadium Config
-228 APK and does **not** claim byte-for-byte equality with it.
+229 APK and does **not** claim byte-for-byte equality with it.
 
 ## Update model and the Config APK
 
@@ -29,8 +29,8 @@ separate and still update through Chromium's signed Component Updater.
   `components/subresource_filter/tools:ruleset_converter` from the fixed lists.
 - Total: 22 assets, embedded uncompressed in the browser APK.
 
-The upstream Config schema version remains **228**. The Graphite resource
-snapshot has its own **resource revision** (`2026-12-08.2` for this cycle),
+The upstream Config schema version remains **229**. The Graphite resource
+snapshot has its own **resource revision** (`2026-12-09.1` for this cycle),
 recorded in `config/filter-lists.lock.json`, the build manifest, the APK entry
 `graphite_config_revision`, the release manifest and the About/review metadata.
 The browser package versionCode remains the ruleset content version used by
@@ -80,7 +80,7 @@ full browser build:
 gn gen out/Graphite
 autoninja -C out/Graphite ruleset_converter protoc proto_config_generator_java
 
-scripts/build-config.sh --output-dir build/graphite-config/2026-12-08.2
+scripts/build-config.sh --output-dir build/graphite-config/2026-12-09.1
 ```
 
 The compile script records the exact tool SHA-256 values in `manifest.json`.
@@ -110,8 +110,9 @@ with a fixed timestamp and the manifest hash. `scripts/verify-release.sh` and
 cases for missing, extra, stale and tampered manifests are in
 `tests/config-integrity-checks.py`.
 
-Graphite patch `0004-content-filter-fail-closed-config.patch` converts missing,
-unreadable or unparsable bundled Config resources into an
+Graphite patches `0002-content-filter-single-apk-self-compiled-config.patch`
+and `0004-content-filter-fail-closed-config.patch` convert missing,
+unreadable or unparsable bundled Config/parser/ruleset failures into
 `IllegalStateException`; parser/executor failures are rethrown instead of
 returning an empty configuration. `ParsedConfigs.EMPTY` remains an upstream
 class/default, but the Graphite parser no longer returns it on these failure
@@ -138,10 +139,10 @@ than the original list. `LICENSES/FILTER-LISTS.md` records the full table.
 to compare a local copy of the official artifact. Production `build.sh` does
 not read that variable and rejects Config tool overrides.
 
-## Relationship to official Config 228
+## Relationship to official Config 229
 
-The official Config 228 APK remains available as a comparison artifact. Of the
+The official Config 229 APK remains available as a comparison artifact. Of the
 21 rulesets, 11 compiled exactly from the current fixed lists and 10 differ;
 the differences reflect list updates and are expected. Graphite's resources are
 identified by their own hashes and resource revision, not as a copy of Config
-228.
+229.
