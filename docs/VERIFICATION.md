@@ -17,6 +17,10 @@
 - Production signer SHA-256:
   `78300c8b338df29a4f984d38af13fce1ca02bc8e3c57da633961b3a4c7253e1a`
 - Config: schema `229`, resource revision `2026-12-09.1`, 22 assets
+- VirusTotal:
+  <https://www.virustotal.com/gui/file/3186990794f520cf4d3aaffcb09373210c89c80302fc34e28ec311bffa0d5229>.
+  External reputation check keyed by the APK SHA-256; it is not part of the
+  signed artifact.
 - Build commit/tag, source archive hash and manifest hash are recorded in
   `release-manifest.json`, `SHA256SUMS` and the Git tag; they are not copied
   here where they could drift.
