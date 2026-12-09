@@ -16,8 +16,8 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:maven/graphite/graphite-browser@158.0.8127.107.13",
-      "name": "graphite-browser",
+      "bom-ref": "pkg:maven/graphite/graphite-browser-android@158.0.8127.107.13",
+      "name": "graphite-browser-android",
       "version": "158.0.8127.107.13",
       "licenses": [
         {
@@ -37,8 +37,8 @@
   "components": [
     {
       "type": "library",
-      "bom-ref": "pkg:maven/graphite/graphite-browser@158.0.8127.107.13",
-      "name": "graphite-browser",
+      "bom-ref": "pkg:maven/graphite/graphite-browser-android@158.0.8127.107.13",
+      "name": "graphite-browser-android",
       "version": "158.0.8127.107.13",
       "description": "Graphite browser identity, Config bundle and release layer.",
       "licenses": [
