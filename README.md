@@ -13,7 +13,6 @@
   <a href="https://github.com/DenDizirik/graphite-browser-android/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/DenDizirik/graphite-browser-android?display_name=tag&sort=semver"></a>
   <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-GPL--2.0--only-blue"></a>
   <a href="BUILDING.md"><img alt="Android" src="https://img.shields.io/badge/Android-14%2B-green"></a>
-  <a href="https://github.com/DenDizirik/graphite-browser-android/actions/workflows/repository-checks.yml"><img alt="CI" src="https://github.com/DenDizirik/graphite-browser-android/actions/workflows/repository-checks.yml/badge.svg"></a>
 </p>
 
 <p align="center">
